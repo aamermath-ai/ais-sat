@@ -14,7 +14,8 @@ const GRADES=[
         {code:"3.1",ws:"g9-algebra-3-1",title:"Linear Equations in Standard Form",sub:"Quiz · Eid Al Etihad edition · 14 questions with hints and worked steps",file:"worksheets/g9-algebra-3-1-linear-equations-standard-form.html"},
         {code:"3.2",ws:"g9-algebra-3-2",title:"Slopes of Lines and Rates of Change",sub:"Eid Al Etihad edition · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-3-2-slopes-rates-of-change.html"}]},
       {name:"Module 4",topic:"Linear Functions and Models",items:[
-        {code:"4.1",ws:"g9-algebra-4-1",title:"Relations and Functions",sub:"Eid Al Etihad edition · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-relations-functions.html"}]}]}]},
+        {code:"4.1",ws:"g9-algebra-4-1",title:"Relations and Functions",sub:"Eid Al Etihad edition · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-relations-functions.html"},
+        {code:"4.1",ws:"g9-algebra-4-1-quiz",title:"Relations and Functions Quiz",sub:"Quiz · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-quiz.html"}]}]}]},
   {id:"10",name:"Grade 10",course:"Geometry",terms:[
     {name:"Term 1",modules:[
       {name:"Module 13",topic:"Trigonometry with Right Triangles",items:[
