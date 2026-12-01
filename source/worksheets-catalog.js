@@ -19,7 +19,9 @@ const GRADES=[
   {id:"10",name:"Grade 10",course:"Geometry",terms:[
     {name:"Term 1",modules:[
       {name:"Module 13",topic:"Trigonometry with Right Triangles",items:[
-        {code:"13.1",ws:"g10-geometry-13-1",title:"Tangent Ratio",sub:"Eid Al Etihad edition · 14 interactive questions with hints and worked steps",file:"worksheets/g10-geometry-13-1-tangent-ratio.html"}]}]}]},
+        {code:"13.1",ws:"g10-geometry-13-1",title:"Tangent Ratio",sub:"Eid Al Etihad edition · 14 interactive questions with hints and worked steps",file:"worksheets/g10-geometry-13-1-tangent-ratio.html"},
+        {code:"13.2",ws:"g10-geometry-13-2",title:"Sine and Cosine Ratios",sub:"Eid Al Etihad edition · 15 interactive questions with hints and worked steps",file:"worksheets/g10-geometry-13-2-sine-cosine-ratios.html"},
+        {code:"13.2",ws:"g10-geometry-13-2-quiz",title:"Sine and Cosine Quiz",sub:"Quiz · 10 questions with hints and worked steps",file:"worksheets/g10-geometry-13-2-quiz.html"}]}]}]},
   {id:"11",name:"Grade 11",course:"Mathematics",terms:[]},
   {id:"12",name:"Grade 12",course:"Calculus",terms:[
     {name:"Flipped Math Calculus · Version 1",modules:[

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13.2 Sine and Cosine Ratios – Eid Al Etihad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, clear classroom task for below-level Grade 10 students, festive but calm
+   IDEA: a National Day "mission card" — each question is a real UAE scene measured with sin and cos
+   PICTURE: a kite over the skyline, its string is the hypotenuse, sides named
+   COLOUR and TYPE: UAE flag green leads, red accent, black ink on white; Lexend for easy reading
+   LAYOUT: hero (title + scene), then parts A–E as stacked question cards, results card at the end */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#15191c,#eef2ef);--mut:light-dark(#56616a,#a3b0a9);
+--card:light-dark(#f4f8f5,#161e1a);--line:light-dark(#dbe4de,#2b3631);
+--green:light-dark(#00843D,#35b86f);--red:light-dark(#C8102E,#ff5d70);--soft:light-dark(#e3f3ea,#173325);
+--bad:light-dark(#fde8eb,#3a1a20);--sky:light-dark(#e8f3f9,#13212a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.flag{display:grid;grid-template-columns:1fr 3fr;height:14px}.flag i{background:var(--red)}
+.flag b{background:linear-gradient(#00843D 0 33.3%,#fff 33.3% 66.6%,#111 66.6%)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:6px 0 12px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:0 0 4px}h3{font-size:17px;margin:0}
+.kick{color:var(--green);font-weight:600}.mut{color:var(--mut)}
+.lo{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.formula{font-size:26px;font-weight:700;color:var(--green);margin:4px 0}
+.scene{background:var(--sky);border-radius:18px;overflow:hidden}.scene svg{display:block;width:100%;height:auto}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:14px}
+label{font-size:14px;color:var(--mut);display:block}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.meter{flex:1 1 160px;height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.meter div{height:100%;width:0;background:var(--green);transition:width .4s}
+.part{margin-top:34px}.part p{margin:4px 0 14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.q.done{border-color:var(--green);box-shadow:inset 6px 0 0 var(--green)}
+.q svg{width:100%;height:auto;max-height:250px;display:block;margin:auto}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:15px;margin-right:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.row input{flex:1 1 140px;width:auto}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--green)}button:disabled{opacity:.55;cursor:default}.pick button.ok:disabled{opacity:1}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pick button{background:transparent;color:var(--ink);border-color:var(--line)}
+.pick button.ok{background:var(--green);border-color:var(--green);color:#fff}.pick button.no{border-color:var(--red);color:var(--red)}
+.fb{margin-top:10px;border-radius:10px;padding:0}.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:var(--soft)}.fb.no{background:var(--bad)}
+.steps{margin:8px 0 0;padding-left:22px}.steps li{margin:2px 0}
+.tip{font-size:15px;color:var(--mut)}
+.result{background:var(--soft);border-radius:18px;padding:22px;margin-top:34px}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;color:var(--green);line-height:1}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sides div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
+footer{font-size:14px;color:var(--mut)}
+.calc-tip{margin-top:6px}.calc-tip a{color:var(--green);font-weight:600}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.who,.sides{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.meter div{transition:none}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 3px;font-size:.92em}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+.formula .fr{font-size:.8em}
+</style>
+</head>
+<body>
+<div class="flag"><i></i><b></b></div>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <a class="back" href="../worksheets.html#grade-10">← All worksheets</a>
+    <div class="kick">Grade 10 Geometry · Eid Al Etihad edition</div>
+    <h1>13.2 Sine and Cosine Ratios</h1>
+    <div class="lo"><b>LO:</b> I can use sine and cosine ratios and their inverses to find side lengths and angle measures in right triangles.<br>
+      <span class="tip">Standards: G-SRT.C.6, G-SRT.C.7, G-SRT.C.8</span></div>
+    <div class="formula">sin θ = <span class="fr"><i>opposite</i><i>hypotenuse</i></span></div><div class="formula">cos θ = <span class="fr"><i>adjacent</i><i>hypotenuse</i></span></div>
+    <div class="tip">Remember <b>SOH CAH TOA</b>. Set your calculator to <b>DEG</b> mode. To find an angle, use <b>sin⁻¹</b> or <b>cos⁻¹</b> (SHIFT + sin, or <b>2nd</b> + sin on the Calculator button).</div>
+    <div class="tip calc-tip">Need a calculator? Tap <b>Calculator</b> at the bottom right. <a href="#" data-calc-video>▶ Watch how to use it</a></div>
+    <div class="who">
+      <div><label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="First and last name"></div>
+      <div><label for="cl">Class</label><input id="cl" placeholder="e.g. 10B6"></div>
+    </div>
+  </div>
+  <div class="scene" aria-label="A child flies a kite. The kite string is the hypotenuse, the height of the kite is the opposite side and the ground is the adjacent side.">
+    <svg viewBox="0 0 640 400" role="img">
+      <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient></defs>
+      <rect width="640" height="400" fill="url(#sk)"/>
+      <circle cx="560" cy="62" r="32" fill="#ffd34d"/>
+      <g fill="#9fb4c2"><rect x="380" y="250" width="44" height="110"/><rect x="430" y="222" width="34" height="138"/><rect x="520" y="238" width="40" height="122"/><rect x="566" y="208" width="30" height="152"/></g>
+      <path d="M470 360 L480 170 L484 80 L486 40 L488 80 L492 170 L502 360Z" fill="#7d93a3"/>
+      <rect x="0" y="352" width="640" height="48" fill="#e9dcbc"/>
+      <path d="M100 322 L360 322 L360 92Z" fill="#00843D" fill-opacity=".12" stroke="none"/>
+      <line x1="100" y1="322" x2="360" y2="92" stroke="#15191c" stroke-width="2.5"/>
+      <line x1="360" y1="92" x2="360" y2="322" stroke="#00843D" stroke-width="3" stroke-dasharray="9 7"/>
+      <line x1="100" y1="322" x2="360" y2="322" stroke="#00843D" stroke-width="3" stroke-dasharray="9 7"/>
+      <path d="M346 322 v-14 h14" fill="none" stroke="#15191c" stroke-width="2.5"/>
+      <g transform="translate(360 92) rotate(-12)"><path d="M0 -40 L26 0 L0 44 L-26 0Z" fill="#00843D"/><path d="M0 -40 L26 0 L-26 0Z" fill="#fff"/><path d="M-26 0 L0 44 L0 -40Z" fill="#C8102E" opacity=".9"/><path d="M0 44 q8 16 -4 30 q-10 12 4 26" fill="none" stroke="#111" stroke-width="2"/></g>
+      <path d="M148 322 A48 48 0 0 0 136 290" fill="none" stroke="#C8102E" stroke-width="4"/>
+      <text x="156" y="312" font-size="24" font-weight="700" fill="#C8102E">θ</text>
+      <g fill="#15191c"><circle cx="90" cy="302" r="10"/><rect x="84" y="313" width="12" height="40" rx="5"/></g>
+      <g font-family="Lexend,sans-serif" font-size="19" font-weight="600">
+        <text x="372" y="225" fill="#00843D">opposite</text>
+        <text x="230" y="344" text-anchor="middle" fill="#00843D">adjacent</text>
+        <text x="215" y="190" text-anchor="end" fill="#15191c">hypotenuse (string)</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap"><b id="sc">Score 0 / 15</b><div class="meter"><div id="mt"></div></div><span class="tip" id="lv">Let’s start!</span></div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <section class="part"><h2>Part A · Choose the ratio</h2><p class="mut">Warm-up. Which two sides do you have or need? Tap sin, cos or tan.</p><div id="A"></div></section>
+  <section class="part"><h2>Part B · Find sin θ and cos θ</h2><p class="mut">Type your answer as a decimal (like 0.38).</p><div id="B"></div></section>
+  <section class="part"><h2>Part C · Find a missing side</h2><p class="mut">Use sin or cos to find the side. Round to the nearest tenth.</p><div id="C"></div></section>
+  <section class="part"><h2>Part D · Find a missing angle</h2><p class="mut">Use sin⁻¹ or cos⁻¹. Round to the nearest degree.</p><div id="D"></div></section>
+  <section class="part"><h2>Part E · Critical thinking</h2><p class="mut">Two-step problems. Take your time and read carefully.</p><div id="E"></div></section>
+
+  <section class="result" id="res">
+    <h2>My result</h2>
+    <p class="mut" id="who">Write your name at the top.</p>
+    <div class="big" id="big">0 / 15</div>
+    <div class="sides" id="brk"></div>
+    <div class="row"><button id="copy">Copy my result</button><button class="ghost" id="reset">Start again</button></div>
+    <p class="tip" id="cmsg">When you finish, send your result to your teacher, or copy it / take a screenshot for Microsoft Teams.</p>
+    <div id="ais-report"></div>
+  </section>
+  <footer><p>Diagrams are not drawn to scale.</p></footer>
+</div></main>
+
+<script>
+{
+const fr=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+
+const G='#00843D',R='#C8102E',INK='currentColor';
+function tri(o){
+  const ax=60,by=190,cx=270,w=cx-ax,h=Math.max(46,Math.min(160,w*o.r)),ty=by-h;
+  let deco='',fill=G,fo=.1,under='';
+  if(o.deco==='flag') deco=`<rect x="${cx-2}" y="${ty-10}" width="5" height="${h+10}" fill="#6b747b"/><g transform="translate(${cx+3} ${ty-8}) scale(.9)"><rect width="12" height="27" fill="${R}"/><rect x="12" width="36" height="9" fill="${G}"/><rect x="12" y="9" width="36" height="9" fill="#fff" stroke="#bbb" stroke-width=".5"/><rect x="12" y="18" width="36" height="9" fill="#111"/></g>`;
+  if(o.deco==='kite'){deco=`<g transform="translate(${cx} ${ty}) rotate(-12)"><path d="M0 -18 L12 0 L0 20 L-12 0Z" fill="${G}"/><path d="M0 -18 L12 0 L-12 0Z" fill="#fff"/><path d="M-12 0 L0 20 L0 -18Z" fill="${R}" opacity=".9"/></g>`;
+    under=`<line x1="${ax}" y1="${by}" x2="${ax}" y2="${by+26}" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/><line x1="${ax-30}" y1="${by+26}" x2="${cx+40}" y2="${by+26}" stroke="#c9a86a" stroke-width="3"/><text x="${ax-8}" y="${by+18}" text-anchor="end" class="s">${o.hand}</text>`;}
+  if(o.deco==='wall'){deco=`<rect x="${cx}" y="${ty-14}" width="22" height="${h+14}" fill="#8aa0ae" opacity=".45"/>`;fill='#c9a86a';fo=.25}
+  if(o.deco==='ramp'){fill='#c9a86a';fo=.45}
+  if(o.deco==='zip'){deco=`<rect x="${cx-6}" y="${ty-12}" width="16" height="${h+12}" fill="#8aa0ae" opacity=".5"/>`;fill='#9fd3f0';fo=.3}
+  if(o.deco==='garden'){fill='#7cc576';fo=.35}
+  const hl=Math.hypot(w,h),r=34;let arc,lab;
+  if(o.at==='top'){const ux=-w/hl,uy=h/hl;arc=`M${cx} ${ty+r} A${r} ${r} 0 0 1 ${cx+r*ux} ${ty+r*uy}`;lab=`<text x="${cx-14}" y="${ty+r+22}" text-anchor="end" class="ang">${o.ang}</text>`}
+  else{const ux=w/hl,uy=-h/hl;arc=`M${ax+r} ${by} A${r} ${r} 0 0 0 ${ax+r*ux} ${by+r*uy}`;const m=Math.atan2(h,w)/2;lab=o.r<.35?`<text x="${ax-8}" y="${by-8}" text-anchor="end" class="ang">${o.ang||'θ'}</text>`:`<text x="${ax+(r+10)*Math.cos(m)}" y="${by-(r+10)*Math.sin(m)+6}" class="ang">${o.ang||'θ'}</text>`}
+  const vn=o.names?`<text x="${ax-10}" y="${by+20}" text-anchor="end" class="l">${o.names[0]}</text><text x="${cx+10}" y="${by+20}" class="l">${o.names[1]}</text><text x="${cx+10}" y="${ty-4}" class="l">${o.names[2]}</text>`:'';
+  return `<svg viewBox="0 0 380 236" role="img" aria-label="Right triangle diagram"><style>.l{font:600 15px Lexend,sans-serif;fill:${INK}}.s{font:600 13px Lexend,sans-serif;fill:${INK}}.ang{font:700 17px Lexend,sans-serif;fill:${R}}</style>
+  ${under}${o.deco==='wall'||o.deco==='zip'?deco:''}
+  <path d="M${ax} ${by} L${cx} ${by} L${cx} ${ty}Z" fill="${fill}" fill-opacity="${fo}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+  ${o.deco==='wall'||o.deco==='zip'?'':deco}
+  <path d="M${cx-13} ${by} v-13 h13" fill="none" stroke="${INK}" stroke-width="2"/>
+  <path d="${arc}" fill="none" stroke="${R}" stroke-width="3"/>${lab}${vn}
+  ${o.v?`<text x="${cx+(o.deco==='wall'?28:12)}" y="${ty+h/2+5}" class="l">${o.v}</text>`:''}
+  ${o.b?`<text x="${ax+w/2}" y="${o.deco==='kite'?by-8:by+24}" text-anchor="middle" class="l">${o.b}</text>`:''}
+  ${o.h?`<text x="${ax+w/2-14}" y="${by-h/2-12}" text-anchor="end" class="l">${o.h}</text>`:''}
+  </svg>`;
+}
+
+const Q=[
+{p:'A',id:'a1',kind:'pick',opts:['sin','cos','tan'],t:'A rope goes from the ground to the top of the school flagpole. You know <b>the rope</b> and you need <b>the flagpole’s height</b>. Which ratio do you use?',ans:'sin',d:{deco:'flag',r:.75,v:'height ?',b:'',h:'rope'},hint:'The height is opposite θ and the rope is the hypotenuse. O and H → SOH.'},
+ {p:'A',id:'a2',kind:'pick',opts:['sin','cos','tan'],t:'Same flagpole. Now you know <b>the rope</b> and you need <b>the distance along the ground</b>. Which ratio?',ans:'cos',d:{deco:'flag',r:.75,v:'',b:'ground ?',h:'rope'},hint:'The ground touches θ, so it is adjacent. A and H → CAH.'},
+ {p:'A',id:'a3',kind:'pick',opts:['sin','cos','tan'],t:'You know <b>the distance along the ground</b> and you need <b>the height</b>. Which ratio?',ans:'tan',d:{deco:'flag',r:.75,v:'height ?',b:'ground',h:''},hint:'Opposite and adjacent, no hypotenuse. O and A → TOA.'},
+ {p:'B',id:'b1',t:'A triangle-shaped National Day banner has opposite = 5 cm, adjacent = 12 cm and hypotenuse = 13 cm. Find sin θ. Give a decimal to 2 places.',ans:5/13,tol:.006,d:{r:.42,v:'5 cm',b:'12 cm',h:'13 cm'},hint:`sin θ = ${fr('opposite','hypotenuse')}. Do not use 12: it is adjacent.`,steps:[`sin θ = ${fr('opposite','hypotenuse')}`,`sin θ = ${fr(5,13)}`,'sin θ ≈ 0.38']},
+ {p:'B',id:'b2',t:'A ramp triangle has sides 9 m (opposite θ), 40 m (adjacent to θ) and 41 m (hypotenuse). Find cos θ. Give a decimal to 2 places.',ans:40/41,tol:.006,d:{deco:'ramp',r:.25,v:'9 m',b:'40 m',h:'41 m'},hint:`cos θ = ${fr('adjacent','hypotenuse')}.`,steps:[`cos θ = ${fr('adjacent','hypotenuse')}`,`cos θ = ${fr(40,41)}`,'cos θ ≈ 0.98']},
+ {p:'B',id:'b3',t:'sin 34° ≈ 0.559. <b>Without a calculator</b>, what is cos 56°?',ans:.559,tol:.002,d:{r:.67,v:'',b:'',h:'',ang:'34°'},hint:'34° + 56° = 90°. The sine of an angle equals the cosine of its complement.',steps:['34° and 56° are complementary (they add to 90°)','So cos 56° = sin 34°','cos 56° ≈ 0.559']},
+ {p:'C',id:'c1',t:'Mariam flies a kite on the beach. The string is 30 m long and makes a 50° angle of elevation. Her hand is 1.5 m above the sand. How high is the kite above the sand?',unit:'m',ans:24.48,tol:.15,d:{deco:'kite',r:1.1,v:'h',b:'',h:'30 m',ang:'50°',hand:'1.5 m'},hint:'sin 50° = h ÷ 30. Then add the 1.5 m from her hand to the sand.',steps:[`sin 50° = ${fr('h',30)}`,'h = 30 × sin 50° ≈ 22.98 m','Height above sand = 22.98 + 1.5 ≈ 24.5 m']},
+ {p:'C',id:'c2',t:'A 5 m ladder leans against a wall. It makes a 72° angle with the ground. How high up the wall does it reach?',unit:'m',ans:4.755,tol:.15,d:{deco:'wall',r:1.2,v:'x = ?',b:'',h:'5 m',ang:'72°'},hint:'The wall height is opposite 72°. The ladder is the hypotenuse → sin.',steps:[`sin 72° = ${fr('x',5)}`,'x = 5 × sin 72°','x = 5 × 0.9511 ≈ 4.8 m']},
+ {p:'C',id:'c3',t:'A wheelchair ramp at a mall entrance rises 0.9 m. It makes a 6° angle with the ground. How long is the ramp surface, L?',unit:'m',ans:8.610,tol:.15,d:{deco:'ramp',r:.2,v:'0.9 m',b:'',h:'L = ?',ang:'6°'},hint:'L is the hypotenuse and is on the bottom of the fraction, so divide: L = 0.9 ÷ sin 6°.',steps:[`sin 6° = ${fr(0.9,'L')}`,'L = 0.9 ÷ sin 6°','L = 0.9 ÷ 0.1045 ≈ 8.6 m']},
+ {p:'C',id:'c4',t:'A desert zipline cable starts on a tower. It lands 120 m away (measured along the ground). The cable makes a 15° angle with the ground. How long is the cable, c?',unit:'m',ans:124.23,tol:.15,d:{deco:'zip',r:.35,v:'',b:'120 m',h:'c = ?',ang:'15°'},hint:'120 m is adjacent and c is the hypotenuse → cos. c is on the bottom, so divide.',steps:[`cos 15° = ${fr(120,'c')}`,'c = 120 ÷ cos 15°','c = 120 ÷ 0.9659 ≈ 124.2 m']},
+ {p:'D',id:'d1',t:'A 6 m ladder stands with its foot 1.8 m from a wall. Find the angle θ between the ladder and the ground.',unit:'°',ans:72.54,tol:.7,d:{deco:'wall',r:1.2,v:'',b:'1.8 m',h:'6 m',ang:'θ'},hint:`cos θ = ${fr(1.8,6)} = 0.3. Then press SHIFT + cos.`,steps:[`cos θ = ${fr(1.8,6)} = 0.3`,'θ = cos⁻¹(0.3)','θ ≈ 72.5° ≈ 73°']},
+ {p:'D',id:'d2',t:'An 8 m long ramp rises 0.6 m. Find the angle θ it makes with the ground.',unit:'°',ans:4.29,tol:.7,d:{deco:'ramp',r:.2,v:'0.6 m',b:'',h:'8 m',ang:'θ'},hint:`sin θ = ${fr(0.6,8)} = 0.075. Then use sin⁻¹.`,steps:[`sin θ = ${fr(0.6,8)} = 0.075`,'θ = sin⁻¹(0.075)','θ ≈ 4.3° ≈ 4°']},
+ {p:'D',id:'d3',t:'A zipline cable is 300 m long. It drops 90 m from the start to the end. Find the angle θ between the cable and the ground.',unit:'°',ans:17.46,tol:.7,d:{deco:'zip',r:.35,v:'90 m',b:'',h:'300 m',ang:'θ'},hint:'90 m is opposite θ and 300 m is the hypotenuse → sin⁻¹.',steps:[`sin θ = ${fr(90,300)} = 0.3`,'θ = sin⁻¹(0.3)','θ ≈ 17.5° ≈ 17°']},
+ {p:'E',id:'e1',t:'Khalid fences a right-triangle vegetable garden. The right angle is at A. AB = 12 ft and m∠B = 35°. Fencing is sold only in <b>whole feet</b>. How many feet must he buy?',unit:'ft',ans:36,tol:.01,d:{deco:'garden',r:.7,v:'AC',b:'12 ft',h:'BC',ang:'35°',names:['B','A','C']},hint:'Find AC with tan and BC with cos. Add all three sides. Then round UP.',steps:['AC = 12 × tan 35° ≈ 8.40 ft',`cos 35° = ${fr(12,'BC')} → BC = 12 ÷ cos 35° ≈ 14.65 ft`,'Perimeter = 12 + 8.40 + 14.65 ≈ 35.05 ft','Round UP: he must buy 36 ft']},
+ {p:'E',id:'e2',t:'A ladder leans on a wall. The top is 4.2 m above the ground. The angle between the ladder and the <b>wall</b> is 18°. How far is the foot of the ladder from the wall?',unit:'m',ans:1.3647,tol:.15,d:{deco:'wall',r:1.3,v:'4.2 m',b:'x = ?',h:'',ang:'18°',at:'top'},hint:'Look from the 18° angle at the top. 4.2 m is next to it (adjacent). x is opposite. Use tan, not sin!',steps:['From the 18° angle: 4.2 m is adjacent, x is opposite',`tan 18° = ${fr('x',4.2)}`,'x = 4.2 × tan 18° ≈ 1.4 m']}
+];
+
+const KEY='sincos132-uae';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.q=S.q||{};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const parse=s=>{s=String(s).trim().replace(/,/g,'.').replace(/[^0-9.\/\-]/g,'');if(!s)return NaN;if(s.includes('/')){const[a,b]=s.split('/').map(Number);return b?a/b:NaN}return Number(s)};
+let n=0;
+for(const q of Q){
+  n++;const box=document.createElement('article');box.className='q';box.id='q-'+q.id;
+  const opts=q.opts||['Opposite','Adjacent','Hypotenuse'];
+  const ctl=q.kind==='pick'
+    ?`<div class="pick">${opts.map(o=>`<button type="button" data-o="${o}">${o}</button>`).join('')}</div>`
+    :`<div class="row"><input inputmode="decimal" aria-label="Answer for question ${n}" placeholder="Your answer${q.unit?' ('+q.unit+')':''}"><button type="button" class="chk">Check</button></div>`;
+  box.innerHTML=`<div><h3><span class="num">${n}</span>Question ${n}</h3><p>${q.t}</p>${ctl}<div class="fb" aria-live="polite"></div></div><div>${tri(q.d)}</div>`;
+  $(q.p).appendChild(box);
+  const fb=box.querySelector('.fb'),st=S.q[q.id]||(S.q[q.id]={done:false,tries:0,v:''});
+  const show=(ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.innerHTML=msg};
+  const stepsHtml=(part)=>{if(!q.steps)return '';const L=part?q.steps.slice(0,-1).concat(['Now finish this last step yourself.']):q.steps;return `<ol class="steps">${L.map(s=>`<li>${s}</li>`).join('')}</ol>`};
+  const win=()=>{box.classList.add('done');show(true,'<b>Correct! Well done.</b>'+stepsHtml())};
+  const judge=ok=>{
+    if(ok){st.done=true;win()}
+    else{st.tries++;show(false,st.tries<2||!q.steps?`<b>Not yet.</b> Hint: ${q.hint}`:`<b>Not yet.</b> Follow these steps, then try again:${stepsHtml(true)}`)}
+    save();score();
+  };
+  if(q.kind==='pick'){
+    box.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{
+      if(st.done)return;const ok=b.dataset.o===q.ans;b.classList.add(ok?'ok':'no');judge(ok);
+      if(ok)box.querySelectorAll('.pick button').forEach(x=>x.disabled=true)}));
+    if(st.done){box.querySelectorAll('.pick button').forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add('ok')});win()}
+  }else{
+    const inp=box.querySelector('input'),btn=box.querySelector('.chk');inp.value=st.v||'';
+    const go=()=>{if(st.done)return;st.v=inp.value;const v=parse(inp.value);
+      if(isNaN(v)){show(false,'Type a number first, like 6.1 or 0.75.');return}
+      const ok=Math.abs(v-q.ans)<=q.tol;judge(ok);if(ok){inp.disabled=true;btn.disabled=true}};
+    btn.addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+    if(st.done){inp.disabled=true;btn.disabled=true;win()}
+  }
+}
+const parts={"A": "Choose the ratio", "B": "Find sin θ and cos θ", "C": "Missing side", "D": "Missing angle", "E": "Critical thinking"};
+const TITLE='13.2 Sine and Cosine Ratios';
+function score(){
+  const got=Q.filter(q=>S.q[q.id]&&S.q[q.id].done).length,tot=Q.length;
+  $('sc').textContent=`Score ${got} / ${tot}`;$('mt').style.width=(got/tot*100)+'%';$('big').textContent=`${got} / ${tot}`;
+  $('lv').textContent=got===tot?'All done – amazing!':got>=tot*.66?'Nearly there!':got>=tot*.33?'Good progress!':'Let’s start!';
+  $('brk').innerHTML=Object.keys(parts).map(k=>{const qs=Q.filter(q=>q.p===k);const g=qs.filter(q=>S.q[q.id]&&S.q[q.id].done).length;return `<div><b>${g} / ${qs.length}</b><br>${parts[k]}</div>`}).join('');
+  const nm=($('nm').value||'').trim(),cl=($('cl').value||'').trim();
+  $('who').textContent=nm?`${nm}${cl?' · '+cl:''} · ${TITLE} · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`:'Write your name at the top.';
+  document.dispatchEvent(new Event('ais-ws-change'));
+}
+$('nm').value=S.nm||'';$('cl').value=S.cl||'';
+window.AISWS={id:'g10-geometry-13-2',title:TITLE,grade:'10',parts,
+  get:()=>({name:$('nm').value,cls:$('cl').value,items:Q.map(q=>{const s=S.q[q.id]||{};return q.p+(s.done?1:0)+Math.min(9,s.tries||0)})})};
+['nm','cl'].forEach(id=>$(id).addEventListener('input',()=>{S[id]=$(id).value;save();score()}));
+$('copy').addEventListener('click',async()=>{
+  const got=Q.filter(q=>S.q[q.id]&&S.q[q.id].done).length;
+  const txt=`${($('nm').value||'Name').trim()} – ${($('cl').value||'Class').trim()} – ${TITLE} – Score ${got}/${Q.length}${window.AIS_GAME?' – '+window.AIS_GAME.summary():''} – ${new Date().toLocaleDateString('en-GB')}`;
+  try{await navigator.clipboard.writeText(txt);$('cmsg').textContent='Copied! Paste it in Microsoft Teams.'}
+  catch(e){$('cmsg').textContent='Copy did not work here. Take a screenshot of this box instead.'}
+});
+let armed=false;
+$('reset').addEventListener('click',()=>{
+  if(!armed){armed=true;$('reset').textContent='Tap again to clear all answers';setTimeout(()=>{armed=false;$('reset').textContent='Start again'},4000);return}
+  S={q:{},nm:$('nm').value,cl:$('cl').value};save();location.reload();
+});
+score();
+
+}
+</script>
+</body>
+</html>
