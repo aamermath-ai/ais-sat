@@ -8,6 +8,8 @@ const GRADES=[
   {id:"8",name:"Grade 8",course:"Mathematics",terms:[]},
   {id:"9",name:"Grade 9",course:"Algebra 1",terms:[
     {name:"Term 1",modules:[
+      {name:"Revision",topic:"Term 1 exam revision",items:[
+        {code:"T1",ws:"rev-g9-t1",title:"Term 1 Revision: real exam practice",sub:"Exam mode · 54 questions · step-by-step solutions · practice by skill · paper worksheet",file:"worksheets/revision.html?g=9",dyn:true}]},
       {name:"Module 2",topic:"Equations in One Variable",items:[
         {code:"2.2",ws:"g9-algebra-2-2",title:"Solve Multi-step Linear Equations",sub:"Eid Al Etihad edition · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-2-2-multi-step-equations.html"}]},
       {name:"Module 3",topic:"Linear Equations",items:[
@@ -18,6 +20,8 @@ const GRADES=[
         {code:"4.1",ws:"g9-algebra-4-1-quiz",title:"Relations and Functions Quiz",sub:"Quiz · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-quiz.html"}]}]}]},
   {id:"10",name:"Grade 10",course:"Geometry",terms:[
     {name:"Term 1",modules:[
+      {name:"Revision",topic:"Term 1 exam revision",items:[
+        {code:"T1",ws:"rev-g10-t1",title:"Term 1 Revision: real exam practice",sub:"Exam mode · 51 questions · step-by-step solutions · practice by skill · paper worksheet",file:"worksheets/revision.html?g=10",dyn:true}]},
       {name:"Module 13",topic:"Trigonometry with Right Triangles",items:[
         {code:"13.1",ws:"g10-geometry-13-1",title:"Tangent Ratio",sub:"Eid Al Etihad edition · 14 interactive questions with hints and worked steps",file:"worksheets/g10-geometry-13-1-tangent-ratio.html"},
         {code:"13.2",ws:"g10-geometry-13-2",title:"Sine and Cosine Ratios",sub:"Eid Al Etihad edition · 15 interactive questions with hints and worked steps",file:"worksheets/g10-geometry-13-2-sine-cosine-ratios.html"},

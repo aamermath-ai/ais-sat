@@ -303,3 +303,12 @@ The site can count anonymous usage: **daily visitors, questions practised, accur
 ## 8. Contact
 
 Mathematics Department, American International School.
+
+## Term revision worksheets (worksheets/revision.html?g=9 / ?g=10)
+
+- **Page:** `source/revision.html`, built to `worksheets/revision.html`. Questions, answers and step-by-step solutions: `source/worksheets/revision/g9-term1.json` and `g10-term1.json` (same questions as the school's intervention worksheets). The PDFs in that folder are copied next to the page for the "Download the worksheet" button.
+- **Exam mode:** full screen, timer (45/60/90/120 min or none), one question per screen, question map, flags, typed answers with a symbol keypad. Leaving the screen shows a warning and is counted (not punished). Results: multiple choice and numbers are marked automatically; written answers are self-marked against the solutions. Per-part bars and a "skills to revise" list.
+- **Practice by skill:** key concept, worked example, 3 questions, Check my answer, Show the solution.
+- **On paper:** students upload photos/PDF of the corrected worksheet. Apps Script `rev-upload` saves them in the Drive folder "Omega revision uploads" and the "RevisionUploads" tab; admin.html → **Revision uploads** lists them.
+- **Send to my teacher / class codes:** worksheet ids `rev-g9-t1` and `rev-g10-t1` (one item per question). Listed under each grade's Term 1 → Revision.
+- **Adding Term 2:** add a JSON file (same shape, new `id` and `grade`), and extend `revision.html` to pick it by `?t=` if two terms share a grade.

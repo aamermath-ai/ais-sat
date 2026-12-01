@@ -1,0 +1,605 @@
+<title>Term 1 Revision · Omega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<style>
+/* Omega Term revision (source/revision.html → worksheets/revision.html?g=9|10).
+   Exam mode (timed, full screen, one question at a time), results with step-by-step solutions,
+   practice by skill, and the paper worksheet (download, then upload the corrected copy). */
+:root{--bg:#eef1f5;--paper:#fff;--ink:#14181f;--mut:#5b6573;--line:#d8dee6;--acc:#1d5fd1;--acc-s:#e8f0ff;--good:#1a7f45;--good-s:#e6f5ec;--bad:#c8102e;--bad-s:#fdebee;--warn:#b86e00;--warn-s:#fff4e0;--navy:#1f3a68;--green:#00843D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 70px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(20,30,60,.06)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--acc-s);color:var(--acc)}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--bad)}
+.btn.sm{padding:8px 14px;font-size:15px;border-radius:10px}
+.in{font:inherit;font-size:17px;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.in:focus{outline:none;border-color:var(--acc)}
+textarea.in{min-height:120px;resize:vertical;line-height:1.5}
+.lbl{display:block;font-weight:600;font-size:14px;color:var(--mut);margin:0 0 6px}
+.msg{padding:12px 14px;border-radius:12px;background:var(--warn-s);color:#7a4b00;font-weight:600}
+.msg.err{background:var(--bad-s);color:var(--bad)}
+.msg.ok{background:var(--good-s);color:var(--good)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top img{width:34px;height:34px;border-radius:9px}
+.top .brand{font-weight:800;letter-spacing:.02em}
+.top .sp{flex:1}
+.top a{font-weight:600;text-decoration:none;font-size:15px}
+/* home */
+.cover{padding:26px clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:18px}
+.cv-head{display:flex;gap:16px;align-items:center}
+.cv-head img{width:64px;height:64px;border-radius:16px;flex:none}
+.cv-head h1{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15}
+.cv-head p{margin:2px 0 0;color:var(--mut);font-weight:600}
+.grades{display:flex;gap:8px;flex-wrap:wrap}
+.grades a{padding:7px 14px;border-radius:999px;border:2px solid var(--line);font-weight:700;text-decoration:none;color:var(--ink);font-size:15px}
+.grades a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.facts div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-size:22px}
+.facts span{color:var(--mut);font-size:14px}
+.howto{background:#f7f9fc;border-left:4px solid var(--navy);padding:12px 14px;border-radius:0 12px 12px 0;margin:0}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media (max-width:560px){.who{grid-template-columns:1fr}}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.mode{padding:20px;display:flex;flex-direction:column;gap:10px}
+.mode h2{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h2 i{font-style:normal;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.mode p{margin:0;color:var(--mut);font-size:15.5px}
+.mode ul{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+.mode .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.mode select{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+/* exam */
+.xbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.xbar .t{font-weight:700;font-size:15px}
+.xbar .sp{flex:1}
+.xbar .clock{font:800 20px/1 ui-monospace,Menlo,monospace;background:rgba(255,255,255,.14);padding:7px 11px;border-radius:10px}
+.xbar .clock.low{background:#ffcf33;color:#3b2a00}
+.xbar button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.xbar button.fin{background:#fff;color:var(--navy)}
+.qcard{padding:22px clamp(16px,4vw,34px);margin-top:16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-weight:600;font-size:14.5px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--acc-s);color:var(--acc);font-weight:700;font-size:13px}
+.tag.p-A{background:#e6f5ec;color:#11683a}.tag.p-B{background:#e8f0ff;color:#1d5fd1}.tag.p-C{background:#fbeaf0;color:#a1123a}
+.qnum{font-size:24px;font-weight:800;margin:8px 0 2px}
+.intro{color:var(--mut);font-style:italic;margin:4px 0 8px}
+.qtext{font-size:18.5px;margin:6px 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:17px}
+.opt b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none;font-size:15px}
+.opt.sel{border-color:var(--acc);background:var(--acc-s)}
+.opt.sel b{background:var(--acc);color:#fff}
+.opt.key{border-color:var(--good);background:var(--good-s)}
+.opt.bad{border-color:var(--bad);background:var(--bad-s)}
+.numrow{display:flex;gap:10px;align-items:center;max-width:420px}
+.numrow .unit{color:var(--mut);font-weight:600;white-space:nowrap}
+.kp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.kp button{min-width:40px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#f7f9fc;font-size:17px}
+.kp button:active{background:var(--acc-s)}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.flag.on{background:#fff1c2;color:#7a5600}
+.map{padding:16px;margin-top:14px}
+.map h3{margin:0 0 10px;font-size:16px}
+.mrow{display:flex;gap:6px;align-items:center;margin:0 0 6px;flex-wrap:wrap}
+.mrow span{width:44px;color:var(--mut);font-size:13px;font-weight:700}
+.mrow button{width:40px;height:36px;border-radius:9px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;position:relative}
+.mrow button.ans{background:var(--navy);border-color:var(--navy);color:#fff}
+.mrow button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.mrow button.fl::after{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:#ffb300;border:2px solid #fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:8px}
+#lock{position:fixed;inset:0;z-index:200;background:rgba(200,16,46,.96);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
+#lock div{max-width:520px}
+#lock h2{font-size:28px;margin:0 0 10px}
+#lock .btn{background:#fff;color:var(--bad);margin-top:16px}
+.modal{position:fixed;inset:0;z-index:150;background:rgba(10,20,40,.5);display:grid;place-items:center;padding:16px}
+.modal .card{max-width:460px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px}
+/* results */
+.res-top{padding:24px clamp(16px,4vw,34px);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:600px){.res-top{grid-template-columns:1fr}}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),#e3e8ef 0);margin:auto}
+.ring div{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:26px;line-height:1.1}
+.ring small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:14.5px}
+@media (max-width:600px){.bar{grid-template-columns:110px 1fr 50px}}
+.bar i{height:10px;border-radius:6px;background:#e3e8ef;position:relative;overflow:hidden}
+.bar i em{position:absolute;inset:0 auto 0 0;background:var(--good);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14.5px}
+.chip.weak{border-color:#f1b3bf;background:var(--bad-s);color:#8c0b22}
+.chip.ok{border-color:#b8e0c6;background:var(--good-s);color:#11683a}
+.sk{padding:18px clamp(16px,4vw,30px);margin-top:14px}
+.sk h3{margin:0 0 4px;font-size:19px}
+.sk .std{color:var(--mut);font-size:13.5px;font-weight:600}
+.rq{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:12px}
+.rq .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.verd{font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.verd.y{background:var(--good-s);color:var(--good)}.verd.n{background:var(--bad-s);color:var(--bad)}.verd.q{background:var(--warn-s);color:var(--warn)}
+.yours{background:#f7f9fc;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.yours .l{display:block;font-size:12.5px;font-weight:700;color:var(--mut);white-space:normal}
+.final{margin:6px 0;font-weight:600}
+details.sol{margin:8px 0;border:1px solid #cfe3d7;border-radius:12px;background:#f6fbf8}
+details.sol summary{padding:10px 12px;font-weight:700;color:#11683a;cursor:pointer}
+details.sol ol{margin:0;padding:0 16px 12px 36px}
+details.sol li{margin:4px 0}
+.selfm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.selfm span{font-size:14px;color:var(--mut);font-weight:600}
+.selfm button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px}
+.selfm button.y.on{background:var(--good);border-color:var(--good);color:#fff}
+.selfm button.n.on{background:var(--bad);border-color:var(--bad);color:#fff}
+/* practice */
+.concept{background:#eef6ff;border:1px solid #cfe0fb;border-radius:14px;padding:14px 16px;margin:12px 0}
+.example{background:#f6fbf8;border:1px solid #cfe3d7;border-radius:14px;padding:14px 16px;margin:12px 0}
+.concept b.h,.example b.h{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.example b.h{color:#11683a}
+.pq{border-top:1px solid var(--line);padding:16px 0 6px;margin-top:10px}
+.fb{margin-top:8px;font-weight:700}
+.fb.y{color:var(--good)}.fb.n{color:var(--bad)}
+.sklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.skb{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.skb .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--bg);flex:none}
+.skb .tt{flex:1;font-weight:600;font-size:15.5px;line-height:1.3}
+.skb .pg{font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
+.skb.done .n{background:var(--good);color:#fff}
+.dg{margin:8px 0 12px;max-width:100%}
+.dg svg{max-width:100%;height:auto;display:block}
+table.tb{border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+table.tb td{border:1px solid #b9c2ce;padding:6px 14px;text-align:center}
+table.tb td:first-child{background:#f2f5f9;font-weight:700}
+.upl{padding:20px clamp(16px,4vw,30px);margin-top:14px}
+.files{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.files li{background:#f7f9fc;border-radius:10px;padding:8px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.files li.ok{color:var(--good)}.files li.err{color:var(--bad)}
+.drop{border:2px dashed #b9c2ce;border-radius:14px;padding:22px;text-align:center;background:#fafbfd;display:block;cursor:pointer}
+.drop b{display:block;font-size:17px}
+.drop span{color:var(--mut);font-size:14px}
+.katex{font-size:1.05em}
+@media print{.top,.xbar,.noprint,#ais-report,.calc-fab,.calc-panel{display:none!important}body{background:#fff}.card{box-shadow:none}details.sol{break-inside:avoid}details.sol:not([open]) ol{display:block}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a href="../worksheets.html" aria-label="Omega worksheets"><img src="@@LOGO@@" alt=""></a>
+  <span class="brand">Omega</span><span class="sp"></span>
+  <a href="../worksheets.html">All worksheets</a>
+</header>
+
+<!-- ===== HOME ===== -->
+<main class="wrap" id="s-home">
+  <section class="card cover">
+    <div class="cv-head"><img src="@@LOGO@@" alt=""><div><h1 id="h-title">Term 1 Revision</h1><p id="h-sub"></p></div></div>
+    <div class="grades" id="grades"></div>
+    <div id="h-body">
+      <div class="facts" id="facts"></div>
+      <p class="howto" id="howto" style="margin-top:14px"></p>
+      <div class="who" style="margin-top:16px">
+        <div><label class="lbl" for="nm">Your name</label><input class="in" id="nm" maxlength="60" autocomplete="name" placeholder="First and last name"></div>
+        <div><label class="lbl" for="cl">Class</label><input class="in" id="cl" maxlength="12" placeholder="e.g. 9A"></div>
+      </div>
+    </div>
+  </section>
+  <div class="modes" id="modes">
+    <section class="card mode">
+      <h2><i style="background:#e8f0ff">⏱</i>Exam mode</h2>
+      <p>The real exam experience: full screen, a timer, one question at a time and no hints. Type your answers and your reasoning.</p>
+      <ul><li>Your answers are saved as you go</li><li>Then see your score and the <b>step-by-step solutions</b></li></ul>
+      <div class="row" id="ex-new"><select id="dur" aria-label="Time"><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90" selected>90 minutes</option><option value="120">120 minutes</option><option value="0">No time limit</option></select>
+        <button class="btn" id="ex-start">Start the exam</button></div>
+      <div class="row" id="ex-cont" hidden><button class="btn" id="ex-resume">Resume the exam</button><button class="btn ghost" id="ex-restart">Start again</button></div>
+      <div class="row" id="ex-done" hidden><button class="btn green" id="ex-results">See my results</button><button class="btn ghost" id="ex-again">New attempt</button></div>
+      <p class="msg err" id="who-msg" hidden>Write your name and class first.</p>
+    </section>
+    <section class="card mode">
+      <h2><i style="background:#e6f5ec">✎</i>Practice by skill</h2>
+      <p>Learn one skill at a time: the key concept, a worked example and 3 questions. Check each answer and open the step-by-step solution.</p>
+      <div class="row"><button class="btn green" id="pr-open">Choose a skill</button></div>
+    </section>
+    <section class="card mode">
+      <h2><i style="background:#fbeaf0">⇩</i>On paper</h2>
+      <p>Prefer pen and paper? Download the intervention worksheet, do it and correct it, then upload a photo or PDF for your teacher.</p>
+      <div class="row"><a class="btn ghost" id="pdf" download>Download the worksheet (PDF)</a><button class="btn ghost" id="up-open">Upload my corrected worksheet</button></div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== EXAM ===== -->
+<div id="s-exam" hidden>
+  <div class="xbar"><span class="t" id="x-title"></span><span class="sp"></span><span id="x-pos" class="t"></span><span class="clock" id="clock">--:--</span><button id="x-map">Questions</button><button class="fin" id="x-finish">Finish</button></div>
+  <main class="wrap" style="padding-top:0">
+    <section class="card map" id="map" hidden><h3>Go to a question</h3><div id="map-rows"></div><div class="legend"><span>■ answered</span><span>● flagged</span><span>□ not answered</span></div></section>
+    <section class="card qcard" id="qcard"></section>
+    <div class="nav"><button class="btn ghost" id="x-prev">← Back</button><button class="btn ghost flag" id="x-flag">⚑ Flag for review</button><button class="btn" id="x-next">Next →</button></div>
+  </main>
+</div>
+
+<!-- ===== RESULTS ===== -->
+<main class="wrap" id="s-res" hidden>
+  <section class="card res-top">
+    <div class="ring" id="ring" style="--p:0"><div><span id="r-score">0 / 0</span><small>marked correct</small></div></div>
+    <div>
+      <h2 style="margin:0 0 4px" id="r-title">Your results</h2>
+      <p style="margin:0 0 10px;color:var(--mut)" id="r-meta"></p>
+      <p class="msg" id="r-todo" hidden></p>
+      <div class="bars" id="r-bars"></div>
+    </div>
+  </section>
+  <section class="card sk">
+    <h3>Skills</h3><p class="std" style="margin:0 0 10px">Red = revise this skill. Tap a skill to practise it.</p>
+    <div class="chips" id="r-skills"></div>
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost sm" id="r-print">Print my results</button><button class="btn ghost sm" id="r-home">Back to the start</button></div>
+    <div id="ais-report"></div>
+  </section>
+  <div id="r-list"></div>
+</main>
+
+<!-- ===== PRACTICE ===== -->
+<main class="wrap" id="s-prac" hidden>
+  <section class="card cover"><div class="cv-head"><div><h1>Practice by skill</h1><p id="p-sub"></p></div></div><div id="p-list"></div>
+    <div><button class="btn ghost sm" data-home>← Back to the start</button></div></section>
+</main>
+<main class="wrap" id="s-skill" hidden>
+  <section class="card cover" id="skill"></section>
+  <div class="nav"><button class="btn ghost" id="sk-prev">← Previous skill</button><button class="btn ghost" id="sk-list">All skills</button><button class="btn" id="sk-next">Next skill →</button></div>
+</main>
+
+<!-- ===== PAPER UPLOAD ===== -->
+<main class="wrap" id="s-up" hidden>
+  <section class="card upl">
+    <h2 style="margin:0 0 6px">Upload your corrected worksheet</h2>
+    <p style="margin:0 0 14px;color:var(--mut)">Take clear photos of every page (or scan it as one PDF). Your teacher will see them with your name and class.</p>
+    <div class="who" style="margin-bottom:14px"><div><label class="lbl" for="u-nm">Your name</label><input class="in" id="u-nm" maxlength="60"></div><div><label class="lbl" for="u-cl">Class</label><input class="in" id="u-cl" maxlength="12"></div></div>
+    <label class="drop" for="u-file"><b>Choose photos or a PDF</b><span>JPG, PNG or PDF · up to 10 MB each · you can choose several pages</span></label>
+    <input type="file" id="u-file" accept="application/pdf,image/jpeg,image/png,image/*" multiple hidden>
+    <ul class="files" id="u-files"></ul>
+    <p class="msg" id="u-msg" hidden></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn green" id="u-send" disabled>Upload</button><button class="btn ghost" data-home>← Back</button></div>
+  </section>
+</main>
+
+<div id="lock" hidden><div><h2>You left the exam screen</h2><p id="lock-p">In a real exam, leaving the screen is recorded and your teacher is told.</p><button class="btn" id="lock-back">Back to the exam</button></div></div>
+<div class="modal" id="cf" hidden><div class="card"><h3>Finish the exam?</h3><p id="cf-p"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cf-yes">Yes, finish</button><button class="btn ghost" id="cf-no">Keep working</button></div></div></div>
+
+<script>
+const REV=/*@@REV@@*/{};
+const STATS_URL="@@STATS_URL@@";
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+function tex(m,disp){try{return window.katex?katex.renderToString(m,{throwOnError:false,displayMode:!!disp}):"<code>"+esc(m)+"</code>";}catch(e){return esc(m);}}
+function md(s){ // $maths$ (KaTeX), **bold**; everything else is plain text
+  return String(s==null?"":s).split(/(\$[^$]+\$)/).map(p=>p.length>1&&p[0]==="$"&&p[p.length-1]==="$"?tex(p.slice(1,-1)):esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")).join("");
+}
+const qs=new URLSearchParams(location.search);
+let G=String(qs.get("g")||"").replace(/[^0-9]/g,"");
+const IDS=Object.keys(REV).sort((a,b)=>a-b);
+$("grades").innerHTML=IDS.map(g=>`<a href="?g=${g}" class="${g===G?"on":""}">Grade ${g} · ${esc(REV[g].course)}</a>`).join("");
+const D=REV[G];
+if(!D){$("h-sub").textContent="Choose your grade";$("h-body").hidden=true;$("modes").hidden=true;return;}
+
+/* ---------- data ---------- */
+const PARTS=D.parts, SK=D.skills, QS=[];
+SK.forEach(s=>s.qs.forEach(q=>{q.id="s"+s.n+q.label;q.sk=s;QS.push(q);}));
+document.title="Grade "+D.grade+" "+D.title+" · Omega";
+$("h-title").textContent="Grade "+D.grade+" · "+D.title;
+$("h-sub").textContent=D.course+" · Intervention worksheet";
+$("facts").innerHTML=`<div><b>${QS.length}</b><span>questions</span></div><div><b>${SK.length}</b><span>skills</span></div>`+
+  Object.keys(PARTS).map(k=>`<div><b>Part ${k}</b><span>${esc(PARTS[k])}</span></div>`).join("");
+$("howto").textContent=D.howto;
+$("pdf").href="revision/"+encodeURIComponent(D.pdf);
+$("p-sub").textContent="Grade "+D.grade+" · "+D.title;
+
+/* ---------- saved state ---------- */
+const KEY="omega-rev:"+D.id;
+let st={}; try{st=JSON.parse(LS.get(KEY)||"{}")||{};}catch(e){st={};}
+st.pr=st.pr||{ans:{},mk:{},ok:{}};
+function save(){LS.set(KEY,JSON.stringify(st));}
+$("nm").value=st.nm||"";$("cl").value=st.cl||"";
+["nm","cl"].forEach(id=>$(id).addEventListener("input",()=>{st[id]=$(id).value;save();$("who-msg").hidden=true;changed();}));
+
+/* ---------- marking ---------- */
+function num(s){
+  s=String(s==null?"":s).replace(/[−–—]/g,"-").replace(/,/g,"").replace(/≈/g,"").trim().replace(/^[a-zA-Z]{1,3}\s*=\s*/,"");
+  let m=s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)/); if(m){const b=parseFloat(m[2]);return b?parseFloat(m[1])/b:NaN;}
+  m=s.match(/^-?\d*\.?\d+/); return m?parseFloat(m[0]):NaN;
+}
+function numOk(s,ans,tol){const v=num(s);return isFinite(v)&&Math.abs(v-ans)<=(tol==null?0.01:tol)+1e-9;}
+function blank(a){return !a||(a.o==null&&!String(a.v||"").trim()&&!String(a.c||"").trim());}
+// 1 = correct, 0 = not correct, null = the student marks it against the solution
+function verdict(q,a,mk){
+  if(q.kind==="text"&&mk&&mk[q.id]!=null)return mk[q.id];
+  if(blank(a))return 0;
+  if(q.kind==="mc")return a.o===q.answer?1:0;
+  if(q.kind==="num")return numOk(a.v,q.answer,q.tol)?1:0;
+  if(q.check!=null&&String(a.c||"").trim())return numOk(a.c,q.check,q.ctol)?1:0;
+  return null;
+}
+
+/* ---------- diagrams ---------- */
+function plotSvg(p){
+  const x0=p.x0,x1=p.x1,y0=p.y0,y1=p.y1,u=Math.min(300/(x1-x0),300/(y1-y0)),pad=22,W=(x1-x0)*u+2*pad,H=(y1-y0)*u+2*pad;
+  const X=x=>pad+(x-x0)*u,Y=y=>pad+(y1-y)*u, lx=p.lx||((x1-x0)>12?2:1), ly=p.ly||((y1-y0)>12?2:1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="coordinate grid" font-family="Inter,system-ui,sans-serif">`;
+  for(let x=Math.ceil(x0);x<=x1;x++)s+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#e3e8ef"/>`;
+  for(let y=Math.ceil(y0);y<=y1;y++)s+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#e3e8ef"/>`;
+  if(y0<=0&&y1>=0)s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="#333" stroke-width="1.5"/>`;
+  if(x0<=0&&x1>=0)s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="#333" stroke-width="1.5"/>`;
+  const ay=(y0<=0&&y1>=0)?0:y0, ax=(x0<=0&&x1>=0)?0:x0;
+  for(let x=Math.ceil(x0/lx)*lx;x<=x1;x+=lx)if(x)s+=`<text x="${X(x)}" y="${Y(ay)+14}" font-size="11" text-anchor="middle" fill="#5b6573">${x<0?"−"+(-x):x}</text>`;
+  for(let y=Math.ceil(y0/ly)*ly;y<=y1;y+=ly)if(y)s+=`<text x="${X(ax)-5}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#5b6573">${y<0?"−"+(-y):y}</text>`;
+  (p.polys||[]).forEach(([pts,c])=>{s+=`<polygon points="${pts.map(q=>X(q[0])+","+Y(q[1])).join(" ")}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;});
+  (p.lines||[]).forEach(L=>{const a=L[0],b=L[1],c=L[2]||"#00843D",dx=b[0]-a[0],dy=b[1]-a[1];let t0=-1e9,t1=1e9;
+    [[dx,a[0],x0,x1],[dy,a[1],y0,y1]].forEach(([d,o,lo,hi])=>{if(Math.abs(d)<1e-12)return;let ta=(lo-o)/d,tb=(hi-o)/d;if(ta>tb)[ta,tb]=[tb,ta];t0=Math.max(t0,ta);t1=Math.min(t1,tb);});
+    if(t0>t1)return;const P=t=>[a[0]+dx*t,a[1]+dy*t],A=P(t0),B=P(t1);
+    s+=`<line x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(B[0])}" y2="${Y(B[1])}" stroke="${c}" stroke-width="2.5"/>`;
+    if(L[3]){const E=B[1]>A[1]?B:A;s+=`<text x="${Math.min(X(E[0])+4,W-4)}" y="${Math.max(Y(E[1])+14,12)}" font-size="13" font-weight="700" fill="${c}" text-anchor="${X(E[0])>W-60?"end":"start"}">${esc(L[3])}</text>`;}});
+  (p.pts||[]).forEach(([x,y,l])=>{s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="#15191c"/>`;
+    if(l){const right=X(x)>W-70;s+=`<text x="${X(x)+(right?-7:7)}" y="${Y(y)-7}" font-size="12.5" font-weight="700" fill="#15191c" text-anchor="${right?"end":"start"}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(l)}</text>`;}});
+  return s+"</svg>";
+}
+function segSvg(g){
+  const L=24,R=316,Yl=38,X=f=>L+(R-L)*f;
+  let s=`<svg viewBox="0 0 340 70" width="340" role="img" aria-label="segment" font-family="Inter,system-ui,sans-serif"><line x1="${L}" y1="${Yl}" x2="${R}" y2="${Yl}" stroke="#15191c" stroke-width="2.5"/>`;
+  (g.ticks||[]).forEach(f=>{s+=`<line x1="${X(f)}" y1="${Yl-7}" x2="${X(f)}" y2="${Yl+7}" stroke="#C8102E" stroke-width="2.5"/>`;});
+  g.pts.forEach(([l,f])=>{s+=`<circle cx="${X(f)}" cy="${Yl}" r="4.5" fill="#15191c"/><text x="${X(f)}" y="${Yl-12}" font-size="15" font-weight="700" text-anchor="middle">${esc(l)}</text>`;});
+  return s+"</svg>";
+}
+function nlSvg(list){
+  const vals=[];list.forEach(o=>{vals.push(o.a);if(o.b!=null)vals.push(o.b);});
+  const lo=Math.min(-1,Math.floor(Math.min(...vals))-3),hi=Math.max(1,Math.ceil(Math.max(...vals))+3),L=20,R=330,Yl=34,X=v=>L+(R-L)*(v-lo)/(hi-lo),step=(hi-lo)>16?2:1,c="#00843D";
+  let s=`<svg viewBox="0 0 350 62" width="350" role="img" aria-label="number line" font-family="Inter,system-ui,sans-serif"><line x1="${L-8}" y1="${Yl}" x2="${R+8}" y2="${Yl}" stroke="#333" stroke-width="1.5"/>`;
+  for(let v=lo;v<=hi;v++){s+=`<line x1="${X(v)}" y1="${Yl-5}" x2="${X(v)}" y2="${Yl+5}" stroke="#333"/>`;if((v-lo)%step===0)s+=`<text x="${X(v)}" y="${Yl+20}" font-size="11" text-anchor="middle" fill="#5b6573">${v<0?"−"+(-v):v}</text>`;}
+  const dot=(v,open)=>`<circle cx="${X(v)}" cy="${Yl}" r="6" fill="${open?"#fff":c}" stroke="${c}" stroke-width="2.5"/>`;
+  list.forEach(o=>{
+    if(o.b!=null){s+=`<line x1="${X(o.a)}" y1="${Yl}" x2="${X(o.b)}" y2="${Yl}" stroke="${c}" stroke-width="5"/>`+dot(o.a,o.openA)+dot(o.b,o.openB);}
+    else{const e=o.dir<0?L-6:R+6;s+=`<line x1="${X(o.a)}" y1="${Yl}" x2="${e}" y2="${Yl}" stroke="${c}" stroke-width="5"/><path d="M${e+(o.dir<0?-6:6)} ${Yl} l${o.dir<0?9:-9} -7 v14z" fill="${c}"/>`+dot(o.a,o.open);}
+  });
+  return s+"</svg>";
+}
+function tableHtml(t){return `<table class="tb">${t.map(r=>"<tr>"+r.map(c=>"<td>"+md(c)+"</td>").join("")+"</tr>").join("")}</table>`;}
+function qDiagrams(q){ // shown with the question
+  let h="";if(q.table)h+=tableHtml(q.table);if(q.seg)h+=`<div class="dg">${segSvg(q.seg)}</div>`;if(q.plot&&q.plotInQuestion)h+=`<div class="dg">${plotSvg(q.plot)}</div>`;return h;
+}
+function solDiagrams(q){ // shown with the solution
+  let h="";if(q.plot&&!q.plotInQuestion)h+=`<div class="dg">${plotSvg(q.plot)}</div>`;if(q.nl)h+=`<div class="dg">${nlSvg(q.nl)}</div>`;return h;
+}
+function solution(q,open){
+  return `<details class="sol"${open?" open":""}><summary>Step-by-step solution</summary><ol>${q.steps.map(x=>"<li>"+md(x)+"</li>").join("")}</ol>${solDiagrams(q)?'<div style="padding:0 16px 12px">'+solDiagrams(q)+"</div>":""}</details>`;
+}
+
+/* ---------- answer inputs (same in exam and practice) ---------- */
+const KP=["√","π","°","²","³","½","≤","≥","≠","±","×","÷","−","∠","⊥","′","→","(",")","⟨","⟩"];
+function inputHtml(q,a,pre){
+  a=a||{};let h="";
+  if(q.kind==="mc"){
+    h+=`<div class="opts" role="radiogroup">${q.options.map((o,k)=>`<button type="button" class="opt${a.o===k?" sel":""}" data-o="${k}" role="radio" aria-checked="${a.o===k}"><b>${"ABCD"[k]}</b><span>${md(o)}</span></button>`).join("")}</div>`;
+    if(q.reason)h+=`<label class="lbl" for="${pre}v">Explain your reasoning</label><textarea class="in" id="${pre}v" data-f="v" maxlength="2000" placeholder="Because…">${esc(a.v||"")}</textarea>`;
+  }else if(q.kind==="num"){
+    h+=`<label class="lbl" for="${pre}v">Your answer</label><div class="numrow"><input class="in" id="${pre}v" data-f="v" maxlength="40" autocomplete="off" value="${esc(a.v||"")}" placeholder="Type a number">${q.unit?`<span class="unit">${esc(q.unit)}</span>`:""}</div>`;
+  }else{
+    h+=`<label class="lbl" for="${pre}v">Your answer and working</label><textarea class="in" id="${pre}v" data-f="v" maxlength="2000" placeholder="Show your working and give your answer">${esc(a.v||"")}</textarea>`;
+    if(q.check!=null)h+=`<div style="margin-top:10px"><label class="lbl" for="${pre}c">Final answer – ${esc(q.checkLabel||"number")}</label><div class="numrow"><input class="in" id="${pre}c" data-f="c" maxlength="40" autocomplete="off" value="${esc(a.c||"")}" placeholder="Type a number"></div></div>`;
+  }
+  if(q.kind!=="mc"||q.reason)h+=`<div class="kp" aria-label="Symbols">${KP.map(k=>`<button type="button" data-k="${k}" tabindex="-1">${k}</button>`).join("")}</div>`;
+  return h;
+}
+function wireInputs(box,q,get,onChange){
+  let last=null;
+  box.querySelectorAll("[data-f]").forEach(el=>{el.addEventListener("focus",()=>{last=el;});el.addEventListener("input",()=>{const a=get();a[el.dataset.f]=el.value;onChange();});});
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{const a=get();a.o=+b.dataset.o;
+    box.querySelectorAll(".opt").forEach(x=>{const on=x===b;x.classList.toggle("sel",on);x.setAttribute("aria-checked",on);});onChange();}));
+  box.querySelectorAll(".kp button").forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("click",()=>{
+    const el=last||box.querySelector("[data-f]");if(!el)return;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;
+    el.value=el.value.slice(0,s)+b.dataset.k+el.value.slice(e);el.focus();el.selectionStart=el.selectionEnd=s+b.dataset.k.length;el.dispatchEvent(new Event("input"));});});
+}
+
+/* ---------- screens ---------- */
+const SCR=["s-home","s-exam","s-res","s-prac","s-skill","s-up"];
+function show(id){SCR.forEach(s=>$(s).hidden=s!==id);$("top").hidden=id==="s-exam";window.scrollTo(0,0);}
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",home));
+function home(){refreshHome();show("s-home");}
+function refreshHome(){
+  const ex=st.ex;$("ex-new").hidden=!!ex;$("ex-cont").hidden=!(ex&&!ex.sub);$("ex-done").hidden=!(ex&&ex.sub);
+}
+function whoOk(){const ok=String(st.nm||"").trim().length>=2&&String(st.cl||"").trim().length>0;
+  if(!ok){$("who-msg").hidden=false;($("nm").value.trim().length<2?$("nm"):$("cl")).focus();}return ok;}
+
+/* ---------- EXAM ---------- */
+let cur=0,tick=0,running=false,lastExit=0;
+$("x-title").textContent="Grade "+D.grade+" · "+D.title;
+function fs(){const el=document.documentElement;try{if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});}catch(e){}}
+function startExam(){if(!whoOk())return;const dur=+$("dur").value;st.ex={dur,start:Date.now(),ans:{},flag:{},mk:{},exits:0,cur:0,sub:false};save();fs();runExam();}
+$("ex-start").addEventListener("click",startExam);
+$("ex-restart").addEventListener("click",()=>{if(!confirm("Start again? Your answers in this attempt will be cleared."))return;st.ex=null;save();refreshHome();});
+$("ex-again").addEventListener("click",()=>{st.ex=null;save();refreshHome();$("dur").focus();});
+$("ex-resume").addEventListener("click",()=>{fs();runExam();});
+$("ex-results").addEventListener("click",results);
+function left(){return st.ex.dur?st.ex.start+st.ex.dur*60000-Date.now():Infinity;}
+function runExam(){
+  if(left()<=0){submit("time");return;}
+  running=true;cur=st.ex.cur||0;show("s-exam");renderQ();buildMap();clock();clearInterval(tick);tick=setInterval(clock,1000);
+}
+function clock(){
+  if(!running)return;const ms=left();
+  if(ms===Infinity){$("clock").textContent="No limit";return;}
+  if(ms<=0){submit("time");return;}
+  const s=Math.ceil(ms/1000),m=Math.floor(s/60);$("clock").textContent=(m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0");
+  $("clock").classList.toggle("low",ms<5*60000);
+}
+function ansOf(q){return st.ex.ans[q.id]||(st.ex.ans[q.id]={});}
+let saveT=0;function soon(){clearTimeout(saveT);saveT=setTimeout(save,400);}
+function renderQ(){
+  const q=QS[cur],s=q.sk,box=$("qcard");st.ex.cur=cur;
+  box.innerHTML=`<div class="qhead"><span class="tag p-${s.part}">Part ${s.part} · ${esc(PARTS[s.part])}</span><span>Skill ${s.n}: ${esc(s.title)}</span></div>
+    <div class="qnum">Question ${cur+1} <span style="font-size:15px;color:var(--mut);font-weight:600">(${s.n}${q.label})</span></div>
+    ${s.intro?`<p class="intro">${md(s.intro)}</p>`:""}<div class="qtext">${md(q.text)}</div>${qDiagrams(q)}${inputHtml(q,st.ex.ans[q.id],"x")}`;
+  wireInputs(box,q,()=>ansOf(q),()=>{soon();markMap();});
+  $("x-pos").textContent=(cur+1)+" / "+QS.length;
+  $("x-prev").disabled=cur===0;$("x-next").textContent=cur===QS.length-1?"Review & finish":"Next →";
+  $("x-flag").classList.toggle("on",!!st.ex.flag[q.id]);$("x-flag").textContent=st.ex.flag[q.id]?"⚑ Flagged":"⚑ Flag for review";
+  markMap();save();
+}
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));renderQ();window.scrollTo(0,0);}
+$("x-prev").addEventListener("click",()=>go(cur-1));
+$("x-next").addEventListener("click",()=>{if(cur===QS.length-1)askFinish();else go(cur+1);});
+$("x-flag").addEventListener("click",()=>{const id=QS[cur].id;st.ex.flag[id]=!st.ex.flag[id];renderQ();});
+$("x-map").addEventListener("click",()=>{$("map").hidden=!$("map").hidden;});
+function buildMap(){
+  let i=0;$("map-rows").innerHTML=SK.map(s=>`<div class="mrow"><span>Skill ${s.n}</span>${s.qs.map(()=>{const k=i++;return `<button type="button" data-i="${k}" aria-label="Question ${k+1}">${k+1}</button>`;}).join("")}</div>`).join("");
+  $("map-rows").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);$("map").hidden=true;}));markMap();
+}
+function markMap(){$("map-rows").querySelectorAll("button").forEach(b=>{const q=QS[+b.dataset.i];b.classList.toggle("ans",!blank(st.ex.ans[q.id]));b.classList.toggle("fl",!!st.ex.flag[q.id]);b.classList.toggle("cur",+b.dataset.i===cur);});}
+function askFinish(){
+  const un=QS.filter(q=>blank(st.ex.ans[q.id])).length,fl=QS.filter(q=>st.ex.flag[q.id]).length;
+  $("cf-p").textContent=(un?un+" question"+(un>1?"s are":" is")+" not answered. ":"All questions answered. ")+(fl?fl+" flagged for review. ":"")+"After you finish you cannot change your answers.";
+  $("cf").hidden=false;$("cf-yes").focus();
+}
+$("x-finish").addEventListener("click",askFinish);
+$("cf-no").addEventListener("click",()=>{$("cf").hidden=true;});
+$("cf-yes").addEventListener("click",()=>{$("cf").hidden=true;submit("done");});
+function submit(why){
+  running=false;clearInterval(tick);if(!st.ex)return;st.ex.sub=true;st.ex.end=Math.min(Date.now(),st.ex.dur?st.ex.start+st.ex.dur*60000:Date.now());st.ex.why=why;save();
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+  $("lock").hidden=true;results();changed();
+}
+// leaving the exam screen: a warning, as in the real exam (here it is only counted, not punished)
+function exitEvent(){
+  if(!running||$("lock").hidden===false)return;const now=Date.now();if(now-lastExit<1200)return;lastExit=now;
+  st.ex.exits=(st.ex.exits||0)+1;save();
+  $("lock-p").textContent="In a real exam this is recorded and your teacher is told. Times you left the screen: "+st.ex.exits+".";$("lock").hidden=false;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)exitEvent();});
+window.addEventListener("blur",()=>setTimeout(()=>{if(!document.hasFocus())exitEvent();},300));
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)exitEvent();});
+$("lock-back").addEventListener("click",()=>{$("lock").hidden=true;fs();});
+["copy","cut","paste","contextmenu"].forEach(ev=>document.addEventListener(ev,e=>{if(running)e.preventDefault();}));
+window.addEventListener("beforeunload",e=>{if(running){e.preventDefault();e.returnValue="";}});
+
+/* ---------- RESULTS ---------- */
+function results(){
+  const ex=st.ex;if(!ex)return home();running=false;
+  show("s-res");drawResults();
+}
+function drawResults(){
+  const ex=st.ex,V=QS.map(q=>verdict(q,ex.ans[q.id],ex.mk));
+  const good=V.filter(v=>v===1).length,todo=V.filter(v=>v===null).length,mins=Math.round(((ex.end||Date.now())-ex.start)/60000);
+  $("r-score").textContent=good+" / "+QS.length;$("ring").style.setProperty("--p",Math.round(good/QS.length*100));
+  $("r-title").textContent=(st.nm?st.nm+" · ":"")+"Grade "+D.grade+" "+D.title;
+  $("r-meta").textContent=(st.cl?"Class "+st.cl+" · ":"")+"Time used: "+mins+" min"+(ex.dur?" of "+ex.dur:"")+" · Left the screen: "+(ex.exits||0)+"×"+(ex.why==="time"?" · Time ran out":"");
+  $("r-todo").hidden=!todo;$("r-todo").textContent=todo?todo+" written answer"+(todo>1?"s need":" needs")+" marking. Compare each with the step-by-step solution below and tap ✓ or ✗.":"";
+  $("r-bars").innerHTML=Object.keys(PARTS).map(k=>{const ids=QS.map((q,i)=>i).filter(i=>QS[i].sk.part===k),g=ids.filter(i=>V[i]===1).length;
+    return `<div class="bar"><span>Part ${k} · ${esc(PARTS[k])}</span><i><em style="width:${g/ids.length*100}%"></em></i><b>${g}/${ids.length}</b></div>`;}).join("");
+  $("r-skills").innerHTML=SK.map(s=>{const v=s.qs.map(q=>V[QS.indexOf(q)]),g=v.filter(x=>x===1).length,unk=v.some(x=>x===null);
+    return `<button type="button" class="chip ${unk?"":g>=2?"ok":"weak"}" data-s="${s.n}">${s.n}. ${esc(s.title)} · ${g}/3</button>`;}).join("");
+  $("r-skills").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openSkill(+b.dataset.s)));
+  $("r-list").innerHTML=SK.map(s=>`<section class="card sk"><span class="tag p-${s.part}">Part ${s.part}</span><h3 style="margin-top:6px">${s.n}. ${esc(s.title)}</h3><div class="std">${esc(s.std)}</div>${s.intro?`<p class="intro">${md(s.intro)}</p>`:""}`+
+    s.qs.map(q=>{const i=QS.indexOf(q),v=V[i],a=ex.ans[q.id]||{};
+      let yours="";if(q.kind==="mc")yours+=`<span class="l">Your choice</span>${a.o!=null?"ABCD"[a.o]+") "+md(q.options[a.o]):"<i>No answer</i>"}`;
+      if(q.kind!=="mc"||q.reason)yours+=(yours?"<br>":"")+`<span class="l">${q.kind==="mc"?"Your reasoning":"Your answer"}</span>${String(a.v||"").trim()?esc(a.v):"<i>No answer</i>"}`;
+      if(q.check!=null&&String(a.c||"").trim())yours+=`<br><span class="l">Your final answer (${esc(q.checkLabel||"")})</span>${esc(a.c)}`;
+      const vb=v===1?'<span class="verd y">✓ Correct</span>':v===0?'<span class="verd n">✗ Not correct</span>':'<span class="verd q">Mark it yourself</span>';
+      const self=q.kind==="text"&&!blank(a)?`<div class="selfm" data-q="${q.id}"><span>${q.check!=null&&String(a.c||"").trim()?"Checked by your final number. Change it?":"Compare with the solution:"}</span><button type="button" class="y${ex.mk[q.id]===1?" on":""}" data-m="1">✓ I got it right</button><button type="button" class="n${ex.mk[q.id]===0?" on":""}" data-m="0">✗ I got it wrong</button></div>`:"";
+      return `<div class="rq"><div class="head"><div><b>Question ${i+1}</b> <span style="color:var(--mut)">(${s.n}${q.label})</span></div>${vb}</div><div class="qtext" style="font-size:17px">${md(q.text)}</div>${qDiagrams(q)}
+        <div class="yours">${yours}</div><div class="final">Answer: ${md(q.final)}</div>${q.reason&&q.kind==="mc"?'<div class="std">Check your reasoning against the steps below.</div>':""}${solution(q,v!==1)}${self}</div>`;}).join("")+"</section>").join("");
+  $("r-list").querySelectorAll(".selfm button").forEach(b=>b.addEventListener("click",()=>{const id=b.parentNode.dataset.q,m=+b.dataset.m;
+    ex.mk[id]=ex.mk[id]===m?null:m;if(ex.mk[id]==null)delete ex.mk[id];save();const y=window.scrollY;drawResults();window.scrollTo(0,y);changed();}));
+}
+$("r-print").addEventListener("click",()=>{document.querySelectorAll("details.sol").forEach(d=>d.open=true);window.print();});
+$("r-home").addEventListener("click",home);
+
+/* ---------- PRACTICE ---------- */
+$("pr-open").addEventListener("click",skillList);
+$("sk-list").addEventListener("click",skillList);
+function prDone(s){return s.qs.filter(q=>st.pr.ok[q.id]).length;}
+function skillList(){
+  $("p-list").innerHTML=Object.keys(PARTS).map(k=>`<h3 style="margin:14px 0 8px">Part ${k} · ${esc(PARTS[k])}</h3><div class="sklist">${SK.filter(s=>s.part===k).map(s=>{const d=prDone(s);
+    return `<button type="button" class="skb${d===3?" done":""}" data-s="${s.n}"><span class="n">${s.n}</span><span class="tt">${esc(s.title)}</span><span class="pg">${d}/3</span></button>`;}).join("")}</div>`).join("");
+  $("p-list").querySelectorAll(".skb").forEach(b=>b.addEventListener("click",()=>openSkill(+b.dataset.s)));
+  show("s-prac");
+}
+let skN=1;
+function openSkill(n){
+  skN=n;const s=SK.find(x=>x.n===n),box=$("skill");
+  box.innerHTML=`<div><span class="tag p-${s.part}">Part ${s.part} · ${esc(PARTS[s.part])}</span></div><h1 style="margin:4px 0 0;font-size:26px">${s.n}. ${esc(s.title)}</h1><div class="std">${esc(s.std)}</div>
+    <div class="concept"><b class="h">Key concept</b>${md(s.concept)}</div><div class="example"><b class="h">Worked example</b>${md(s.example)}</div>${s.intro?`<p class="intro">${md(s.intro)}</p>`:""}`+
+    s.qs.map(q=>`<div class="pq" id="pq-${q.id}"></div>`).join("");
+  s.qs.forEach(drawPq);
+  $("sk-prev").disabled=n===SK[0].n;$("sk-next").disabled=n===SK[SK.length-1].n;show("s-skill");
+}
+$("sk-prev").addEventListener("click",()=>openSkill(skN-1));
+$("sk-next").addEventListener("click",()=>openSkill(skN+1));
+function drawPq(q){
+  const box=$("pq-"+q.id),a=st.pr.ans[q.id]||{},shown=!!(st.pr.ans[q.id]&&st.pr.ans[q.id].shown);
+  const auto=q.kind!=="text"||q.check!=null;
+  box.innerHTML=`<b>${q.sk.n}${q.label})</b> <div class="qtext" style="display:inline">${md(q.text)}</div><div style="height:10px"></div>${qDiagrams(q)}${inputHtml(q,a,"p"+q.id)}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${auto?'<button type="button" class="btn sm" data-a="check">Check my answer</button>':""}<button type="button" class="btn ghost sm" data-a="sol">${shown?"Hide":"Show"} the solution</button></div>
+    <div class="fb" aria-live="polite"></div>${shown?`<div class="final">Answer: ${md(q.final)}</div>${solution(q,true)}${q.kind==="text"?`<div class="selfm" data-q="${q.id}"><span>Did you get it?</span><button type="button" class="y${st.pr.mk[q.id]===1?" on":""}" data-m="1">✓ Yes</button><button type="button" class="n${st.pr.mk[q.id]===0?" on":""}" data-m="0">✗ Not yet</button></div>`:""}`:""}`;
+  wireInputs(box,q,()=>st.pr.ans[q.id]||(st.pr.ans[q.id]={}),()=>{soon();box.querySelector(".fb").textContent="";});
+  const fb=box.querySelector(".fb");
+  if(auto)box.querySelector('[data-a="check"]').addEventListener("click",()=>{const a=st.pr.ans[q.id]||{};let v;
+    if(q.kind==="text"){v=String(a.c||"").trim()?(numOk(a.c,q.check,q.ctol)?1:0):null;}else v=blank(a)?null:verdict(q,a,null);
+    if(v===null){fb.className="fb n";fb.textContent=q.kind==="text"?"Type your final number in the box first.":"Answer the question first.";return;}
+    if(v===1){st.pr.ok[q.id]=1;fb.className="fb y";fb.textContent="✓ Correct! "+(q.reason?"Now compare your reasoning with the solution.":"");}
+    else{fb.className="fb n";fb.textContent="✗ Not yet. Try again, or open the solution.";}
+    save();changed();});
+  box.querySelector('[data-a="sol"]').addEventListener("click",()=>{const a=st.pr.ans[q.id]||(st.pr.ans[q.id]={});a.shown=!a.shown;save();drawPq(q);});
+  box.querySelectorAll(".selfm button").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.m;st.pr.mk[q.id]=m;if(m===1)st.pr.ok[q.id]=1;else delete st.pr.ok[q.id];save();drawPq(q);changed();}));
+}
+
+/* ---------- PAPER: upload the corrected worksheet ---------- */
+let files=[];
+$("up-open").addEventListener("click",()=>{$("u-nm").value=st.nm||"";$("u-cl").value=st.cl||"";files=[];$("u-files").innerHTML="";$("u-msg").hidden=true;$("u-send").disabled=true;show("s-up");});
+["u-nm","u-cl"].forEach((id,i)=>$(id).addEventListener("input",()=>{st[i?"cl":"nm"]=$(id).value;$(i?"cl":"nm").value=$(id).value;save();}));
+$("u-file").addEventListener("change",()=>{files=Array.from($("u-file").files||[]).slice(0,12);
+  $("u-files").innerHTML=files.map((f,i)=>`<li id="uf${i}"><span>${esc(f.name)}</span><span>${(f.size/1048576).toFixed(1)} MB</span></li>`).join("");
+  $("u-send").disabled=!files.length;$("u-msg").hidden=true;});
+function devId(){let d=LS.get("ais-dev");if(!d||!/^[a-z0-9]{6,16}$/.test(d)){const A="abcdefghijklmnopqrstuvwxyz0123456789";try{d=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>A[x%36]).join("");}catch(e){d=(Math.random().toString(36).slice(2)+"000000000000").slice(0,12);}LS.set("ais-dev",d);}return d;}
+function readURL(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});}
+// photos are made smaller (max 2000 px, JPEG) so they upload quickly on school Wi-Fi
+function shrink(f){return readURL(f).then(u=>new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height));
+  if(k===1&&f.size<1.5e6&&/^image\/(jpeg|png)$/.test(f.type)){ok({mime:f.type,url:u});return;}
+  const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  ok({mime:"image/jpeg",url:c.toDataURL("image/jpeg",0.85)});};im.onerror=()=>ok(null);im.src=u;}));}
+function umsg(t,c){$("u-msg").textContent=t;$("u-msg").className="msg"+(c?" "+c:"");$("u-msg").hidden=false;}
+$("u-send").addEventListener("click",async()=>{
+  const name=$("u-nm").value.trim(),cls=$("u-cl").value.trim();
+  if(name.length<2||!cls){umsg("Write your name and class first.","err");return;}
+  $("u-send").disabled=true;let okN=0;
+  for(let i=0;i<files.length;i++){const f=files[i],li=$("uf"+i);if(li.classList.contains("ok"))continue;li.lastChild.textContent="Uploading…";
+    try{let mime,url;
+      if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){if(f.size>10*1048576)throw new Error("Bigger than 10 MB");mime="application/pdf";url=await readURL(f);}
+      else{const r=await shrink(f);if(!r)throw new Error("This photo type cannot be read. Use JPG, PNG or PDF.");mime=r.mime;url=r.url;}
+      const body=JSON.stringify({a:"rev-upload",grade:D.grade,name,cls,d:devId(),fileName:f.name.slice(0,60),mime,data:url.slice(url.indexOf(",")+1)});
+      const r=await fetch(STATS_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body}).then(x=>x.json());
+      if(!r||!r.ok)throw new Error(r&&r.error||"Could not upload.");
+      li.className="ok";li.lastChild.textContent="✓ Uploaded";okN++;
+    }catch(e){li.className="err";li.lastChild.textContent=e&&e.message&&e.message.length<90?e.message:"Could not upload. Try again.";}
+  }
+  const bad=files.length-$("u-files").querySelectorAll("li.ok").length;
+  umsg(bad?bad+" file"+(bad>1?"s":"")+" did not upload. Press Upload to try again.":"Done ✓ Your teacher can see your worksheet.",bad?"err":"ok");
+  $("u-send").disabled=!bad;
+});
+
+/* ---------- "Send to my teacher" (ws-report) ---------- */
+function correct(q){const ex=st.ex;if(ex&&ex.sub&&verdict(q,ex.ans[q.id],ex.mk)===1)return 1;return st.pr.ok[q.id]?1:0;}
+function changed(){document.dispatchEvent(new Event("ais-ws-change"));}
+window.AISWS={id:D.id,title:"Grade "+D.grade+" "+D.title,grade:String(D.grade),parts:PARTS,
+  get:()=>({name:st.nm||"",cls:st.cl||"",items:QS.map(q=>q.sk.part+correct(q)+"0")})};
+
+/* ---------- start ---------- */
+if(st.ex&&!st.ex.sub&&st.ex.dur&&left()<=0){submit("time");}
+else if(qs.get("view")==="results"&&st.ex&&st.ex.sub)results();
+else home();
+})();
+</script>
+</body>

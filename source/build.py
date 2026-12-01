@@ -134,6 +134,19 @@ for name,desc,ref in (('exam','Omega exam: type the exam code from your teacher'
     ep=open(S+'/'+name+'.html').read().replace('@@STATS_URL@@',STATS_URL)
     ep=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="'+desc)+ep+'</html>\n'
     open(OUT+'/'+name+'.html','w').write(csp(ep, GS, None, ref, scripts=KXS+"katex.min.js", styles=KXS+"katex.min.css", fonts=KXS+"fonts/"))
+# ---- Term revision worksheets: worksheets/revision.html?g=9|10 (exam mode, solutions, practice, paper upload).
+#      Questions and solutions: source/worksheets/revision/g<grade>-term1.json. The paper worksheets (PDF) are copied next to the page.
+import json, shutil
+RV=S+'/worksheets/revision'; os.makedirs(OUT+'/worksheets/revision',exist_ok=True)
+rev={}
+for f in sorted(os.listdir(RV)):
+    if f.endswith('.json'): d=json.load(open(RV+'/'+f)); rev[d['grade']]=d
+    elif f.endswith('.pdf'): shutil.copyfile(RV+'/'+f, OUT+'/worksheets/revision/'+f)
+rp=open(S+'/revision.html').read().replace('/*@@REV@@*/{}',json.dumps(rev,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'),1)
+rp=rp.replace('@@STATS_URL@@',STATS_URL).replace('@@LOGO@@',logo)
+i=rp.rfind('</body>'); rp=rp[:i]+report+rp[i:]
+rp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Omega Term 1 revision: real exam practice with step-by-step solutions').replace('href="favicon.svg"','href="../favicon.svg"').replace('href="logo.png"','href="../logo.png"').replace('href="apple-touch-icon.png"','href="../apple-touch-icon.png"')+rp+'</html>\n'
+open(OUT+'/worksheets/revision.html','w').write(csp(add_calc(rp,'../'), GS, None, "strict-origin-when-cross-origin", scripts=KXS+"katex.min.js", styles=KXS+"katex.min.css", fonts=KXS+"fonts/"))
 # ---- Worksheet builder (contributors upload lessons, edit drafts): build.html
 bp=open(S+'/build.html').read().replace('@@STATS_URL@@',STATS_URL).replace('/*@@SHARED_CSS@@*/',css,1).replace('@@LOGO@@',logo)
 bp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Omega Worksheet builder').replace('<meta name="apple-mobile-web-app-title" content="Omega">','<meta name="apple-mobile-web-app-title" content="Omega">')+bp+'</html>\n'

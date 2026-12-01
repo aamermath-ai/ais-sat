@@ -137,6 +137,12 @@ a.btnl{font:inherit;font-weight:700;border-radius:999px;background:var(--fill);c
       <p class="tmsg" id="x-msg" hidden></p>
       <div id="x-list"></div>
     </div>
+    <div class="card" id="rvs" style="margin-bottom:16px" hidden>
+      <div class="row" style="justify-content:space-between"><h2>Revision uploads</h2><span class="note" id="rv-count"></span></div>
+      <p class="note">Corrected Term 1 revision worksheets that students uploaded (photos or PDFs). The files are in the Drive folder <b>Omega revision uploads</b>.</p>
+      <div class="tform" style="grid-template-columns:140px minmax(0,1fr)"><select id="rv-g"><option value="">All grades</option><option value="9">Grade 9</option><option value="10">Grade 10</option></select><input id="rv-q" placeholder="Search name or class"></div>
+      <div class="trows" id="rv-list"></div>
+    </div>
     <div class="card" id="prs" style="margin-bottom:16px" hidden>
       <div class="row" style="justify-content:space-between"><h2>Pro requests</h2><span class="note" id="pr-count"></span></div>
       <p class="note">Schools that asked about Omega Pro on the teacher page. Reply by email. To give a whole school Pro, add its email domain to the <code>PRO_DOMAINS</code> script property (e.g. <code>aisschool.net</code>); to give one teacher Pro, tick <b>Pro</b> on their row above.</p>
@@ -200,7 +206,7 @@ async function load(){
     if(j.ok&&!j.days)j=await (await fetch(url+(url.includes("?")?"&":"?")+"key="+encodeURIComponent(key)+"&since="+iso(since))).json();   // older Code.gs without POST statistics
     if(!j.ok)throw new Error(j.error||"The script refused the request.");
     ls.set("ais-admin-url",url); keySet(key,$("remember").checked); idle();
-    data=j; $("err").hidden=true; $("login").hidden=true; $("dash").hidden=false; render(); loadTeachers(); loadBuilds(); loadPro(); loadExams(); loadFeedback();
+    data=j; $("err").hidden=true; $("login").hidden=true; $("dash").hidden=false; render(); loadTeachers(); loadBuilds(); loadPro(); loadRev(); loadExams(); loadFeedback();
   }catch(e){showErr(e.message&&e.message!=="Failed to fetch"?e.message:"Could not reach the script. Check the address and that it is deployed with access “Anyone”.");}
   $("go").textContent="Show statistics";
 }
@@ -363,6 +369,14 @@ $("x-up").addEventListener("click",async()=>{const f=$("x-file").files[0];if(!f)
     if(!r.ok){xmsg(r.error||"Upload failed.","err");return;}exams=r.exams;renderExams();$("x-title").value="";$("x-file").value="";xmsg("Uploaded. Ask Claude to build the queued exam; it will then appear here as Ready.","ok");}
   catch(x){xmsg("Upload failed. Check the connection.","err");}finally{$("x-up").disabled=false;}});
 
+/* ---- Term revision: corrected worksheets uploaded by students ---- */
+let rvs=[];
+async function loadRev(){try{const r=await tapi({op:"revuploads"});if(!r.ok||!r.uploads){$("rvs").hidden=true;return;}rvs=r.uploads;$("rvs").hidden=false;drawRev();}catch(e){$("rvs").hidden=true;}}
+function drawRev(){const g=$("rv-g").value,q=$("rv-q").value.trim().toLowerCase();
+  const L=rvs.filter(u=>(!g||u.grade===g)&&(!q||(u.name+" "+u.cls).toLowerCase().includes(q)));
+  $("rv-count").textContent=L.length+(L.length===1?" file":" files");
+  $("rv-list").innerHTML=L.length?L.map(u=>'<div class="brow"><div><b>'+esc(u.name)+'</b><span class="em">Grade '+esc(u.grade)+' · '+esc(u.cls)+' · '+esc(when(u.when))+' · '+esc(u.file)+'</span></div><a href="'+esc(u.url)+'" target="_blank" rel="noopener noreferrer">Open</a></div>').join(""):'<p class="note">No uploads yet.</p>';}
+$("rv-g").addEventListener("change",drawRev);$("rv-q").addEventListener("input",drawRev);
 /* ---- Omega Pro requests ---- */
 async function loadPro(){try{const r=await tapi({op:"prorequests"});if(!r.ok||!r.requests){$("prs").hidden=true;return;}
   $("prs").hidden=!r.requests.length;$("pr-count").textContent=r.requests.length+(r.requests.length===1?" request":" requests");

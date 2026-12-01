@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rDHv7EkJEw+wUoAih2tkGc5MaDXTT4zcfIa5psoDZ5o=' 'sha256-ob9BmQ3NxnWlUOoG8e2jsOfh6o0elkXP8bm3YVDVajw=' 'sha256-TJlrrDvlNSl4WHEzLB4UM/vPfrIPqHit4RRXJ7eCIVU=' 'sha256-eF4Nc+B7VbcGkAjLb/GhTdei3un41c4a62KZ16LG/Xo=' https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/fonts/; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Omega Term 1 revision: real exam practice with step-by-step solutions. The last word in math.">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Omega">
+<meta name="author" content="Aamer Bashir">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>try{if(!localStorage.getItem("omega-theme-v1")){localStorage.setItem("ais-theme","omega");localStorage.setItem("omega-theme-v1","1");}var t=localStorage.getItem("ais-theme");if(t==="light"||t==="dark"||t==="omega")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<title>Term 1 Revision · Omega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+<style>
+/* Omega Term revision (source/revision.html → worksheets/revision.html?g=9|10).
+   Exam mode (timed, full screen, one question at a time), results with step-by-step solutions,
+   practice by skill, and the paper worksheet (download, then upload the corrected copy). */
+:root{--bg:#eef1f5;--paper:#fff;--ink:#14181f;--mut:#5b6573;--line:#d8dee6;--acc:#1d5fd1;--acc-s:#e8f0ff;--good:#1a7f45;--good-s:#e6f5ec;--bad:#c8102e;--bad-s:#fdebee;--warn:#b86e00;--warn-s:#fff4e0;--navy:#1f3a68;--green:#00843D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--acc)}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 70px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(20,30,60,.06)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:700;background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:var(--acc-s);color:var(--acc)}
+.btn.green{background:var(--green)}
+.btn.red{background:var(--bad)}
+.btn.sm{padding:8px 14px;font-size:15px;border-radius:10px}
+.in{font:inherit;font-size:17px;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.in:focus{outline:none;border-color:var(--acc)}
+textarea.in{min-height:120px;resize:vertical;line-height:1.5}
+.lbl{display:block;font-weight:600;font-size:14px;color:var(--mut);margin:0 0 6px}
+.msg{padding:12px 14px;border-radius:12px;background:var(--warn-s);color:#7a4b00;font-weight:600}
+.msg.err{background:var(--bad-s);color:var(--bad)}
+.msg.ok{background:var(--good-s);color:var(--good)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top img{width:34px;height:34px;border-radius:9px}
+.top .brand{font-weight:800;letter-spacing:.02em}
+.top .sp{flex:1}
+.top a{font-weight:600;text-decoration:none;font-size:15px}
+/* home */
+.cover{padding:26px clamp(16px,4vw,40px);display:flex;flex-direction:column;gap:18px}
+.cv-head{display:flex;gap:16px;align-items:center}
+.cv-head img{width:64px;height:64px;border-radius:16px;flex:none}
+.cv-head h1{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.15}
+.cv-head p{margin:2px 0 0;color:var(--mut);font-weight:600}
+.grades{display:flex;gap:8px;flex-wrap:wrap}
+.grades a{padding:7px 14px;border-radius:999px;border:2px solid var(--line);font-weight:700;text-decoration:none;color:var(--ink);font-size:15px}
+.grades a.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.facts div{background:var(--bg);border-radius:12px;padding:10px 12px}
+.facts b{display:block;font-size:22px}
+.facts span{color:var(--mut);font-size:14px}
+.howto{background:#f7f9fc;border-left:4px solid var(--navy);padding:12px 14px;border-radius:0 12px 12px 0;margin:0}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media (max-width:560px){.who{grid-template-columns:1fr}}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.mode{padding:20px;display:flex;flex-direction:column;gap:10px}
+.mode h2{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+.mode h2 i{font-style:normal;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.mode p{margin:0;color:var(--mut);font-size:15.5px}
+.mode ul{margin:0;padding-left:20px;color:var(--mut);font-size:15px}
+.mode .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:auto}
+.mode select{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:#fff}
+/* exam */
+.xbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.xbar .t{font-weight:700;font-size:15px}
+.xbar .sp{flex:1}
+.xbar .clock{font:800 20px/1 ui-monospace,Menlo,monospace;background:rgba(255,255,255,.14);padding:7px 11px;border-radius:10px}
+.xbar .clock.low{background:#ffcf33;color:#3b2a00}
+.xbar button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.xbar button.fin{background:#fff;color:var(--navy)}
+.qcard{padding:22px clamp(16px,4vw,34px);margin-top:16px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--mut);font-weight:600;font-size:14.5px}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--acc-s);color:var(--acc);font-weight:700;font-size:13px}
+.tag.p-A{background:#e6f5ec;color:#11683a}.tag.p-B{background:#e8f0ff;color:#1d5fd1}.tag.p-C{background:#fbeaf0;color:#a1123a}
+.qnum{font-size:24px;font-weight:800;margin:8px 0 2px}
+.intro{color:var(--mut);font-style:italic;margin:4px 0 8px}
+.qtext{font-size:18.5px;margin:6px 0 14px}
+.opts{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:17px}
+.opt b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none;font-size:15px}
+.opt.sel{border-color:var(--acc);background:var(--acc-s)}
+.opt.sel b{background:var(--acc);color:#fff}
+.opt.key{border-color:var(--good);background:var(--good-s)}
+.opt.bad{border-color:var(--bad);background:var(--bad-s)}
+.numrow{display:flex;gap:10px;align-items:center;max-width:420px}
+.numrow .unit{color:var(--mut);font-weight:600;white-space:nowrap}
+.kp{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.kp button{min-width:40px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#f7f9fc;font-size:17px}
+.kp button:active{background:var(--acc-s)}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.flag.on{background:#fff1c2;color:#7a5600}
+.map{padding:16px;margin-top:14px}
+.map h3{margin:0 0 10px;font-size:16px}
+.mrow{display:flex;gap:6px;align-items:center;margin:0 0 6px;flex-wrap:wrap}
+.mrow span{width:44px;color:var(--mut);font-size:13px;font-weight:700}
+.mrow button{width:40px;height:36px;border-radius:9px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;position:relative}
+.mrow button.ans{background:var(--navy);border-color:var(--navy);color:#fff}
+.mrow button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.mrow button.fl::after{content:"";position:absolute;top:-5px;right:-5px;width:11px;height:11px;border-radius:50%;background:#ffb300;border:2px solid #fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:13px;margin-top:8px}
+#lock{position:fixed;inset:0;z-index:200;background:rgba(200,16,46,.96);color:#fff;display:grid;place-items:center;padding:20px;text-align:center}
+#lock div{max-width:520px}
+#lock h2{font-size:28px;margin:0 0 10px}
+#lock .btn{background:#fff;color:var(--bad);margin-top:16px}
+.modal{position:fixed;inset:0;z-index:150;background:rgba(10,20,40,.5);display:grid;place-items:center;padding:16px}
+.modal .card{max-width:460px;width:100%;padding:22px}
+.modal h3{margin:0 0 8px}
+/* results */
+.res-top{padding:24px clamp(16px,4vw,34px);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+@media (max-width:600px){.res-top{grid-template-columns:1fr}}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--good) calc(var(--p)*1%),#e3e8ef 0);margin:auto}
+.ring div{width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:26px;line-height:1.1}
+.ring small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:14.5px}
+@media (max-width:600px){.bar{grid-template-columns:110px 1fr 50px}}
+.bar i{height:10px;border-radius:6px;background:#e3e8ef;position:relative;overflow:hidden}
+.bar i em{position:absolute;inset:0 auto 0 0;background:var(--good);border-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:600;font-size:14.5px}
+.chip.weak{border-color:#f1b3bf;background:var(--bad-s);color:#8c0b22}
+.chip.ok{border-color:#b8e0c6;background:var(--good-s);color:#11683a}
+.sk{padding:18px clamp(16px,4vw,30px);margin-top:14px}
+.sk h3{margin:0 0 4px;font-size:19px}
+.sk .std{color:var(--mut);font-size:13.5px;font-weight:600}
+.rq{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:12px}
+.rq .head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.verd{font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.verd.y{background:var(--good-s);color:var(--good)}.verd.n{background:var(--bad-s);color:var(--bad)}.verd.q{background:var(--warn-s);color:var(--warn)}
+.yours{background:#f7f9fc;border-radius:10px;padding:10px 12px;margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.yours .l{display:block;font-size:12.5px;font-weight:700;color:var(--mut);white-space:normal}
+.final{margin:6px 0;font-weight:600}
+details.sol{margin:8px 0;border:1px solid #cfe3d7;border-radius:12px;background:#f6fbf8}
+details.sol summary{padding:10px 12px;font-weight:700;color:#11683a;cursor:pointer}
+details.sol ol{margin:0;padding:0 16px 12px 36px}
+details.sol li{margin:4px 0}
+.selfm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.selfm span{font-size:14px;color:var(--mut);font-weight:600}
+.selfm button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px}
+.selfm button.y.on{background:var(--good);border-color:var(--good);color:#fff}
+.selfm button.n.on{background:var(--bad);border-color:var(--bad);color:#fff}
+/* practice */
+.concept{background:#eef6ff;border:1px solid #cfe0fb;border-radius:14px;padding:14px 16px;margin:12px 0}
+.example{background:#f6fbf8;border:1px solid #cfe3d7;border-radius:14px;padding:14px 16px;margin:12px 0}
+.concept b.h,.example b.h{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.example b.h{color:#11683a}
+.pq{border-top:1px solid var(--line);padding:16px 0 6px;margin-top:10px}
+.fb{margin-top:8px;font-weight:700}
+.fb.y{color:var(--good)}.fb.n{color:var(--bad)}
+.sklist{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
+.skb{display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.skb .n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;background:var(--bg);flex:none}
+.skb .tt{flex:1;font-weight:600;font-size:15.5px;line-height:1.3}
+.skb .pg{font-size:13px;color:var(--mut);font-weight:700;white-space:nowrap}
+.skb.done .n{background:var(--good);color:#fff}
+.dg{margin:8px 0 12px;max-width:100%}
+.dg svg{max-width:100%;height:auto;display:block}
+table.tb{border-collapse:collapse;margin:8px 0 14px;font-size:16px}
+table.tb td{border:1px solid #b9c2ce;padding:6px 14px;text-align:center}
+table.tb td:first-child{background:#f2f5f9;font-weight:700}
+.upl{padding:20px clamp(16px,4vw,30px);margin-top:14px}
+.files{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:6px}
+.files li{background:#f7f9fc;border-radius:10px;padding:8px 12px;font-size:15px;display:flex;justify-content:space-between;gap:10px}
+.files li.ok{color:var(--good)}.files li.err{color:var(--bad)}
+.drop{border:2px dashed #b9c2ce;border-radius:14px;padding:22px;text-align:center;background:#fafbfd;display:block;cursor:pointer}
+.drop b{display:block;font-size:17px}
+.drop span{color:var(--mut);font-size:14px}
+.katex{font-size:1.05em}
+@media print{.top,.xbar,.noprint,#ais-report,.calc-fab,.calc-panel{display:none!important}body{background:#fff}.card{box-shadow:none}details.sol{break-inside:avoid}details.sol:not([open]) ol{display:block}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a href="../worksheets.html" aria-label="Omega worksheets"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMjFFNDIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA5MTMiLz48L2xpbmVhckdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii41IiBjeT0iLjUiIHI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyRTdDRjYiIHN0b3Atb3BhY2l0eT0iLjMyIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzJFN0NGNiIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyRTdDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJvbSIgeDE9IjExMCIgeTE9IjQwMCIgeDI9IjQwMCIgeTI9IjEwMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNCRjBBMCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjM0RCQkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTU4MEZGIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii42Ii8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0ic29mdCIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTYiLz48L2ZpbHRlcj4KICA8Y2xpcFBhdGggaWQ9ImNsaXAiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjM2IiBmaWxsPSJ1cmwoI2dsb3cpIiBjbGlwLXBhdGg9InVybCgjY2xpcCkiLz4KPHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI1MDkiIGhlaWdodD0iNTA5IiByeD0iMTE0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xMjQuMCAzODQgSDE5NC4wIEMxOTQuMCAzNjIuMCAyMDYuMiAzNDguMiAxODAuMiAzMjYuNCBBMTE4IDExOCAwIDEgMSAzMzEuOCAzMjYuNCBDMzA1LjggMzQ4LjIgMzE4LjAgMzYyLjAgMzE4LjAgMzg0IEgzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI29tKSIgc3Ryb2tlLXdpZHRoPSI1OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOCIgZmlsdGVyPSJ1cmwoI3NvZnQpIi8+CjxwYXRoIGQ9Ik0xMjQuMCAzODQgSDE5NC4wIEMxOTQuMCAzNjIuMCAyMDYuMiAzNDguMiAxODAuMiAzMjYuNCBBMTE4IDExOCAwIDEgMSAzMzEuOCAzMjYuNCBDMzA1LjggMzQ4LjIgMzE4LjAgMzYyLjAgMzE4LjAgMzg0IEgzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI29tKSIgc3Ryb2tlLXdpZHRoPSI1OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMjQuMCAzODQgSDE5NC4wIEMxOTQuMCAzNjIuMCAyMDYuMiAzNDguMiAxODAuMiAzMjYuNCBBMTE4IDExOCAwIDEgMSAzMzEuOCAzMjYuNCBDMzA1LjggMzQ4LjIgMzE4LjAgMzYyLjAgMzE4LjAgMzg0IEgzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2hpKSIgc3Ryb2tlLXdpZHRoPSIyMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTEyKSIgb3BhY2l0eT0iLjUiLz4KCjwvc3ZnPg==" alt=""></a>
+  <span class="brand">Omega</span><span class="sp"></span>
+  <a href="../worksheets.html">All worksheets</a>
+</header>
+
+<!-- ===== HOME ===== -->
+<main class="wrap" id="s-home">
+  <section class="card cover">
+    <div class="cv-head"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxMjFFNDIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNTA5MTMiLz48L2xpbmVhckdyYWRpZW50PgogIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2xvdyIgY3g9Ii41IiBjeT0iLjUiIHI9Ii41Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMyRTdDRjYiIHN0b3Atb3BhY2l0eT0iLjMyIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzJFN0NGNiIgc3RvcC1vcGFjaXR5PSIuMDciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyRTdDRjYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJvbSIgeDE9IjExMCIgeTE9IjQwMCIgeDI9IjQwMCIgeTI9IjEwMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNCRjBBMCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjM0RCQkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOTU4MEZGIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImhpIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9Ii42Ii8+PHN0b3Agb2Zmc2V0PSIuNDIiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0ic29mdCIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMTYiLz48L2ZpbHRlcj4KICA8Y2xpcFBhdGggaWQ9ImNsaXAiPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2Ii8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2JnKSIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjM2IiBmaWxsPSJ1cmwoI2dsb3cpIiBjbGlwLXBhdGg9InVybCgjY2xpcCkiLz4KPHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSI1MDkiIGhlaWdodD0iNTA5IiByeD0iMTE0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLW9wYWNpdHk9Ii4xMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGQ9Ik0xMjQuMCAzODQgSDE5NC4wIEMxOTQuMCAzNjIuMCAyMDYuMiAzNDguMiAxODAuMiAzMjYuNCBBMTE4IDExOCAwIDEgMSAzMzEuOCAzMjYuNCBDMzA1LjggMzQ4LjIgMzE4LjAgMzYyLjAgMzE4LjAgMzg0IEgzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI29tKSIgc3Ryb2tlLXdpZHRoPSI1OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOCIgZmlsdGVyPSJ1cmwoI3NvZnQpIi8+CjxwYXRoIGQ9Ik0xMjQuMCAzODQgSDE5NC4wIEMxOTQuMCAzNjIuMCAyMDYuMiAzNDguMiAxODAuMiAzMjYuNCBBMTE4IDExOCAwIDEgMSAzMzEuOCAzMjYuNCBDMzA1LjggMzQ4LjIgMzE4LjAgMzYyLjAgMzE4LjAgMzg0IEgzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI29tKSIgc3Ryb2tlLXdpZHRoPSI1OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xMjQuMCAzODQgSDE5NC4wIEMxOTQuMCAzNjIuMCAyMDYuMiAzNDguMiAxODAuMiAzMjYuNCBBMTE4IDExOCAwIDEgMSAzMzEuOCAzMjYuNCBDMzA1LjggMzQ4LjIgMzE4LjAgMzYyLjAgMzE4LjAgMzg0IEgzODguMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2hpKSIgc3Ryb2tlLXdpZHRoPSIyMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgLTEyKSIgb3BhY2l0eT0iLjUiLz4KCjwvc3ZnPg==" alt=""><div><h1 id="h-title">Term 1 Revision</h1><p id="h-sub"></p></div></div>
+    <div class="grades" id="grades"></div>
+    <div id="h-body">
+      <div class="facts" id="facts"></div>
+      <p class="howto" id="howto" style="margin-top:14px"></p>
+      <div class="who" style="margin-top:16px">
+        <div><label class="lbl" for="nm">Your name</label><input class="in" id="nm" maxlength="60" autocomplete="name" placeholder="First and last name"></div>
+        <div><label class="lbl" for="cl">Class</label><input class="in" id="cl" maxlength="12" placeholder="e.g. 9A"></div>
+      </div>
+    </div>
+  </section>
+  <div class="modes" id="modes">
+    <section class="card mode">
+      <h2><i style="background:#e8f0ff">⏱</i>Exam mode</h2>
+      <p>The real exam experience: full screen, a timer, one question at a time and no hints. Type your answers and your reasoning.</p>
+      <ul><li>Your answers are saved as you go</li><li>Then see your score and the <b>step-by-step solutions</b></li></ul>
+      <div class="row" id="ex-new"><select id="dur" aria-label="Time"><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="90" selected>90 minutes</option><option value="120">120 minutes</option><option value="0">No time limit</option></select>
+        <button class="btn" id="ex-start">Start the exam</button></div>
+      <div class="row" id="ex-cont" hidden><button class="btn" id="ex-resume">Resume the exam</button><button class="btn ghost" id="ex-restart">Start again</button></div>
+      <div class="row" id="ex-done" hidden><button class="btn green" id="ex-results">See my results</button><button class="btn ghost" id="ex-again">New attempt</button></div>
+      <p class="msg err" id="who-msg" hidden>Write your name and class first.</p>
+    </section>
+    <section class="card mode">
+      <h2><i style="background:#e6f5ec">✎</i>Practice by skill</h2>
+      <p>Learn one skill at a time: the key concept, a worked example and 3 questions. Check each answer and open the step-by-step solution.</p>
+      <div class="row"><button class="btn green" id="pr-open">Choose a skill</button></div>
+    </section>
+    <section class="card mode">
+      <h2><i style="background:#fbeaf0">⇩</i>On paper</h2>
+      <p>Prefer pen and paper? Download the intervention worksheet, do it and correct it, then upload a photo or PDF for your teacher.</p>
+      <div class="row"><a class="btn ghost" id="pdf" download>Download the worksheet (PDF)</a><button class="btn ghost" id="up-open">Upload my corrected worksheet</button></div>
+    </section>
+  </div>
+</main>
+
+<!-- ===== EXAM ===== -->
+<div id="s-exam" hidden>
+  <div class="xbar"><span class="t" id="x-title"></span><span class="sp"></span><span id="x-pos" class="t"></span><span class="clock" id="clock">--:--</span><button id="x-map">Questions</button><button class="fin" id="x-finish">Finish</button></div>
+  <main class="wrap" style="padding-top:0">
+    <section class="card map" id="map" hidden><h3>Go to a question</h3><div id="map-rows"></div><div class="legend"><span>■ answered</span><span>● flagged</span><span>□ not answered</span></div></section>
+    <section class="card qcard" id="qcard"></section>
+    <div class="nav"><button class="btn ghost" id="x-prev">← Back</button><button class="btn ghost flag" id="x-flag">⚑ Flag for review</button><button class="btn" id="x-next">Next →</button></div>
+  </main>
+</div>
+
+<!-- ===== RESULTS ===== -->
+<main class="wrap" id="s-res" hidden>
+  <section class="card res-top">
+    <div class="ring" id="ring" style="--p:0"><div><span id="r-score">0 / 0</span><small>marked correct</small></div></div>
+    <div>
+      <h2 style="margin:0 0 4px" id="r-title">Your results</h2>
+      <p style="margin:0 0 10px;color:var(--mut)" id="r-meta"></p>
+      <p class="msg" id="r-todo" hidden></p>
+      <div class="bars" id="r-bars"></div>
+    </div>
+  </section>
+  <section class="card sk">
+    <h3>Skills</h3><p class="std" style="margin:0 0 10px">Red = revise this skill. Tap a skill to practise it.</p>
+    <div class="chips" id="r-skills"></div>
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn ghost sm" id="r-print">Print my results</button><button class="btn ghost sm" id="r-home">Back to the start</button></div>
+    <div id="ais-report"></div>
+  </section>
+  <div id="r-list"></div>
+</main>
+
+<!-- ===== PRACTICE ===== -->
+<main class="wrap" id="s-prac" hidden>
+  <section class="card cover"><div class="cv-head"><div><h1>Practice by skill</h1><p id="p-sub"></p></div></div><div id="p-list"></div>
+    <div><button class="btn ghost sm" data-home>← Back to the start</button></div></section>
+</main>
+<main class="wrap" id="s-skill" hidden>
+  <section class="card cover" id="skill"></section>
+  <div class="nav"><button class="btn ghost" id="sk-prev">← Previous skill</button><button class="btn ghost" id="sk-list">All skills</button><button class="btn" id="sk-next">Next skill →</button></div>
+</main>
+
+<!-- ===== PAPER UPLOAD ===== -->
+<main class="wrap" id="s-up" hidden>
+  <section class="card upl">
+    <h2 style="margin:0 0 6px">Upload your corrected worksheet</h2>
+    <p style="margin:0 0 14px;color:var(--mut)">Take clear photos of every page (or scan it as one PDF). Your teacher will see them with your name and class.</p>
+    <div class="who" style="margin-bottom:14px"><div><label class="lbl" for="u-nm">Your name</label><input class="in" id="u-nm" maxlength="60"></div><div><label class="lbl" for="u-cl">Class</label><input class="in" id="u-cl" maxlength="12"></div></div>
+    <label class="drop" for="u-file"><b>Choose photos or a PDF</b><span>JPG, PNG or PDF · up to 10 MB each · you can choose several pages</span></label>
+    <input type="file" id="u-file" accept="application/pdf,image/jpeg,image/png,image/*" multiple hidden>
+    <ul class="files" id="u-files"></ul>
+    <p class="msg" id="u-msg" hidden></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn green" id="u-send" disabled>Upload</button><button class="btn ghost" data-home>← Back</button></div>
+  </section>
+</main>
+
+<div id="lock" hidden><div><h2>You left the exam screen</h2><p id="lock-p">In a real exam, leaving the screen is recorded and your teacher is told.</p><button class="btn" id="lock-back">Back to the exam</button></div></div>
+<div class="modal" id="cf" hidden><div class="card"><h3>Finish the exam?</h3><p id="cf-p"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="cf-yes">Yes, finish</button><button class="btn ghost" id="cf-no">Keep working</button></div></div></div>
+
+<script>
+const REV={"10":{"id":"rev-g10-t1","grade":"10","course":"Geometry","title":"Term 1 Revision","pdf":"Intervention_Worksheet_Grade_10.pdf","howto":"Read the Key Concept box first and follow the worked example. Then try the 3 practice questions. Show all your working. Round answers to the nearest tenth unless told otherwise. Part A is basic skills, Part B is applying skills, Part C is reasoning and explaining.","parts":{"A":"Basic Skills","B":"Applying Skills","C":"Reasoning and Explaining"},"skills":[{"n":1,"part":"A","title":"Midpoints and Segment Lengths","std":"G-CO.A.1","concept":"If $M$ is the **midpoint** of $\\overline{AB}$, then $AM=MB=\\tfrac12AB$. Tick marks show segments of equal length.","example":"$M$ is the midpoint of $\\overline{AB}$ and $AB=15$ cm, so $AM=15\\div2=7.5$ cm.","qs":[{"label":"a","text":"$M$ is the midpoint of $\\overline{PQ}$ and $PQ=36$ cm. What is $PM$?","kind":"mc","steps":["A midpoint cuts the segment into two equal halves","$PM=\\tfrac12PQ=36\\div2=18$ cm"],"final":"C) 18 cm","options":["9 cm","12 cm","18 cm","72 cm"],"answer":2,"seg":{"pts":[["P",0],["M",0.5],["Q",1]],"ticks":[0.25,0.75]}},{"label":"b","text":"$M$ is the midpoint of $\\overline{PQ}$ and $N$ is the midpoint of $\\overline{PM}$. $NM=4.5$ cm. How long is $\\overline{PQ}$?","kind":"mc","steps":["$N$ is the midpoint of $\\overline{PM}$, so $PM=2\\times NM=2\\times4.5=9$ cm","$M$ is the midpoint of $\\overline{PQ}$, so $PQ=2\\times PM=2\\times9=18$ cm"],"final":"C) 18 cm","options":["9 cm","13.5 cm","18 cm","36 cm"],"answer":2,"seg":{"pts":[["P",0],["N",0.25],["M",0.5],["Q",1]],"ticks":[0.125,0.375]}},{"label":"c","text":"$B$ is the midpoint of $\\overline{AC}$. $AB=3x+1$ and $BC=5x-7$. Find $x$, then find the length of $\\overline{AC}$.","kind":"text","steps":["Midpoint, so $AB=BC$: $3x+1=5x-7$","$8=2x\\Rightarrow x=4$","$AB=3(4)+1=13$, $BC=5(4)-7=13$ ✓","$AC=13+13=26$"],"final":"$x=4$, $AC=26$","check":26,"checkLabel":"Length of AC"}]},{"n":2,"part":"A","title":"Slopes of Perpendicular Lines","std":"G-GPE.B.5","concept":"Perpendicular lines have slopes that are **negative reciprocals**: flip the fraction and change the sign. Their product is $-1$.","example":"A line has slope $\\frac25$. A perpendicular line has slope $-\\frac52$. With $y$-intercept $(0,4)$: $y=-\\frac52x+4$.","qs":[{"label":"a","text":"Line $\\ell$ has equation $y=4x-3$. (i) What is the slope of a line perpendicular to $\\ell$? (ii) Write the equation of the perpendicular line that has $y$-intercept $(0,2)$.","kind":"text","steps":["Slope of $\\ell$: $m=4=\\frac41$","(i) Negative reciprocal: $m_\\perp=-\\frac14$","(ii) $y=-\\frac14x+2$"],"final":"$m_\\perp=-\\frac14$; $y=-\\frac14x+2$","check":-0.25,"checkLabel":"Perpendicular slope"},{"label":"b","text":"The graph of a line is shown. Which equation represents the line that is perpendicular to the given line and has a $y$-intercept at $(0,-2)$?","kind":"mc","steps":["Read two points on the line: $(-3,3)$ and $(3,-1)$","Slope $=\\dfrac{-1-3}{3-(-3)}=\\dfrac{-4}{6}=-\\dfrac23$","Perpendicular slope $=\\dfrac32$; $y$-intercept $-2$","$y=\\frac32x-2$ – answer A"],"final":"A) $y=\\frac32x-2$","options":["$y=\\frac32x-2$","$y=-\\frac32x-2$","$y=\\frac23x-2$","$y=\\frac32x+1$"],"answer":0,"plot":{"x0":-6,"x1":6,"y0":-6,"y1":6,"lx":2,"ly":2,"lines":[[[-3,3],[3,-1],"#15191c"]],"pts":[[-3,3,""],[3,-1,""]]},"plotInQuestion":true},{"label":"c","text":"A line passes through $(1,2)$ and $(4,8)$. Find its slope, then write the equation of the line perpendicular to it that has $y$-intercept $(0,5)$.","kind":"text","steps":["Slope $=\\dfrac{8-2}{4-1}=\\dfrac63=2$","Perpendicular slope $=-\\dfrac12$","$y=-\\frac12x+5$"],"final":"slope 2; $y=-\\frac12x+5$","check":2,"checkLabel":"Slope of the given line"}]},{"n":3,"part":"A","title":"Translation by a Vector","std":"G-CO.A.4, G-CO.A.5","concept":"A translation by the vector $\\langle a,b\\rangle$ moves every point $a$ units horizontally and $b$ units vertically: $(x,y)\\to(x+a,\\ y+b)$.","example":"$T(20,15)$ translated by $\\langle-4,9\\rangle$: $T'(20-4,\\ 15+9)=T'(16,24)$.","qs":[{"label":"a","text":"Point $P(12,-5)$ is mapped onto $P'$ by the vector $\\langle6,-9\\rangle$. Find $P'$.","kind":"text","steps":["$P'=(12+6,\\ -5+(-9))$","$P'(18,-14)$"],"final":"$P'(18,-14)$"},{"label":"b","text":"Point $Q(-24,31)$ is mapped onto $Q'$ by the vector $\\langle-15,8\\rangle$. Find $Q'$.","kind":"text","steps":["$Q'=(-24+(-15),\\ 31+8)$","$Q'(-39,39)$"],"final":"$Q'(-39,39)$"},{"label":"c","text":"After a translation by $\\langle-3,7\\rangle$, the image is $R'(20,4)$. Find the original point $R$.","kind":"text","steps":["Work backwards: undo the vector, $\\langle+3,-7\\rangle$","$R=(20+3,\\ 4-7)=(23,-3)$","Check: $(23-3,\\ -3+7)=(20,4)$ ✓"],"final":"$R(23,-3)$"}]},{"n":4,"part":"A","title":"Angle of Elevation","std":"G-SRT.C.8","concept":"The angle of elevation is measured **up from the horizontal**. In the right triangle: $\\sin\\theta=\\dfrac{\\text{opp}}{\\text{hyp}},\\ \\tan\\theta=\\dfrac{\\text{opp}}{\\text{adj}}$. Remember to **add the starting height** (hand or eye level).","example":"A 10 m string at $30^\\circ$, held 1 m above the ground: height $=1+10\\sin30^\\circ=1+5=6$ m.","qs":[{"label":"a","text":"A girl flies a kite. The kite string is 30 ft long and makes an angle of elevation of $40^\\circ$. She holds the string 4 ft above the ground. What is the kite’s approximate height above the ground?","kind":"mc","steps":["The string is the hypotenuse; the height above her hand is opposite $40^\\circ$","$\\sin40^\\circ=\\dfrac{h}{30}\\Rightarrow h=30\\sin40^\\circ\\approx19.3$ ft","Add her hand height: $19.3+4\\approx23.3$ ft","Answer B) 23 ft"],"final":"B) 23 ft","options":["19 ft","23 ft","27 ft","34 ft"],"answer":1},{"label":"b","text":"A 12 m support wire runs from the top of a pole to the ground. The wire makes an angle of $55^\\circ$ with the ground. How tall is the pole?","kind":"num","steps":["Wire = hypotenuse 12 m; pole = side opposite $55^\\circ$","$\\sin55^\\circ=\\dfrac{h}{12}\\Rightarrow h=12\\sin55^\\circ$","$h\\approx9.8$ m"],"final":"$\\approx9.8$ m","answer":9.83,"tol":0.06,"unit":"m"},{"label":"c","text":"Ali stands 20 m from a tree. His eyes are 1.5 m above the ground. The angle of elevation from his eyes to the top of the tree is $35^\\circ$. How tall is the tree?","kind":"num","steps":["Adjacent side = 20 m; the part of the tree above his eyes is opposite $35^\\circ$","$\\tan35^\\circ=\\dfrac{h}{20}\\Rightarrow h=20\\tan35^\\circ\\approx14.0$ m","Add his eye height: $14.0+1.5\\approx15.5$ m"],"final":"$\\approx15.5$ m","answer":15.5,"tol":0.06,"unit":"m"}]},{"n":5,"part":"A","title":"Stretches and Compressions","std":"G-CO.A.2, G-CO.A.5","concept":"$(x,y)\\to(x,\\ ky)$: **vertical** stretch if $k>1$, vertical compression if $0<k<1$. $(x,y)\\to(kx,\\ y)$: **horizontal** stretch if $k>1$, horizontal compression if $0<k<1$.","example":"$(x,y)\\to(x,\\ \\frac12y)$ is a vertical compression: $(4,10)\\to(4,5)$.","qs":[{"label":"a","text":"Which coordinate rule describes a **horizontal stretch**?","kind":"mc","steps":["Horizontal means the $x$-coordinate changes","Stretch means multiply by $k>1$","$(x,y)\\to(4x,\\ y)$ – answer A"],"final":"A) $(x,y)\\to(4x,y)$","options":["$(x,y)\\to(4x,\\ y)$","$(x,y)\\to(\\frac14x,\\ y)$","$(x,y)\\to(x,\\ 4y)$","$(x,y)\\to(x,\\ \\frac14y)$"],"answer":0},{"label":"b","text":"Name the transformation $(x,y)\\to(x,\\ \\tfrac12y)$. Is it a stretch or a compression? Vertical or horizontal?","kind":"mc","steps":["Only $y$ changes, so it is **vertical**","$k=\\frac12$ is between 0 and 1, so it is a **compression**","A vertical compression by a factor of $\\frac12$"],"final":"Vertical compression","options":["Vertical stretch","Vertical compression","Horizontal stretch","Horizontal compression"],"answer":1},{"label":"c","text":"Apply the rule $(x,y)\\to(x,\\ \\tfrac14y)$ to $A(6,-8)$ and $B(-4,12)$.","kind":"text","steps":["Keep $x$, multiply $y$ by $\\frac14$","$A'(6,\\ -8\\times\\frac14)=A'(6,-2)$","$B'(-4,\\ 12\\times\\frac14)=B'(-4,3)$"],"final":"$A'(6,-2)$, $B'(-4,3)$"}]},{"n":6,"part":"A","title":"Special Right Triangles","std":"G-SRT.C.6","concept":"$45^\\circ$-$45^\\circ$-$90^\\circ$: sides in the ratio $x:x:x\\sqrt2$ (two legs equal). $30^\\circ$-$60^\\circ$-$90^\\circ$: sides in the ratio $x:x\\sqrt3:2x$ (hypotenuse is double the short leg).","example":"$7,\\ 7,\\ 7\\sqrt2$ is $45^\\circ$-$45^\\circ$-$90^\\circ$. $3,\\ 3\\sqrt3,\\ 6$ is $30^\\circ$-$60^\\circ$-$90^\\circ$.","intro":"Does each set of side lengths describe a 30°-60°-90° triangle, a 45°-45°-90° triangle, or neither? Give a short reason.","qs":[{"label":"a","text":"$9,\\ 9\\sqrt3,\\ 18$","kind":"mc","steps":["Short leg $x=9$: then $x\\sqrt3=9\\sqrt3$ ✓ and $2x=18$ ✓","Ratio $x:x\\sqrt3:2x$, so **30°-60°-90°**"],"final":"30°-60°-90° (x = 9)","options":["30°-60°-90°","45°-45°-90°","Neither"],"answer":0,"reason":true},{"label":"b","text":"$3\\frac12,\\ 3\\frac12,\\ \\dfrac{7\\sqrt2}{2}$","kind":"mc","steps":["Two legs equal: $x=3\\frac12=\\frac72$","$x\\sqrt2=\\frac72\\sqrt2=\\frac{7\\sqrt2}{2}$ ✓","Ratio $x:x:x\\sqrt2$, so **45°-45°-90°**"],"final":"45°-45°-90°","options":["30°-60°-90°","45°-45°-90°","Neither"],"answer":1,"reason":true},{"label":"c","text":"$6,\\ 8,\\ 10$","kind":"mc","steps":["$6^2+8^2=36+64=100=10^2$, so it is a right triangle","But the legs are not equal, and $10\\neq2\\times6$ and $8\\neq6\\sqrt3$","So it is **neither** special triangle (it is a 3-4-5 triangle)"],"final":"Neither","options":["30°-60°-90°","45°-45°-90°","Neither"],"answer":2,"reason":true}]},{"n":7,"part":"B","title":"Trigonometry with Ladders and Ramps","std":"G-SRT.C.8","concept":"Draw the right triangle. Mark the given angle, then label the sides **opposite**, **adjacent** and **hypotenuse** from that angle. Choose SOH–CAH–TOA. Careful: the angle with the **wall** and the angle with the **ground** are different angles (they add to $90^\\circ$).","example":"Ladder 4 m, angle with the wall $20^\\circ$: distance from wall $=4\\sin20^\\circ\\approx1.4$ m.","qs":[{"label":"a","text":"The base of a ladder is 1.2 m from a wall. The ladder makes an angle of $70^\\circ$ with the ground. How high up the wall does the ladder reach?","kind":"num","steps":["From the $70^\\circ$ angle: adjacent $=1.2$ m (along the ground), opposite $=h$ (up the wall)","$\\tan70^\\circ=\\dfrac{h}{1.2}\\Rightarrow h=1.2\\tan70^\\circ$","$h\\approx3.3$ m"],"final":"$\\approx3.3$ m","answer":3.3,"tol":0.06,"unit":"m"},{"label":"b","text":"A 5 m ladder leans against a wall. The angle between the ladder and the **wall** is $18^\\circ$. How far is the base of the ladder from the wall?","kind":"num","steps":["The $18^\\circ$ angle is at the top (with the wall)","From that angle, the distance along the ground is **opposite**; the ladder is the hypotenuse","$\\sin18^\\circ=\\dfrac{d}{5}\\Rightarrow d=5\\sin18^\\circ\\approx1.5$ m"],"final":"$\\approx1.5$ m","answer":1.55,"tol":0.06,"unit":"m"},{"label":"c","text":"The top of a slide is 2.4 m above the ground. The slide makes an angle of $32^\\circ$ with the ground. How long is the slide?","kind":"num","steps":["Height 2.4 m is opposite $32^\\circ$; the slide is the hypotenuse","$\\sin32^\\circ=\\dfrac{2.4}{L}\\Rightarrow L=\\dfrac{2.4}{\\sin32^\\circ}$","$L\\approx4.5$ m"],"final":"$\\approx4.5$ m","answer":4.53,"tol":0.06,"unit":"m"}]},{"n":8,"part":"B","title":"Reflections in the Coordinate Plane","std":"G-CO.A.5","concept":"Across the $x$-axis: $(x,y)\\to(x,-y)$. Across the $y$-axis: $(x,y)\\to(-x,y)$. Across $y=x$: $(x,y)\\to(y,x)$.","example":"$(2,5)$ reflected across the $x$-axis is $(2,-5)$.","intro":"Write the coordinates of the image.","qs":[{"label":"a","text":"$A(2,1),\\ B(4,4),\\ C(5,1)$; across the $x$-axis.","kind":"text","steps":["Across the $x$-axis: keep $x$, change the sign of $y$","$A'(2,-1),\\ B'(4,-4),\\ C'(5,-1)$"],"final":"$A'(2,-1),\\ B'(4,-4),\\ C'(5,-1)$","plot":{"x0":-6,"x1":6,"y0":-6,"y1":6,"lx":2,"ly":2,"polys":[[[[2,1],[4,4],[5,1]],"#1f6fd1"],[[[2,-1],[4,-4],[5,-1]],"#00843D"]],"pts":[[2,1,"A"],[4,4,"B"],[5,1,"C"],[2,-1,"A′"],[4,-4,"B′"],[5,-1,"C′"]]}},{"label":"b","text":"$D(-4,2),\\ E(-1,5),\\ F(-2,1)$; across the $y$-axis.","kind":"text","steps":["Across the $y$-axis: change the sign of $x$, keep $y$","$D'(4,2),\\ E'(1,5),\\ F'(2,1)$"],"final":"$D'(4,2),\\ E'(1,5),\\ F'(2,1)$","plot":{"x0":-6,"x1":6,"y0":-6,"y1":6,"lx":2,"ly":2,"polys":[[[[-4,2],[-1,5],[-2,1]],"#1f6fd1"],[[[4,2],[1,5],[2,1]],"#00843D"]],"pts":[[-4,2,"D"],[-1,5,"E"],[-2,1,"F"],[4,2,"D′"],[1,5,"E′"],[2,1,"F′"]]}},{"label":"c","text":"$P(1,3),\\ Q(3,5),\\ R(4,1)$; across the line $y=x$.","kind":"text","steps":["Across $y=x$: swap the coordinates","$P'(3,1),\\ Q'(5,3),\\ R'(1,4)$"],"final":"$P'(3,1),\\ Q'(5,3),\\ R'(1,4)$","plot":{"x0":-6,"x1":6,"y0":-6,"y1":6,"lx":2,"ly":2,"lines":[[[0,0],[1,1],"#9aa3ad","y = x"]],"polys":[[[[1,3],[3,5],[4,1]],"#1f6fd1"],[[[3,1],[5,3],[1,4]],"#00843D"]],"pts":[[1,3,"P"],[3,5,"Q"],[4,1,"R"],[3,1,"P′"],[5,3,"Q′"],[1,4,"R′"]]}}]},{"n":9,"part":"B","title":"Perimeter of a Right Triangle Using Trigonometry","std":"G-SRT.C.8","concept":"Use trig to find each missing side, then add all three sides. If material is sold in **whole units**, always **round up**.","example":"Leg 6 ft next to a $45^\\circ$ angle: other leg $=6\\tan45^\\circ=6$, hypotenuse $=\\dfrac{6}{\\cos45^\\circ}\\approx8.49$. Perimeter $\\approx20.49$, so buy 21 ft.","qs":[{"label":"a","text":"Huda wants to put a fence around her triangular garden. Fencing is sold only in whole feet. $\\angle A=90^\\circ$, $AB=8$ ft and $m\\angle B=35^\\circ$. How much fencing must she buy?","kind":"num","steps":["From $\\angle B$: $AB=8$ is adjacent, $AC$ is opposite, $BC$ is the hypotenuse","$AC=8\\tan35^\\circ\\approx5.60$ ft","$BC=\\dfrac{8}{\\cos35^\\circ}\\approx9.77$ ft","Perimeter $\\approx8+5.60+9.77=23.37$ ft","Round **up**: buy 24 ft"],"final":"24 ft","answer":24,"tol":0.01,"unit":"ft"},{"label":"b","text":"A triangular park has $\\angle P=90^\\circ$, $PQ=12$ m and $m\\angle Q=50^\\circ$. Edging is sold only in whole metres. How much edging is needed to go all the way around the park?","kind":"num","steps":["From $\\angle Q$: $PQ=12$ is adjacent","$PR=12\\tan50^\\circ\\approx14.30$ m","$QR=\\dfrac{12}{\\cos50^\\circ}\\approx18.67$ m","Perimeter $\\approx12+14.30+18.67=44.97$ m","Round **up**: 45 m"],"final":"45 m","answer":45,"tol":0.01,"unit":"m"},{"label":"c","text":"A right-triangle sign has a hypotenuse of 15 ft and one angle of $28^\\circ$. Trim is sold only in whole feet. How much trim is needed to go around the edge of the sign?","kind":"num","steps":["Opposite leg $=15\\sin28^\\circ\\approx7.04$ ft","Adjacent leg $=15\\cos28^\\circ\\approx13.24$ ft","Perimeter $\\approx15+7.04+13.24=35.28$ ft","Round **up**: 36 ft"],"final":"36 ft","answer":36,"tol":0.01,"unit":"ft"}]},{"n":10,"part":"B","title":"Centre and Radius from a Diameter","std":"G-GPE.B.6, G-GPE.B.7","concept":"Centre = **midpoint** of the diameter: $M=\\left(\\dfrac{x_1+x_2}2,\\ \\dfrac{y_1+y_2}2\\right)$. Radius = distance from an endpoint to the centre: $d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$.","example":"Diameter $(0,0)$ to $(6,8)$: centre $(3,4)$, radius $=\\sqrt{3^2+4^2}=5$.","intro":"For each diameter, find Part A: the coordinates of the centre C, and Part B: the length of the radius.","qs":[{"label":"a","text":"The diameter of a circle has endpoints $A(2,3)$ and $B(10,9)$.","kind":"text","steps":["Centre $C=\\left(\\dfrac{2+10}2,\\ \\dfrac{3+9}2\\right)=(6,6)$","Radius $=\\sqrt{(10-6)^2+(9-6)^2}=\\sqrt{16+9}=\\sqrt{25}=5$"],"final":"$C(6,6)$, radius 5","check":5,"checkLabel":"Radius"},{"label":"b","text":"The diameter of a circle has endpoints $P(-4,7)$ and $Q(8,-9)$.","kind":"text","steps":["Centre $C=\\left(\\dfrac{-4+8}2,\\ \\dfrac{7+(-9)}2\\right)=(2,-1)$","Radius $=\\sqrt{(8-2)^2+(-9-(-1))^2}=\\sqrt{36+64}=\\sqrt{100}=10$"],"final":"$C(2,-1)$, radius 10","check":10,"checkLabel":"Radius"},{"label":"c","text":"The diameter of a circle has endpoints $J(5,20)$ and $K(29,2)$.","kind":"text","steps":["Centre $C=\\left(\\dfrac{5+29}2,\\ \\dfrac{20+2}2\\right)=(17,11)$","Radius $=\\sqrt{(29-17)^2+(2-11)^2}=\\sqrt{144+81}=\\sqrt{225}=15$"],"final":"$C(17,11)$, radius 15","check":15,"checkLabel":"Radius"}]},{"n":11,"part":"B","title":"Distance on a Scaled Grid","std":"G-GPE.B.7","concept":"Step 1: Use the distance formula to find the distance in **grid squares**. Step 2: Multiply by the scale (the real length of one square).","example":"$(1,1)$ to $(4,5)$: $\\sqrt{3^2+4^2}=5$ squares. If 1 square $=2$ km, the real distance is $5\\times2=10$ km.","qs":[{"label":"a","text":"On a city map, each square represents 1.5 km. A straight road goes from $(2,1)$ to $(5,5)$. How long is the road?","kind":"num","steps":["Squares: $\\sqrt{(5-2)^2+(5-1)^2}=\\sqrt{9+16}=5$","Real length: $5\\times1.5=7.5$ km"],"final":"7.5 km","answer":7.5,"tol":0.05,"unit":"km"},{"label":"b","text":"On a park plan, each square represents 4 m. A path goes from $(-1,3)$ to $(4,-2)$. How long is the path, to the nearest tenth of a metre?","kind":"num","steps":["Squares: $\\sqrt{(4-(-1))^2+(-2-3)^2}=\\sqrt{25+25}=\\sqrt{50}\\approx7.071$","Real length: $7.071\\times4\\approx28.3$ m"],"final":"$\\approx28.3$ m","answer":28.3,"tol":0.06,"unit":"m"},{"label":"c","text":"On a hiking map, each square represents 0.5 miles. A trail goes in a straight line from $(0,2)$ to $(6,6)$. How long is the trail, to the nearest tenth of a mile?","kind":"num","steps":["Squares: $\\sqrt{(6-0)^2+(6-2)^2}=\\sqrt{36+16}=\\sqrt{52}\\approx7.211$","Real length: $7.211\\times0.5\\approx3.6$ miles"],"final":"$\\approx3.6$ miles","answer":3.6,"tol":0.06,"unit":"miles"}]},{"n":12,"part":"C","title":"Angle Bisector Errors","std":"G-CO.A.1","concept":"If $\\overrightarrow{BD}$ bisects $\\angle ABC$, then $m\\angle ABD=m\\angle DBC$ and $m\\angle ABC=2(m\\angle ABD)$. Whole angle $=2\\times$ half.","example":"$m\\angle ABC=(4x+6)^\\circ$, $m\\angle ABD=(x+13)^\\circ$: $4x+6=2(x+13)\\Rightarrow4x+6=2x+26\\Rightarrow x=10$.","intro":"Describe the error. Then solve correctly and find the angle asked for.","qs":[{"label":"a","text":"$\\overrightarrow{BD}$ bisects $\\angle ABC$. $m\\angle ABC=(6x+10)^\\circ$ and $m\\angle ABD=(4x-5)^\\circ$. Sami’s work: $6x+10=4x-5$, $2x=-15$, $x=-7.5$. Find $m\\angle ABC$.","kind":"text","steps":["Error: Sami set the **whole** angle equal to **half** of it","Correct: $6x+10=2(4x-5)=8x-10$","$20=2x\\Rightarrow x=10$","$m\\angle ABC=6(10)+10=70^\\circ$"],"final":"$x=10$, $m\\angle ABC=70^\\circ$","check":70,"checkLabel":"m∠ABC (degrees)"},{"label":"b","text":"$\\overrightarrow{KM}$ bisects $\\angle JKL$. $m\\angle JKM=(3x+4)^\\circ$ and $m\\angle MKL=(5x-12)^\\circ$. Noor’s work: $(3x+4)+(5x-12)=180$, $8x-8=180$, $x=23.5$. Find $m\\angle JKL$.","kind":"text","steps":["Error: Noor treated the angles as a linear pair (adding to $180^\\circ$). A bisector makes the two halves **equal**","$3x+4=5x-12\\Rightarrow16=2x\\Rightarrow x=8$","Each half $=3(8)+4=28^\\circ$","$m\\angle JKL=2\\times28=56^\\circ$"],"final":"$x=8$, $m\\angle JKL=56^\\circ$","check":56,"checkLabel":"m∠JKL (degrees)"},{"label":"c","text":"$\\overrightarrow{QS}$ bisects $\\angle PQR$. $m\\angle PQR=(7x-6)^\\circ$ and $m\\angle PQS=(3x+2)^\\circ$. Omar’s work: $2(3x+2)=7x-6$, $6x+2=7x-6$, $8=x$. Find $m\\angle PQR$.","kind":"text","steps":["His equation is right, but he made an error distributing: $2(3x+2)=6x+4$, not $6x+2$","$6x+4=7x-6\\Rightarrow x=10$","$m\\angle PQR=7(10)-6=64^\\circ$ (check: $2(32)=64$ ✓)"],"final":"$x=10$, $m\\angle PQR=64^\\circ$","check":64,"checkLabel":"m∠PQR (degrees)"}]},{"n":13,"part":"C","title":"Reflection Rule Errors","std":"G-CO.A.5","concept":"Across $y=x$: $(x,y)\\to(y,x)$ (swap). Across $y=-x$: $(x,y)\\to(-y,-x)$ (swap **and** change both signs). Across the $x$-axis: $(x,y)\\to(x,-y)$. Across the $y$-axis: $(x,y)\\to(-x,y)$.","example":"$(2,7)$ across $y=-x$ is $(-7,-2)$. (Changing only the signs, $(-2,-7)$, is a $180^\\circ$ rotation, not a reflection.)","intro":"Explain the student’s error. Give the correct coordinates of the image.","qs":[{"label":"a","text":"Rami reflects $A(3,1),\\ B(6,2),\\ C(2,-4)$ across the line $y=-x$ and says the image is $A'(-3,-1),\\ B'(-6,-2),\\ C'(-2,4)$.","kind":"text","steps":["Error: Rami only changed the signs – that is a $180^\\circ$ rotation. He forgot to **swap** the coordinates","Across $y=-x$: $(x,y)\\to(-y,-x)$","$A'(-1,-3),\\ B'(-2,-6),\\ C'(4,-2)$"],"final":"$A'(-1,-3),\\ B'(-2,-6),\\ C'(4,-2)$"},{"label":"b","text":"Salma reflects $P(2,5),\\ Q(-1,4),\\ R(0,-3)$ across the line $y=x$ and says the image is $P'(-5,-2),\\ Q'(-4,1),\\ R'(3,0)$.","kind":"text","steps":["Error: Salma swapped **and** changed the signs – that is the rule for $y=-x$","Across $y=x$ you only swap: $(x,y)\\to(y,x)$","$P'(5,2),\\ Q'(4,-1),\\ R'(-3,0)$"],"final":"$P'(5,2),\\ Q'(4,-1),\\ R'(-3,0)$"},{"label":"c","text":"Adam reflects $D(4,-3),\\ E(-2,6),\\ F(5,2)$ across the $y$-axis and says the image is $D'(4,3),\\ E'(-2,-6),\\ F'(5,-2)$.","kind":"text","steps":["Error: Adam changed the sign of $y$ – that is a reflection across the $x$-axis","Across the $y$-axis: $(x,y)\\to(-x,y)$","$D'(-4,-3),\\ E'(2,6),\\ F'(-5,2)$"],"final":"$D'(-4,-3),\\ E'(2,6),\\ F'(-5,2)$"}]},{"n":14,"part":"C","title":"Angle of Rotational Symmetry","std":"G-CO.A.3","concept":"A regular polygon with $n$ sides maps onto itself after a turn of $\\dfrac{360^\\circ}{n}$ (a full turn is $360^\\circ$, not $180^\\circ$). Any **multiple** of this angle also works.","example":"Regular octagon: $360^\\circ\\div8=45^\\circ$. It also maps onto itself after $90^\\circ,135^\\circ,180^\\circ,\\dots$","intro":"Is the student correct? Explain the error, or explain why the student is right.","qs":[{"label":"a","text":"Sara says the angle of rotational symmetry of a regular pentagon is $36^\\circ$ because $180^\\circ\\div5=36^\\circ$.","kind":"mc","steps":["Error: a full turn is $360^\\circ$, not $180^\\circ$","$360^\\circ\\div5=72^\\circ$","Sara is not correct: the angle is $72^\\circ$"],"final":"Not correct – it is 360° ÷ 5 = 72°","options":["The student is correct","The student is not correct"],"answer":1,"reason":true},{"label":"b","text":"Khalid says a square has no rotational symmetry smaller than $360^\\circ$, because you must turn it all the way around to get it back to the start.","kind":"mc","steps":["A square maps onto itself after $360^\\circ\\div4=90^\\circ$","(also $180^\\circ$ and $270^\\circ$)","Khalid is not correct"],"final":"Not correct – a square maps onto itself after 90°","options":["The student is correct","The student is not correct"],"answer":1,"reason":true},{"label":"c","text":"Lina says a regular octagon maps onto itself after a $135^\\circ$ rotation, “because $135^\\circ$ is the size of its interior angle.” Is her answer correct? Is her reason correct?","kind":"mc","steps":["Angle of rotational symmetry $=360^\\circ\\div8=45^\\circ$","$135^\\circ=3\\times45^\\circ$, a multiple, so her **answer is correct**","Her **reason is wrong**: it works because $135$ is a multiple of $45$, not because it is the interior angle"],"final":"Answer correct, reason wrong","options":["Answer correct, reason correct","Answer correct, reason wrong","Answer wrong, reason wrong"],"answer":1,"reason":true}]},{"n":15,"part":"C","title":"Checking a Perpendicular Line Equation","std":"G-GPE.B.5","concept":"Step 1: Rewrite the given line as $y=mx+b$ to find its slope. Step 2: Perpendicular slope $=-\\dfrac1m$. Step 3: Substitute the point into $y=mx+b$ to find $b$.","example":"$\\perp$ to $x+2y=6$ through $(1,5)$: $y=-\\frac12x+3$, so $m_\\perp=2$; $5=2(1)+b\\Rightarrow b=3$; $y=2x+3$.","intro":"Check each student’s work. Find the step with the error, explain it, and write the correct equation.","qs":[{"label":"a","text":"Huda writes the line perpendicular to $2x+4y=8$ through $(2,3)$. Step 1: $4y=-2x+8$, $y=-\\frac12x+2$. Step 2: $m_\\perp=\\frac12$, $3=\\frac12(2)+b$, $b=2$. Step 3: $y=\\frac12x+2$.","kind":"text","steps":["Step 1 is correct: slope $-\\frac12$","**Step 2 is wrong**: the negative reciprocal of $-\\frac12$ is $2$, not $\\frac12$","$3=2(2)+b\\Rightarrow b=-1$","$y=2x-1$"],"final":"Error in Step 2; $y=2x-1$"},{"label":"b","text":"Yousef writes the line perpendicular to $3x-y=5$ through $(6,1)$. Step 1: $-y=-3x+5$, $y=3x-5$. Step 2: $m_\\perp=-\\frac13$, $1=-\\frac13(6)+b$, $1=-2+b$, $b=-1$. Step 3: $y=-\\frac13x-1$.","kind":"text","steps":["Step 1 is correct: slope 3, so $m_\\perp=-\\frac13$ ✓","**Step 2 has an arithmetic error**: $1=-2+b\\Rightarrow b=3$, not $-1$","$y=-\\frac13x+3$"],"final":"Error in Step 2; $y=-\\frac13x+3$"},{"label":"c","text":"Maryam writes the line perpendicular to $4x+3y=12$ through $(-4,1)$. Step 1: $3y=4x+12$, $y=\\frac43x+4$. Step 2: $m_\\perp=-\\frac34$, $1=-\\frac34(-4)+b$, $b=-2$. Step 3: $y=-\\frac34x-2$.","kind":"text","steps":["**Step 1 is wrong**: $3y=-4x+12$, so $y=-\\frac43x+4$ (she lost the minus sign)","So $m_\\perp=\\frac34$","$1=\\frac34(-4)+b=-3+b\\Rightarrow b=4$","$y=\\frac34x+4$"],"final":"Error in Step 1; $y=\\frac34x+4$"}]},{"n":16,"part":"C","title":"Two Transformations in a Row","std":"G-CO.A.5","concept":"Test a claim with a real point: do both transformations one after the other, then compare with the single transformation. Rotations about the origin: $90^\\circ$ counterclockwise $(x,y)\\to(-y,x)$; $90^\\circ$ clockwise $(x,y)\\to(y,-x)$; $180^\\circ$ $(x,y)\\to(-x,-y)$.","example":"$(2,3)$ across the $x$-axis $\\to(2,-3)$, then across the $x$-axis again $\\to(2,3)$: back where it started.","intro":"Is the student correct? Test with the point given and explain your reasoning.","qs":[{"label":"a","text":"Aisha says that reflecting a point across the $y$-axis and then across the $x$-axis is the same as rotating it $90^\\circ$ clockwise about the origin. Test with $(3,2)$.","kind":"mc","steps":["Across the $y$-axis: $(3,2)\\to(-3,2)$; then across the $x$-axis: $(-3,-2)$","$90^\\circ$ clockwise: $(3,2)\\to(2,-3)$","$(-3,-2)\\neq(2,-3)$, so Aisha is **not correct** (the two reflections give a $180^\\circ$ rotation)"],"final":"Not correct – it gives (−3, −2), a 180° rotation","options":["The student is correct","The student is not correct"],"answer":1,"reason":true},{"label":"b","text":"Ben says that reflecting a point across the $x$-axis and then across the line $y=x$ is the same as rotating it $90^\\circ$ clockwise about the origin. Test with $(4,1)$.","kind":"mc","steps":["Across the $x$-axis: $(4,1)\\to(4,-1)$; then across $y=x$: $(-1,4)$","$90^\\circ$ clockwise: $(4,1)\\to(1,-4)$","$(-1,4)\\neq(1,-4)$, so Ben is **not correct** (it is a $90^\\circ$ **counterclockwise** rotation)"],"final":"Not correct – it is 90° counterclockwise","options":["The student is correct","The student is not correct"],"answer":1,"reason":true},{"label":"c","text":"Huda says that rotating a point $180^\\circ$ about the origin and then reflecting it across the $y$-axis is the same as reflecting it across the $x$-axis. Test with $(5,3)$.","kind":"mc","steps":["$180^\\circ$: $(5,3)\\to(-5,-3)$; then across the $y$-axis: $(5,-3)$","Across the $x$-axis: $(5,3)\\to(5,-3)$","The same point, so Huda is **correct**"],"final":"Correct – both give (5, −3)","options":["The student is correct","The student is not correct"],"answer":0,"reason":true}]},{"n":17,"part":"C","title":"Interior Angle vs. Angle of Rotational Symmetry","std":"G-CO.A.3","concept":"For a regular polygon with $n$ sides: interior angle $=\\dfrac{(n-2)\\times180^\\circ}{n}$, angle of rotational symmetry $=\\dfrac{360^\\circ}{n}$. These are **different** angles. They are only equal for a square ($90^\\circ$ and $90^\\circ$).","example":"Regular decagon (10 sides): interior angle $144^\\circ$, but rotational symmetry $360^\\circ\\div10=36^\\circ$.","qs":[{"label":"a","text":"Fatima says the angle of rotational symmetry of a regular hexagon is $120^\\circ$ because each interior angle of a regular hexagon is $120^\\circ$. Explain her error and give the correct angle.","kind":"text","steps":["Error: she used the interior angle; the angle of rotational symmetry is a different angle","Angle of rotational symmetry $=360^\\circ\\div6=60^\\circ$"],"final":"$60^\\circ$","check":60,"checkLabel":"Correct angle (degrees)"},{"label":"b","text":"Yusuf says: “For a square, the interior angle and the angle of rotational symmetry are both $90^\\circ$, so they are equal for **every** regular polygon.” Use a regular pentagon to show he is wrong.","kind":"text","steps":["Pentagon interior angle $=\\dfrac{3\\times180^\\circ}{5}=108^\\circ$","Angle of rotational symmetry $=360^\\circ\\div5=72^\\circ$","$108^\\circ\\neq72^\\circ$, so Yusuf is wrong (the square is a special case)"],"final":"Interior $108^\\circ$ vs rotational $72^\\circ$"},{"label":"c","text":"Mariam says: “For every regular polygon, the interior angle plus the angle of rotational symmetry equals $180^\\circ$.” Test her claim with a triangle, a square and a hexagon. Is she correct?","kind":"mc","steps":["Triangle: $60^\\circ+120^\\circ=180^\\circ$ ✓","Square: $90^\\circ+90^\\circ=180^\\circ$ ✓","Hexagon: $120^\\circ+60^\\circ=180^\\circ$ ✓","In general $\\dfrac{(n-2)180}{n}+\\dfrac{360}{n}=\\dfrac{180n}{n}=180^\\circ$, so she **is correct**"],"final":"Correct – it works for every regular polygon","options":["Mariam is correct","Mariam is not correct"],"answer":0,"reason":true}]}]},"9":{"id":"rev-g9-t1","grade":"9","course":"Algebra 1","title":"Term 1 Revision","pdf":"Intervention_Worksheet_Grade_9.pdf","howto":"Read the Key Concept box first and follow the worked example. Then try the 3 practice questions. Show all your working. Part A is basic skills, Part B is applying skills, Part C is reasoning and explaining.","parts":{"A":"Basic Skills","B":"Applying Skills","C":"Reasoning and Explaining"},"skills":[{"n":1,"part":"A","title":"Negative and Fractional Exponents","std":"N-RN.A.2","concept":"$a^{\\frac1n}=\\sqrt[n]{a}$ and $a^{-m}=\\dfrac{1}{a^m}$. So $a^{-\\frac mn}=\\dfrac{1}{(\\sqrt[n]{a})^m}$.","example":"$4^{-\\frac32}=\\dfrac{1}{(\\sqrt4)^3}=\\dfrac{1}{2^3}=\\dfrac18$. (A negative exponent does **not** make the answer negative.)","qs":[{"label":"a","text":"Evaluate $27^{-\\frac13}$.","kind":"num","steps":["Negative exponent: $27^{-\\frac13}=\\dfrac{1}{27^{\\frac13}}$","$27^{\\frac13}=\\sqrt[3]{27}=3$","So $27^{-\\frac13}=\\dfrac13$"],"final":"$\\dfrac13$","answer":0.3333333333333333,"tol":0.005},{"label":"b","text":"Evaluate $16^{-\\frac12}$.","kind":"num","steps":["$16^{-\\frac12}=\\dfrac{1}{16^{\\frac12}}=\\dfrac{1}{\\sqrt{16}}$","$\\sqrt{16}=4$","So $16^{-\\frac12}=\\dfrac14$"],"final":"$\\dfrac14$","answer":0.25,"tol":0.005},{"label":"c","text":"Evaluate $8^{-\\frac23}$.","kind":"num","steps":["$8^{-\\frac23}=\\dfrac{1}{(\\sqrt[3]{8})^2}$","$\\sqrt[3]{8}=2$, and $2^2=4$","So $8^{-\\frac23}=\\dfrac14$"],"final":"$\\dfrac14$","answer":0.25,"tol":0.005}]},{"n":2,"part":"A","title":"Naming the Property Used in a Step","std":"A-REI.A.1","concept":"**Distributive Property** $a(b+c)=ab+ac$, e.g. $2(x+5)\\to 2x+10$ · **Combine Like Terms** $3x+4x\\to7x,\\ -6+1\\to-5$ · **Addition / Subtraction Property**: add or subtract the **same number** on both sides · **Multiplication / Division Property**: multiply or divide **both sides** by the same non-zero number.","intro":"Name the property used to go from the first line to the second line.","qs":[{"label":"a","text":"$5(x-3)+4=19$ <br> $5x-15+4=19$","kind":"mc","steps":["Compare the lines: $5(x-3)$ became $5x-15$","The 5 was multiplied into the brackets","That is the **Distributive Property**"],"final":"Distributive Property","options":["Distributive Property","Combine Like Terms","Addition / Subtraction Property","Multiplication / Division Property"],"answer":0},{"label":"b","text":"$4x+9=25$ <br> $4x=16$","kind":"mc","steps":["$9$ was taken away from **both** sides: $25-9=16$","That is the **Subtraction Property** of equality"],"final":"Addition / Subtraction Property","options":["Distributive Property","Combine Like Terms","Addition / Subtraction Property","Multiplication / Division Property"],"answer":2},{"label":"c","text":"$\\dfrac x3-2=5$ <br> $\\dfrac x3=7$","kind":"mc","steps":["$2$ was added to **both** sides: $5+2=7$","That is the **Addition Property** of equality"],"final":"Addition / Subtraction Property","options":["Distributive Property","Combine Like Terms","Addition / Subtraction Property","Multiplication / Division Property"],"answer":2}]},{"n":3,"part":"A","title":"Is the Equation Linear?","std":"A-CED.A.3","concept":"A linear equation can be written as $y=mx+b$: the variable $x$ has power 1, is not squared or cubed, and is not in a denominator.","example":"$y=7-x$ is linear. $y=x^2+1$ is not linear (power 2).","intro":"Choose Linear or Not linear. Give a reason.","qs":[{"label":"a","text":"$y=5-2x$","kind":"mc","steps":["$x$ has power 1 and is not in a denominator","It can be written $y=-2x+5$ (form $y=mx+b$)","So it is **linear**"],"final":"Linear – x has power 1","options":["Linear","Not linear"],"answer":0,"reason":true},{"label":"b","text":"$y=3x^3+1$","kind":"mc","steps":["$x$ is **cubed** (power 3)","So it is **not linear**"],"final":"Not linear – x is cubed","options":["Linear","Not linear"],"answer":1,"reason":true},{"label":"c","text":"$y=\\dfrac4x$","kind":"mc","steps":["$x$ is in the **denominator**","So it is **not linear**"],"final":"Not linear – x is in the denominator","options":["Linear","Not linear"],"answer":1,"reason":true}]},{"n":4,"part":"A","title":"Horizontal and Vertical Lines","std":"A-REI.D.10","concept":"$x=a$ is a **vertical** line (every point has $x$-value $a$). $y=b$ is a **horizontal** line (every point has $y$-value $b$).","example":"$y=-1$ is horizontal and passes through $(0,-1),\\ (3,-1),\\ (-5,-1)$.","qs":[{"label":"a","text":"Is the graph of $y=5$ horizontal or vertical? Name two points on it.","kind":"text","steps":["$y=5$ means every point has $y$-value 5","So the line is **horizontal**","Two points: $(0,5)$ and $(2,5)$ (any $x$ with $y=5$)"],"final":"Horizontal; e.g. $(0,5)$ and $(2,5)$","plot":{"x0":-6,"x1":6,"y0":-2,"y1":7,"lines":[[[0,5],[1,5],"#00843D","y = 5"]],"pts":[[0,5,"(0, 5)"],[2,5,"(2, 5)"]]}},{"label":"b","text":"Is the graph of $x=6$ horizontal or vertical? Does it pass through $(0,6)$ or $(6,0)$?","kind":"text","steps":["$x=6$ means every point has $x$-value 6","So the line is **vertical**","$(6,0)$ has $x=6$ ✓; $(0,6)$ has $x=0$ ✗","It passes through $(6,0)$"],"final":"Vertical; it passes through $(6,0)$","plot":{"x0":-2,"x1":8,"y0":-4,"y1":7,"lines":[[[6,0],[6,1],"#C8102E","x = 6"]],"pts":[[6,0,"(6, 0)"]]}},{"label":"c","text":"Write the equation of the vertical line that passes through $(-2,7)$.","kind":"text","steps":["A vertical line is $x=a$","Every point has the same $x$-value as $(-2,7)$, so $a=-2$","Equation: $x=-2$"],"final":"$x=-2$"}]},{"n":5,"part":"A","title":"Intercepts of a Line in Standard Form","std":"A-REI.D.10","concept":"For $Ax+By=C$: $x$-intercept: put $y=0$. $y$-intercept: put $x=0$. If $C\\neq0$ the line does not pass through the origin.","example":"$3x+2y=6$: $y=0\\Rightarrow x=2$, so $(2,0)$; $x=0\\Rightarrow y=3$, so $(0,3)$.","qs":[{"label":"a","text":"Find the $x$- and $y$-intercepts of $3x+4y=12$. Does the line pass through the origin?","kind":"text","steps":["$x$-intercept: $y=0\\Rightarrow 3x=12\\Rightarrow x=4$, point $(4,0)$","$y$-intercept: $x=0\\Rightarrow 4y=12\\Rightarrow y=3$, point $(0,3)$","Origin: $3(0)+4(0)=0\\neq12$, so **no** ($C\\neq0$)"],"final":"$(4,0)$ and $(0,3)$; it does not pass through the origin","plot":{"x0":-1,"x1":6,"y0":-1,"y1":5,"lines":[[[4,0],[0,3]]],"pts":[[4,0,"(4, 0)"],[0,3,"(0, 3)"]]}},{"label":"b","text":"Find the $x$- and $y$-intercepts of $5x-2y=20$.","kind":"text","steps":["$x$-intercept: $y=0\\Rightarrow 5x=20\\Rightarrow x=4$, point $(4,0)$","$y$-intercept: $x=0\\Rightarrow -2y=20\\Rightarrow y=-10$, point $(0,-10)$"],"final":"$(4,0)$ and $(0,-10)$"},{"label":"c","text":"Does the graph of $4x+y=8$ pass through the point $(2,0)$? Show how you know, then find the $y$-intercept.","kind":"text","steps":["Substitute $(2,0)$: $4(2)+0=8$ ✓","Both sides are equal, so **yes**, it passes through $(2,0)$","$y$-intercept: $x=0\\Rightarrow y=8$, point $(0,8)$"],"final":"Yes ($4(2)+0=8$); $y$-intercept $(0,8)$"}]},{"n":6,"part":"A","title":"Is the Relation a Function?","std":"F-IF.A.1","concept":"A relation is a **function** if every $x$-value (input) has exactly **one** $y$-value (output). Look for a repeated $x$ with different $y$-values.","example":"$\\{(1,3),(2,3),(5,0)\\}$ is a function (a repeated $y$ is fine). $\\{(4,1),(4,6)\\}$ is not.","intro":"Choose Function or Not a function, and explain.","qs":[{"label":"a","text":"$\\{(1,2),\\ (3,4),\\ (1,6),\\ (5,8)\\}$","kind":"mc","steps":["Look at the $x$-values: 1, 3, 1, 5","$x=1$ appears twice with **different** outputs (2 and 6)","So it is **not a function**"],"final":"Not a function – x = 1 has two outputs","options":["Function","Not a function"],"answer":1,"reason":true},{"label":"b","text":"$\\{(-2,5),\\ (0,5),\\ (3,5),\\ (4,1)\\}$","kind":"mc","steps":["$x$-values: $-2, 0, 3, 4$ – no $x$ repeats","The repeated $y$-value 5 is fine","So it **is a function**"],"final":"Function – every x has one output","options":["Function","Not a function"],"answer":0,"reason":true},{"label":"c","text":"The table: $x$: 2, 4, 6, 4 and $y$: 1, 3, 5, 7.","kind":"mc","steps":["$x=4$ appears twice, with $y=3$ and $y=7$","One input has two outputs","So it is **not a function**"],"final":"Not a function – x = 4 has two outputs","options":["Function","Not a function"],"answer":1,"reason":true,"table":[["$x$","2","4","6","4"],["$y$","1","3","5","7"]]}]},{"n":7,"part":"B","title":"Using a Formula with a Rational Exponent","std":"N-RN.A.2","concept":"$x^{\\frac12}=\\sqrt{x}$ and $x^{\\frac13}=\\sqrt[3]{x}$. Substitute first, simplify inside the brackets, then take the root.","example":"$r=\\left(\\dfrac A3\\right)^{\\frac12}$ with $A=75$: $r=(25)^{\\frac12}=5$.","qs":[{"label":"a","text":"The side length of a square is $s=A^{\\frac12}$, where $A$ is its area. Find $s$ when $A=81\\text{ cm}^2$.","kind":"num","steps":["$s=81^{\\frac12}=\\sqrt{81}$","$s=9$ cm"],"final":"$s=9$ cm","answer":9,"tol":0.01,"unit":"cm"},{"label":"b","text":"The edge of a cube is $e=V^{\\frac13}$, where $V$ is its volume. Find $e$ when $V=343\\text{ cm}^3$.","kind":"num","steps":["$e=343^{\\frac13}=\\sqrt[3]{343}$","$7\\times7\\times7=343$, so $e=7$ cm"],"final":"$e=7$ cm","answer":7,"tol":0.01,"unit":"cm"},{"label":"c","text":"A ball rolls down a ramp. The time in seconds is $t=\\left(\\dfrac{16d}{9}\\right)^{\\frac12}$, where $d$ is the distance in metres. Find $t$ when $d=36$.","kind":"num","steps":["Substitute: $t=\\left(\\dfrac{16\\times36}{9}\\right)^{\\frac12}$","Inside the brackets: $\\dfrac{576}{9}=64$","$t=64^{\\frac12}=\\sqrt{64}=8$ seconds"],"final":"$t=8$ s","answer":8,"tol":0.01,"unit":"s"}]},{"n":8,"part":"B","title":"When Are Two Amounts Equal?","std":"A-CED.A.1","concept":"Write each amount as **start + rate × time**, set the two expressions equal, and solve.","example":"$12+3w=2+5w\\Rightarrow10=2w\\Rightarrow w=5$.","qs":[{"label":"a","text":"Omar has 50 AED and saves 5 AED each week. Lina has 20 AED and saves 11 AED each week. After how many weeks will they have the same amount?","kind":"num","steps":["Omar: $50+5w$. Lina: $20+11w$","$50+5w=20+11w$","$30=6w$","$w=5$ weeks (both have 75 AED)"],"final":"5 weeks","answer":5,"tol":0.01,"unit":"weeks"},{"label":"b","text":"Gym A charges 40 AED to join plus 15 AED per month. Gym B charges 10 AED to join plus 25 AED per month. After how many months is the total cost the same?","kind":"num","steps":["Gym A: $40+15m$. Gym B: $10+25m$","$40+15m=10+25m$","$30=10m$","$m=3$ months (both cost 85 AED)"],"final":"3 months","answer":3,"tol":0.01,"unit":"months"},{"label":"c","text":"Candle A is 30 cm tall and burns 2 cm per hour. Candle B is 22 cm tall and burns 1 cm per hour. After how many hours will they be the same height?","kind":"num","steps":["Burning means the height goes **down**: A: $30-2h$, B: $22-h$","$30-2h=22-h$","$8=h$","After 8 hours (both are 14 cm tall)"],"final":"8 hours","answer":8,"tol":0.01,"unit":"hours"}]},{"n":9,"part":"B","title":"Compound Inequalities","std":"A-REI.B.3","concept":"Solve each part separately. **OR**: the answer is either part (two arrows going outwards). **AND**: the answer is between (both parts true). Use an **open** circle for $<,>$ and a **closed** circle for $\\le,\\ge$.","example":"$x+1<0$ OR $2x\\ge6\\Rightarrow x<-1$ OR $x\\ge3$.","intro":"Solve and graph each inequality.","qs":[{"label":"a","text":"$2x+5<1$ OR $3x-4\\ge8$","kind":"text","steps":["$2x+5<1\\Rightarrow 2x<-4\\Rightarrow x<-2$","$3x-4\\ge8\\Rightarrow 3x\\ge12\\Rightarrow x\\ge4$","Answer: $x<-2$ OR $x\\ge4$","Graph: open circle at $-2$ with an arrow left; closed circle at $4$ with an arrow right"],"final":"$x<-2$ OR $x\\ge4$","nl":[{"a":-2,"open":true,"dir":-1},{"a":4,"open":false,"dir":1}]},{"label":"b","text":"$\\dfrac x2-1\\le-3$ OR $5x+2>22$","kind":"text","steps":["$\\dfrac x2-1\\le-3\\Rightarrow\\dfrac x2\\le-2\\Rightarrow x\\le-4$","$5x+2>22\\Rightarrow5x>20\\Rightarrow x>4$","Answer: $x\\le-4$ OR $x>4$","Graph: closed circle at $-4$, arrow left; open circle at $4$, arrow right"],"final":"$x\\le-4$ OR $x>4$","nl":[{"a":-4,"open":false,"dir":-1},{"a":4,"open":true,"dir":1}]},{"label":"c","text":"$-3<2x+1\\le7$ (this one is AND)","kind":"text","steps":["Subtract 1 from all three parts: $-4<2x\\le6$","Divide all parts by 2: $-2<x\\le3$","Graph: open circle at $-2$, closed circle at $3$, shade between"],"final":"$-2<x\\le3$","nl":[{"a":-2,"b":3,"openA":true,"openB":false}]}]},{"n":10,"part":"B","title":"Rearranging a Formula","std":"A-CED.A.4","concept":"Treat the other letters like numbers and use inverse operations to get the chosen letter on its own.","example":"$C=2\\pi r\\Rightarrow r=\\dfrac{C}{2\\pi}$.","qs":[{"label":"a","text":"The perimeter of a rectangle is $P=2l+2w$. (i) Solve for $w$. (ii) Find $w$ when $P=30$ cm and $l=9$ cm.","kind":"text","steps":["(i) $P-2l=2w\\Rightarrow w=\\dfrac{P-2l}{2}$","(ii) $w=\\dfrac{30-2(9)}{2}=\\dfrac{12}{2}=6$ cm"],"final":"$w=\\dfrac{P-2l}{2}$; $w=6$ cm","check":6},{"label":"b","text":"The volume of a box is $V=lwh$. (i) Solve for $h$. (ii) Find $h$ when $V=120\\text{ cm}^3$, $l=6$ cm and $w=4$ cm.","kind":"text","steps":["(i) Divide both sides by $lw$: $h=\\dfrac{V}{lw}$","(ii) $h=\\dfrac{120}{6\\times4}=\\dfrac{120}{24}=5$ cm"],"final":"$h=\\dfrac{V}{lw}$; $h=5$ cm","check":5},{"label":"c","text":"The area of a trapezoid is $A=\\tfrac12(b_1+b_2)h$. (i) Solve for $h$. (ii) Find $h$ when $A=60\\text{ m}^2$, $b_1=7$ m and $b_2=5$ m.","kind":"text","steps":["(i) Multiply by 2: $2A=(b_1+b_2)h\\Rightarrow h=\\dfrac{2A}{b_1+b_2}$","(ii) $h=\\dfrac{2(60)}{7+5}=\\dfrac{120}{12}=10$ m"],"final":"$h=\\dfrac{2A}{b_1+b_2}$; $h=10$ m","check":10}]},{"n":11,"part":"B","title":"Intercepts in a Real-Life Problem","std":"A-SSE.A.1","concept":"Write the equation in standard form $Ax+By=C$ (price × amount + price × amount = total). The $x$-intercept means only item $x$ is bought; the $y$-intercept means only item $y$ is bought.","example":"Pizza 20 AED, salad 10 AED, 80 AED total: $20x+10y=80$; intercepts 4 pizzas or 8 salads.","intro":"For each: (i) write the equation in standard form, (ii) find both intercepts, (iii) explain what each intercept means.","qs":[{"label":"a","text":"Adult cinema tickets cost 10 AED and child tickets cost 5 AED. A family spends exactly 60 AED. Let $x$ = adult tickets, $y$ = child tickets.","kind":"text","steps":["(i) $10x+5y=60$","(ii) $x$-intercept: $y=0\\Rightarrow x=6$; $y$-intercept: $x=0\\Rightarrow y=12$","(iii) $(6,0)$: 6 adult tickets and no child tickets. $(0,12)$: 12 child tickets and no adult tickets"],"final":"$10x+5y=60$; $(6,0)$ and $(0,12)$"},{"label":"b","text":"Apples cost 3 AED per kg and oranges cost 4 AED per kg. Sami spends exactly 24 AED. Let $x$ = kg of apples, $y$ = kg of oranges.","kind":"text","steps":["(i) $3x+4y=24$","(ii) $x$-intercept: $3x=24\\Rightarrow x=8$; $y$-intercept: $4y=24\\Rightarrow y=6$","(iii) $(8,0)$: only apples, 8 kg. $(0,6)$: only oranges, 6 kg"],"final":"$3x+4y=24$; $(8,0)$ and $(0,6)$"},{"label":"c","text":"Reem runs at 6 km/h and walks at 4 km/h. She covers 24 km in total. Let $x$ = hours running, $y$ = hours walking.","kind":"text","steps":["(i) $6x+4y=24$","(ii) $x$-intercept: $6x=24\\Rightarrow x=4$; $y$-intercept: $4y=24\\Rightarrow y=6$","(iii) $(4,0)$: she runs the whole way in 4 hours. $(0,6)$: she walks the whole way in 6 hours"],"final":"$6x+4y=24$; $(4,0)$ and $(0,6)$"}]},{"n":12,"part":"B","title":"Evaluate and Graph a Linear Function","std":"F-IF.A.1, F-IF.A.2","concept":"$f(a)$ means **replace** $x$ **with** $a$. To graph, make a small table of values (e.g. $x=0,1,2$), plot the points and join them with a straight line.","example":"$f(x)=x+2$: $f(3)=5$; points $(0,2),(1,3),(2,4)$.","qs":[{"label":"a","text":"$g(x)=2x+1$. Find $g(4)$, then make a table of values to graph $g$.","kind":"text","steps":["$g(4)=2(4)+1=9$","Table: $x=0,1,2\\Rightarrow y=1,3,5$","Plot $(0,1),(1,3),(2,5)$ and draw the line (slope 2, $y$-intercept 1)"],"final":"$g(4)=9$; points $(0,1),(1,3),(2,5)$","check":9,"plot":{"x0":-4,"x1":4,"y0":-4,"y1":8,"ly":2,"lines":[[[0,1],[2,5]]],"pts":[[0,1,"(0, 1)"],[1,3,"(1, 3)"],[2,5,"(2, 5)"]]}},{"label":"b","text":"$h(x)=-x+3$. Find $h(-2)$, then make a table of values to graph $h$.","kind":"text","steps":["$h(-2)=-(-2)+3=2+3=5$","Table: $x=0,1,2\\Rightarrow y=3,2,1$","Plot $(0,3),(1,2),(2,1)$ and draw the line (slope $-1$)"],"final":"$h(-2)=5$; points $(0,3),(1,2),(2,1)$","check":5,"plot":{"x0":-4,"x1":6,"y0":-3,"y1":7,"lines":[[[0,3],[2,1]]],"pts":[[0,3,"(0, 3)"],[1,2,"(1, 2)"],[2,1,"(2, 1)"]]}},{"label":"c","text":"$f(x)=\\tfrac12x-2$. Find $f(6)$, then make a table of values to graph $f$.","kind":"text","steps":["$f(6)=\\tfrac12(6)-2=3-2=1$","Use even $x$-values: $x=0,2,4\\Rightarrow y=-2,-1,0$","Plot $(0,-2),(2,-1),(4,0)$ and draw the line (slope $\\tfrac12$)"],"final":"$f(6)=1$; points $(0,-2),(2,-1),(4,0)$","check":1,"plot":{"x0":-2,"x1":8,"y0":-4,"y1":3,"lines":[[[0,-2],[4,0]]],"pts":[[0,-2,"(0, −2)"],[2,-1,"(2, −1)"],[4,0,"(4, 0)"]]}}]},{"n":13,"part":"C","title":"Finding the Error in a Slope Calculation","std":"F-IF.B.6","concept":"$m=\\dfrac{y_2-y_1}{x_2-x_1}$ – $y$-values on top, $x$-values on the bottom, and subtract in the same order.","example":"$(2,1)$ and $(4,7)$: $m=\\dfrac{7-1}{4-2}=\\dfrac62=3$.","intro":"Explain the error, then find the correct slope.","qs":[{"label":"a","text":"Sara finds the slope through $(2,5)$ and $(6,13)$: $m=\\dfrac{6-2}{13-5}=\\dfrac48=\\dfrac12$.","kind":"text","steps":["Error: Sara put the $x$-values on top and the $y$-values on the bottom (run ÷ rise)","Correct: $m=\\dfrac{13-5}{6-2}=\\dfrac84=2$"],"final":"Error: x on top. Correct slope $m=2$","check":2},{"label":"b","text":"Omar finds the slope through $(1,7)$ and $(4,1)$: $m=\\dfrac{7-1}{4-1}=\\dfrac63=2$.","kind":"text","steps":["Error: Omar did **not** subtract in the same order – on top he did point 1 − point 2, on the bottom point 2 − point 1","Correct: $m=\\dfrac{1-7}{4-1}=\\dfrac{-6}{3}=-2$","Check: the line goes down from left to right, so the slope must be negative"],"final":"Error: different order. Correct slope $m=-2$","check":-2},{"label":"c","text":"Rana finds the slope through $(-2,3)$ and $(4,-9)$: $m=\\dfrac{-9-3}{4-2}=\\dfrac{-12}{2}=-6$.","kind":"text","steps":["The top is correct: $-9-3=-12$","Error on the bottom: $4-(-2)=4+2=6$, not $4-2$","Correct: $m=\\dfrac{-12}{6}=-2$"],"final":"Error: $4-(-2)=6$. Correct slope $m=-2$","check":-2}]},{"n":14,"part":"C","title":"Solving and Justifying Each Step","std":"A-CED.A.1, A-REI.A.1","concept":"Write one step per line and name the property beside it.","example":"$3(x+2)-1=14\\to3x+6-1=14$ (Distributive) $\\to3x+5=14$ (Combine like terms) $\\to3x=9$ (Subtraction Prop.) $\\to x=3$ (Division Prop.)","intro":"Solve. Write the property you used for every step. Type your final answer for x as well.","qs":[{"label":"a","text":"$3(2x+1)-4=17$","kind":"text","steps":["$6x+3-4=17$ (Distributive Property)","$6x-1=17$ (Combine like terms)","$6x=18$ (Addition Property)","$x=3$ (Division Property)"],"final":"$x=3$","check":3},{"label":"b","text":"$4(x-2)+3x=20$","kind":"text","steps":["$4x-8+3x=20$ (Distributive Property)","$7x-8=20$ (Combine like terms)","$7x=28$ (Addition Property)","$x=4$ (Division Property)"],"final":"$x=4$","check":4},{"label":"c","text":"$5(x+3)-2x=27$","kind":"text","steps":["$5x+15-2x=27$ (Distributive Property)","$3x+15=27$ (Combine like terms)","$3x=12$ (Subtraction Property)","$x=4$ (Division Property)"],"final":"$x=4$","check":4}]},{"n":15,"part":"C","title":"Is It Really a Linear Function?","std":"A-CED.A.2","concept":"$f(x)=mx+b$ is linear with slope $m$ and $y$-intercept $b$. The order of the terms and fraction **coefficients** do not matter, but $x^2$, $\\sqrt x$ or $x$ in a **denominator** make it **not** linear.","example":"$f(x)=-2+\\frac x5$ is linear: $m=\\frac15,\\ b=-2$.","intro":"Is the student correct? Explain your answer.","qs":[{"label":"a","text":"Ali says $f(x)=x^2+5$ is a linear function with slope 1 and $y$-intercept 5.","kind":"mc","steps":["$x^2$ means $x$ is squared (power 2)","So $f(x)=x^2+5$ is **not linear** – it has no constant slope (its graph is a parabola)","Ali is **not correct**"],"final":"Not correct – x² makes it not linear","options":["The student is correct","The student is not correct"],"answer":1,"reason":true},{"label":"b","text":"Mona says $f(x)=4-3x$ is **not** linear because the $x$-term comes second.","kind":"mc","steps":["The order of the terms does not matter: $f(x)=-3x+4$","It is **linear** with slope $-3$ and $y$-intercept $4$","Mona is **not correct**"],"final":"Not correct – it is linear (m = −3, b = 4)","options":["The student is correct","The student is not correct"],"answer":1,"reason":true},{"label":"c","text":"Karim says $f(x)=\\dfrac x2+7$ is **not** linear because it has a fraction.","kind":"mc","steps":["$\\dfrac x2=\\tfrac12x$: the fraction is only a **coefficient**","$x$ is not in the denominator, so it is **linear**: slope $\\tfrac12$, $y$-intercept $7$","Karim is **not correct**"],"final":"Not correct – it is linear (m = ½, b = 7)","options":["The student is correct","The student is not correct"],"answer":1,"reason":true}]},{"n":16,"part":"C","title":"Inequality Errors: Dividing by a Negative","std":"A-CED.A.1, A-REI.B.3","concept":"When you multiply or divide both sides by a **negative** number, you must **flip** the inequality sign.","example":"$-4x>12\\Rightarrow x<-3$.","intro":"Explain the error. Then solve correctly.","qs":[{"label":"a","text":"Omar solves $-2(x-4)<10$: he divides by $-2$ to get $x-4<-5$, so $x<-1$.","kind":"text","steps":["Error: dividing by $-2$ (a negative) but **not flipping** the sign","$-2(x-4)<10\\Rightarrow x-4>-5$ (flip!)","$x>-1$"],"final":"Error: did not flip. Correct: $x>-1$"},{"label":"b","text":"Reem solves $6-3x\\ge15$: $-3x\\ge9$, so $x\\ge-3$.","kind":"text","steps":["$-3x\\ge9$ is correct","Error: dividing by $-3$ but **not flipping** the sign","$x\\le-3$"],"final":"Error: did not flip. Correct: $x\\le-3$"},{"label":"c","text":"Yara solves $-\\dfrac x4+1>3$: $-\\dfrac x4>2$, so $x>-8$.","kind":"text","steps":["$-\\dfrac x4>2$ is correct","Error: multiplying by $-4$ but **not flipping** the sign","$x<-8$"],"final":"Error: did not flip. Correct: $x<-8$"}]},{"n":17,"part":"C","title":"Is the Point on the Line?","std":"A-REI.D.10","concept":"A point is on a graph if its coordinates make the equation **true**. Substitute $x$ and $y$ and check both sides.","example":"Is $(2,7)$ on $y=3x+1$? $3(2)+1=7$ ✓ Yes.","qs":[{"label":"a","text":"Ahmed says $(3,-1)$ is **not** on the graph of $y=-2x+5$. Do you agree? Explain.","kind":"mc","steps":["Substitute $x=3$: $y=-2(3)+5=-6+5=-1$","$-1=-1$ ✓, so $(3,-1)$ **is** on the graph","Disagree with Ahmed"],"final":"Disagree – −2(3) + 5 = −1, so it is on the line","options":["Agree","Disagree"],"answer":1,"reason":true},{"label":"b","text":"Lina says $(-2,8)$ is on the graph of $y=3x+2$. Do you agree? Explain.","kind":"mc","steps":["Substitute $x=-2$: $y=3(-2)+2=-6+2=-4$","$-4\\neq8$, so $(-2,8)$ is **not** on the graph","Disagree with Lina"],"final":"Disagree – 3(−2) + 2 = −4, not 8","options":["Agree","Disagree"],"answer":1,"reason":true},{"label":"c","text":"Is the point $(6,1)$ on the graph of $2x-3y=9$? Show your check.","kind":"mc","steps":["Substitute: $2(6)-3(1)=12-3=9$","$9=9$ ✓","**Yes**, $(6,1)$ is on the graph"],"final":"Yes – 2(6) − 3(1) = 9","options":["Yes","No"],"answer":0,"reason":true}]},{"n":18,"part":"C","title":"Rate of Change in Real Life","std":"F-IF.B.6","concept":"Rate of change $=\\dfrac{\\text{change in amount}}{\\text{change in time}}$. A linear model is **amount = start + rate × time** (rate is negative if the amount goes down). Work backwards to find the start.","example":"Uses 10 L per day and has 70 L after 3 days: start $=70+3(10)=100$, so $A=100-10d$.","qs":[{"label":"a","text":"A water tank loses 25 L per day. After 4 days it has 300 L left. (i) How much water was in the tank at the start? (ii) Write a model for the amount after $d$ days. (iii) Will the water last 15 days?","kind":"text","steps":["(i) Work backwards: start $=300+4(25)=400$ L","(ii) $A=400-25d$","(iii) $d=15$: $A=400-375=25$ L, still more than 0","So **yes**, it lasts 15 days (25 L left)"],"final":"400 L; $A=400-25d$; yes (25 L left)","check":400},{"label":"b","text":"A school canteen sells 12 juice boxes each day. After 6 days, 108 juice boxes are left. (i) Write a model. (ii) Will the juice boxes last for 16 days? Explain.","kind":"text","steps":["Start $=108+6(12)=180$ boxes","(i) $J=180-12d$","(ii) $d=16$: $J=180-192=-12$, which is less than 0","**No**: they run out after $180\\div12=15$ days"],"final":"$J=180-12d$; no – they run out after 15 days"},{"label":"c","text":"The table shows a phone’s battery level: after 1 hour 85%, after 3 hours 65%. (i) Find the rate of change. (ii) Write a model. (iii) After how many hours will the battery reach 15%?","kind":"text","steps":["(i) Rate $=\\dfrac{65-85}{3-1}=\\dfrac{-20}{2}=-10$ % per hour","(ii) Start: $85+10=95$, so $B=95-10t$","(iii) $95-10t=15\\Rightarrow10t=80\\Rightarrow t=8$ hours"],"final":"$-10$ %/h; $B=95-10t$; 8 hours","check":8,"table":[["Hours $t$","1","3"],["Battery (%)","85","65"]]}]}]}};
+const STATS_URL="https://script.google.com/macros/s/AKfycbzPahnDRJJ1AcqR9gf5nNSSdm4xafydLe9gJND5tFeQgOQimifg5SkNRIPxJFYXpsvZ/exec";
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};
+function tex(m,disp){try{return window.katex?katex.renderToString(m,{throwOnError:false,displayMode:!!disp}):"<code>"+esc(m)+"</code>";}catch(e){return esc(m);}}
+function md(s){ // $maths$ (KaTeX), **bold**; everything else is plain text
+  return String(s==null?"":s).split(/(\$[^$]+\$)/).map(p=>p.length>1&&p[0]==="$"&&p[p.length-1]==="$"?tex(p.slice(1,-1)):esc(p).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")).join("");
+}
+const qs=new URLSearchParams(location.search);
+let G=String(qs.get("g")||"").replace(/[^0-9]/g,"");
+const IDS=Object.keys(REV).sort((a,b)=>a-b);
+$("grades").innerHTML=IDS.map(g=>`<a href="?g=${g}" class="${g===G?"on":""}">Grade ${g} · ${esc(REV[g].course)}</a>`).join("");
+const D=REV[G];
+if(!D){$("h-sub").textContent="Choose your grade";$("h-body").hidden=true;$("modes").hidden=true;return;}
+
+/* ---------- data ---------- */
+const PARTS=D.parts, SK=D.skills, QS=[];
+SK.forEach(s=>s.qs.forEach(q=>{q.id="s"+s.n+q.label;q.sk=s;QS.push(q);}));
+document.title="Grade "+D.grade+" "+D.title+" · Omega";
+$("h-title").textContent="Grade "+D.grade+" · "+D.title;
+$("h-sub").textContent=D.course+" · Intervention worksheet";
+$("facts").innerHTML=`<div><b>${QS.length}</b><span>questions</span></div><div><b>${SK.length}</b><span>skills</span></div>`+
+  Object.keys(PARTS).map(k=>`<div><b>Part ${k}</b><span>${esc(PARTS[k])}</span></div>`).join("");
+$("howto").textContent=D.howto;
+$("pdf").href="revision/"+encodeURIComponent(D.pdf);
+$("p-sub").textContent="Grade "+D.grade+" · "+D.title;
+
+/* ---------- saved state ---------- */
+const KEY="omega-rev:"+D.id;
+let st={}; try{st=JSON.parse(LS.get(KEY)||"{}")||{};}catch(e){st={};}
+st.pr=st.pr||{ans:{},mk:{},ok:{}};
+function save(){LS.set(KEY,JSON.stringify(st));}
+$("nm").value=st.nm||"";$("cl").value=st.cl||"";
+["nm","cl"].forEach(id=>$(id).addEventListener("input",()=>{st[id]=$(id).value;save();$("who-msg").hidden=true;changed();}));
+
+/* ---------- marking ---------- */
+function num(s){
+  s=String(s==null?"":s).replace(/[−–—]/g,"-").replace(/,/g,"").replace(/≈/g,"").trim().replace(/^[a-zA-Z]{1,3}\s*=\s*/,"");
+  let m=s.match(/^(-?\d*\.?\d+)\s*\/\s*(-?\d*\.?\d+)/); if(m){const b=parseFloat(m[2]);return b?parseFloat(m[1])/b:NaN;}
+  m=s.match(/^-?\d*\.?\d+/); return m?parseFloat(m[0]):NaN;
+}
+function numOk(s,ans,tol){const v=num(s);return isFinite(v)&&Math.abs(v-ans)<=(tol==null?0.01:tol)+1e-9;}
+function blank(a){return !a||(a.o==null&&!String(a.v||"").trim()&&!String(a.c||"").trim());}
+// 1 = correct, 0 = not correct, null = the student marks it against the solution
+function verdict(q,a,mk){
+  if(q.kind==="text"&&mk&&mk[q.id]!=null)return mk[q.id];
+  if(blank(a))return 0;
+  if(q.kind==="mc")return a.o===q.answer?1:0;
+  if(q.kind==="num")return numOk(a.v,q.answer,q.tol)?1:0;
+  if(q.check!=null&&String(a.c||"").trim())return numOk(a.c,q.check,q.ctol)?1:0;
+  return null;
+}
+
+/* ---------- diagrams ---------- */
+function plotSvg(p){
+  const x0=p.x0,x1=p.x1,y0=p.y0,y1=p.y1,u=Math.min(300/(x1-x0),300/(y1-y0)),pad=22,W=(x1-x0)*u+2*pad,H=(y1-y0)*u+2*pad;
+  const X=x=>pad+(x-x0)*u,Y=y=>pad+(y1-y)*u, lx=p.lx||((x1-x0)>12?2:1), ly=p.ly||((y1-y0)>12?2:1);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="coordinate grid" font-family="Inter,system-ui,sans-serif">`;
+  for(let x=Math.ceil(x0);x<=x1;x++)s+=`<line x1="${X(x)}" y1="${Y(y0)}" x2="${X(x)}" y2="${Y(y1)}" stroke="#e3e8ef"/>`;
+  for(let y=Math.ceil(y0);y<=y1;y++)s+=`<line x1="${X(x0)}" y1="${Y(y)}" x2="${X(x1)}" y2="${Y(y)}" stroke="#e3e8ef"/>`;
+  if(y0<=0&&y1>=0)s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(x1)}" y2="${Y(0)}" stroke="#333" stroke-width="1.5"/>`;
+  if(x0<=0&&x1>=0)s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(y1)}" stroke="#333" stroke-width="1.5"/>`;
+  const ay=(y0<=0&&y1>=0)?0:y0, ax=(x0<=0&&x1>=0)?0:x0;
+  for(let x=Math.ceil(x0/lx)*lx;x<=x1;x+=lx)if(x)s+=`<text x="${X(x)}" y="${Y(ay)+14}" font-size="11" text-anchor="middle" fill="#5b6573">${x<0?"−"+(-x):x}</text>`;
+  for(let y=Math.ceil(y0/ly)*ly;y<=y1;y+=ly)if(y)s+=`<text x="${X(ax)-5}" y="${Y(y)+4}" font-size="11" text-anchor="end" fill="#5b6573">${y<0?"−"+(-y):y}</text>`;
+  (p.polys||[]).forEach(([pts,c])=>{s+=`<polygon points="${pts.map(q=>X(q[0])+","+Y(q[1])).join(" ")}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>`;});
+  (p.lines||[]).forEach(L=>{const a=L[0],b=L[1],c=L[2]||"#00843D",dx=b[0]-a[0],dy=b[1]-a[1];let t0=-1e9,t1=1e9;
+    [[dx,a[0],x0,x1],[dy,a[1],y0,y1]].forEach(([d,o,lo,hi])=>{if(Math.abs(d)<1e-12)return;let ta=(lo-o)/d,tb=(hi-o)/d;if(ta>tb)[ta,tb]=[tb,ta];t0=Math.max(t0,ta);t1=Math.min(t1,tb);});
+    if(t0>t1)return;const P=t=>[a[0]+dx*t,a[1]+dy*t],A=P(t0),B=P(t1);
+    s+=`<line x1="${X(A[0])}" y1="${Y(A[1])}" x2="${X(B[0])}" y2="${Y(B[1])}" stroke="${c}" stroke-width="2.5"/>`;
+    if(L[3]){const E=B[1]>A[1]?B:A;s+=`<text x="${Math.min(X(E[0])+4,W-4)}" y="${Math.max(Y(E[1])+14,12)}" font-size="13" font-weight="700" fill="${c}" text-anchor="${X(E[0])>W-60?"end":"start"}">${esc(L[3])}</text>`;}});
+  (p.pts||[]).forEach(([x,y,l])=>{s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="#15191c"/>`;
+    if(l){const right=X(x)>W-70;s+=`<text x="${X(x)+(right?-7:7)}" y="${Y(y)-7}" font-size="12.5" font-weight="700" fill="#15191c" text-anchor="${right?"end":"start"}" paint-order="stroke" stroke="#fff" stroke-width="3">${esc(l)}</text>`;}});
+  return s+"</svg>";
+}
+function segSvg(g){
+  const L=24,R=316,Yl=38,X=f=>L+(R-L)*f;
+  let s=`<svg viewBox="0 0 340 70" width="340" role="img" aria-label="segment" font-family="Inter,system-ui,sans-serif"><line x1="${L}" y1="${Yl}" x2="${R}" y2="${Yl}" stroke="#15191c" stroke-width="2.5"/>`;
+  (g.ticks||[]).forEach(f=>{s+=`<line x1="${X(f)}" y1="${Yl-7}" x2="${X(f)}" y2="${Yl+7}" stroke="#C8102E" stroke-width="2.5"/>`;});
+  g.pts.forEach(([l,f])=>{s+=`<circle cx="${X(f)}" cy="${Yl}" r="4.5" fill="#15191c"/><text x="${X(f)}" y="${Yl-12}" font-size="15" font-weight="700" text-anchor="middle">${esc(l)}</text>`;});
+  return s+"</svg>";
+}
+function nlSvg(list){
+  const vals=[];list.forEach(o=>{vals.push(o.a);if(o.b!=null)vals.push(o.b);});
+  const lo=Math.min(-1,Math.floor(Math.min(...vals))-3),hi=Math.max(1,Math.ceil(Math.max(...vals))+3),L=20,R=330,Yl=34,X=v=>L+(R-L)*(v-lo)/(hi-lo),step=(hi-lo)>16?2:1,c="#00843D";
+  let s=`<svg viewBox="0 0 350 62" width="350" role="img" aria-label="number line" font-family="Inter,system-ui,sans-serif"><line x1="${L-8}" y1="${Yl}" x2="${R+8}" y2="${Yl}" stroke="#333" stroke-width="1.5"/>`;
+  for(let v=lo;v<=hi;v++){s+=`<line x1="${X(v)}" y1="${Yl-5}" x2="${X(v)}" y2="${Yl+5}" stroke="#333"/>`;if((v-lo)%step===0)s+=`<text x="${X(v)}" y="${Yl+20}" font-size="11" text-anchor="middle" fill="#5b6573">${v<0?"−"+(-v):v}</text>`;}
+  const dot=(v,open)=>`<circle cx="${X(v)}" cy="${Yl}" r="6" fill="${open?"#fff":c}" stroke="${c}" stroke-width="2.5"/>`;
+  list.forEach(o=>{
+    if(o.b!=null){s+=`<line x1="${X(o.a)}" y1="${Yl}" x2="${X(o.b)}" y2="${Yl}" stroke="${c}" stroke-width="5"/>`+dot(o.a,o.openA)+dot(o.b,o.openB);}
+    else{const e=o.dir<0?L-6:R+6;s+=`<line x1="${X(o.a)}" y1="${Yl}" x2="${e}" y2="${Yl}" stroke="${c}" stroke-width="5"/><path d="M${e+(o.dir<0?-6:6)} ${Yl} l${o.dir<0?9:-9} -7 v14z" fill="${c}"/>`+dot(o.a,o.open);}
+  });
+  return s+"</svg>";
+}
+function tableHtml(t){return `<table class="tb">${t.map(r=>"<tr>"+r.map(c=>"<td>"+md(c)+"</td>").join("")+"</tr>").join("")}</table>`;}
+function qDiagrams(q){ // shown with the question
+  let h="";if(q.table)h+=tableHtml(q.table);if(q.seg)h+=`<div class="dg">${segSvg(q.seg)}</div>`;if(q.plot&&q.plotInQuestion)h+=`<div class="dg">${plotSvg(q.plot)}</div>`;return h;
+}
+function solDiagrams(q){ // shown with the solution
+  let h="";if(q.plot&&!q.plotInQuestion)h+=`<div class="dg">${plotSvg(q.plot)}</div>`;if(q.nl)h+=`<div class="dg">${nlSvg(q.nl)}</div>`;return h;
+}
+function solution(q,open){
+  return `<details class="sol"${open?" open":""}><summary>Step-by-step solution</summary><ol>${q.steps.map(x=>"<li>"+md(x)+"</li>").join("")}</ol>${solDiagrams(q)?'<div style="padding:0 16px 12px">'+solDiagrams(q)+"</div>":""}</details>`;
+}
+
+/* ---------- answer inputs (same in exam and practice) ---------- */
+const KP=["√","π","°","²","³","½","≤","≥","≠","±","×","÷","−","∠","⊥","′","→","(",")","⟨","⟩"];
+function inputHtml(q,a,pre){
+  a=a||{};let h="";
+  if(q.kind==="mc"){
+    h+=`<div class="opts" role="radiogroup">${q.options.map((o,k)=>`<button type="button" class="opt${a.o===k?" sel":""}" data-o="${k}" role="radio" aria-checked="${a.o===k}"><b>${"ABCD"[k]}</b><span>${md(o)}</span></button>`).join("")}</div>`;
+    if(q.reason)h+=`<label class="lbl" for="${pre}v">Explain your reasoning</label><textarea class="in" id="${pre}v" data-f="v" maxlength="2000" placeholder="Because…">${esc(a.v||"")}</textarea>`;
+  }else if(q.kind==="num"){
+    h+=`<label class="lbl" for="${pre}v">Your answer</label><div class="numrow"><input class="in" id="${pre}v" data-f="v" maxlength="40" autocomplete="off" value="${esc(a.v||"")}" placeholder="Type a number">${q.unit?`<span class="unit">${esc(q.unit)}</span>`:""}</div>`;
+  }else{
+    h+=`<label class="lbl" for="${pre}v">Your answer and working</label><textarea class="in" id="${pre}v" data-f="v" maxlength="2000" placeholder="Show your working and give your answer">${esc(a.v||"")}</textarea>`;
+    if(q.check!=null)h+=`<div style="margin-top:10px"><label class="lbl" for="${pre}c">Final answer – ${esc(q.checkLabel||"number")}</label><div class="numrow"><input class="in" id="${pre}c" data-f="c" maxlength="40" autocomplete="off" value="${esc(a.c||"")}" placeholder="Type a number"></div></div>`;
+  }
+  if(q.kind!=="mc"||q.reason)h+=`<div class="kp" aria-label="Symbols">${KP.map(k=>`<button type="button" data-k="${k}" tabindex="-1">${k}</button>`).join("")}</div>`;
+  return h;
+}
+function wireInputs(box,q,get,onChange){
+  let last=null;
+  box.querySelectorAll("[data-f]").forEach(el=>{el.addEventListener("focus",()=>{last=el;});el.addEventListener("input",()=>{const a=get();a[el.dataset.f]=el.value;onChange();});});
+  box.querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>{const a=get();a.o=+b.dataset.o;
+    box.querySelectorAll(".opt").forEach(x=>{const on=x===b;x.classList.toggle("sel",on);x.setAttribute("aria-checked",on);});onChange();}));
+  box.querySelectorAll(".kp button").forEach(b=>{b.addEventListener("mousedown",e=>e.preventDefault());b.addEventListener("click",()=>{
+    const el=last||box.querySelector("[data-f]");if(!el)return;const s=el.selectionStart??el.value.length,e=el.selectionEnd??el.value.length;
+    el.value=el.value.slice(0,s)+b.dataset.k+el.value.slice(e);el.focus();el.selectionStart=el.selectionEnd=s+b.dataset.k.length;el.dispatchEvent(new Event("input"));});});
+}
+
+/* ---------- screens ---------- */
+const SCR=["s-home","s-exam","s-res","s-prac","s-skill","s-up"];
+function show(id){SCR.forEach(s=>$(s).hidden=s!==id);$("top").hidden=id==="s-exam";window.scrollTo(0,0);}
+document.querySelectorAll("[data-home]").forEach(b=>b.addEventListener("click",home));
+function home(){refreshHome();show("s-home");}
+function refreshHome(){
+  const ex=st.ex;$("ex-new").hidden=!!ex;$("ex-cont").hidden=!(ex&&!ex.sub);$("ex-done").hidden=!(ex&&ex.sub);
+}
+function whoOk(){const ok=String(st.nm||"").trim().length>=2&&String(st.cl||"").trim().length>0;
+  if(!ok){$("who-msg").hidden=false;($("nm").value.trim().length<2?$("nm"):$("cl")).focus();}return ok;}
+
+/* ---------- EXAM ---------- */
+let cur=0,tick=0,running=false,lastExit=0;
+$("x-title").textContent="Grade "+D.grade+" · "+D.title;
+function fs(){const el=document.documentElement;try{if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});}catch(e){}}
+function startExam(){if(!whoOk())return;const dur=+$("dur").value;st.ex={dur,start:Date.now(),ans:{},flag:{},mk:{},exits:0,cur:0,sub:false};save();fs();runExam();}
+$("ex-start").addEventListener("click",startExam);
+$("ex-restart").addEventListener("click",()=>{if(!confirm("Start again? Your answers in this attempt will be cleared."))return;st.ex=null;save();refreshHome();});
+$("ex-again").addEventListener("click",()=>{st.ex=null;save();refreshHome();$("dur").focus();});
+$("ex-resume").addEventListener("click",()=>{fs();runExam();});
+$("ex-results").addEventListener("click",results);
+function left(){return st.ex.dur?st.ex.start+st.ex.dur*60000-Date.now():Infinity;}
+function runExam(){
+  if(left()<=0){submit("time");return;}
+  running=true;cur=st.ex.cur||0;show("s-exam");renderQ();buildMap();clock();clearInterval(tick);tick=setInterval(clock,1000);
+}
+function clock(){
+  if(!running)return;const ms=left();
+  if(ms===Infinity){$("clock").textContent="No limit";return;}
+  if(ms<=0){submit("time");return;}
+  const s=Math.ceil(ms/1000),m=Math.floor(s/60);$("clock").textContent=(m>=60?Math.floor(m/60)+":"+String(m%60).padStart(2,"0"):m)+":"+String(s%60).padStart(2,"0");
+  $("clock").classList.toggle("low",ms<5*60000);
+}
+function ansOf(q){return st.ex.ans[q.id]||(st.ex.ans[q.id]={});}
+let saveT=0;function soon(){clearTimeout(saveT);saveT=setTimeout(save,400);}
+function renderQ(){
+  const q=QS[cur],s=q.sk,box=$("qcard");st.ex.cur=cur;
+  box.innerHTML=`<div class="qhead"><span class="tag p-${s.part}">Part ${s.part} · ${esc(PARTS[s.part])}</span><span>Skill ${s.n}: ${esc(s.title)}</span></div>
+    <div class="qnum">Question ${cur+1} <span style="font-size:15px;color:var(--mut);font-weight:600">(${s.n}${q.label})</span></div>
+    ${s.intro?`<p class="intro">${md(s.intro)}</p>`:""}<div class="qtext">${md(q.text)}</div>${qDiagrams(q)}${inputHtml(q,st.ex.ans[q.id],"x")}`;
+  wireInputs(box,q,()=>ansOf(q),()=>{soon();markMap();});
+  $("x-pos").textContent=(cur+1)+" / "+QS.length;
+  $("x-prev").disabled=cur===0;$("x-next").textContent=cur===QS.length-1?"Review & finish":"Next →";
+  $("x-flag").classList.toggle("on",!!st.ex.flag[q.id]);$("x-flag").textContent=st.ex.flag[q.id]?"⚑ Flagged":"⚑ Flag for review";
+  markMap();save();
+}
+function go(i){cur=Math.max(0,Math.min(QS.length-1,i));renderQ();window.scrollTo(0,0);}
+$("x-prev").addEventListener("click",()=>go(cur-1));
+$("x-next").addEventListener("click",()=>{if(cur===QS.length-1)askFinish();else go(cur+1);});
+$("x-flag").addEventListener("click",()=>{const id=QS[cur].id;st.ex.flag[id]=!st.ex.flag[id];renderQ();});
+$("x-map").addEventListener("click",()=>{$("map").hidden=!$("map").hidden;});
+function buildMap(){
+  let i=0;$("map-rows").innerHTML=SK.map(s=>`<div class="mrow"><span>Skill ${s.n}</span>${s.qs.map(()=>{const k=i++;return `<button type="button" data-i="${k}" aria-label="Question ${k+1}">${k+1}</button>`;}).join("")}</div>`).join("");
+  $("map-rows").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.i);$("map").hidden=true;}));markMap();
+}
+function markMap(){$("map-rows").querySelectorAll("button").forEach(b=>{const q=QS[+b.dataset.i];b.classList.toggle("ans",!blank(st.ex.ans[q.id]));b.classList.toggle("fl",!!st.ex.flag[q.id]);b.classList.toggle("cur",+b.dataset.i===cur);});}
+function askFinish(){
+  const un=QS.filter(q=>blank(st.ex.ans[q.id])).length,fl=QS.filter(q=>st.ex.flag[q.id]).length;
+  $("cf-p").textContent=(un?un+" question"+(un>1?"s are":" is")+" not answered. ":"All questions answered. ")+(fl?fl+" flagged for review. ":"")+"After you finish you cannot change your answers.";
+  $("cf").hidden=false;$("cf-yes").focus();
+}
+$("x-finish").addEventListener("click",askFinish);
+$("cf-no").addEventListener("click",()=>{$("cf").hidden=true;});
+$("cf-yes").addEventListener("click",()=>{$("cf").hidden=true;submit("done");});
+function submit(why){
+  running=false;clearInterval(tick);if(!st.ex)return;st.ex.sub=true;st.ex.end=Math.min(Date.now(),st.ex.dur?st.ex.start+st.ex.dur*60000:Date.now());st.ex.why=why;save();
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(e){}
+  $("lock").hidden=true;results();changed();
+}
+// leaving the exam screen: a warning, as in the real exam (here it is only counted, not punished)
+function exitEvent(){
+  if(!running||$("lock").hidden===false)return;const now=Date.now();if(now-lastExit<1200)return;lastExit=now;
+  st.ex.exits=(st.ex.exits||0)+1;save();
+  $("lock-p").textContent="In a real exam this is recorded and your teacher is told. Times you left the screen: "+st.ex.exits+".";$("lock").hidden=false;
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)exitEvent();});
+window.addEventListener("blur",()=>setTimeout(()=>{if(!document.hasFocus())exitEvent();},300));
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)exitEvent();});
+$("lock-back").addEventListener("click",()=>{$("lock").hidden=true;fs();});
+["copy","cut","paste","contextmenu"].forEach(ev=>document.addEventListener(ev,e=>{if(running)e.preventDefault();}));
+window.addEventListener("beforeunload",e=>{if(running){e.preventDefault();e.returnValue="";}});
+
+/* ---------- RESULTS ---------- */
+function results(){
+  const ex=st.ex;if(!ex)return home();running=false;
+  show("s-res");drawResults();
+}
+function drawResults(){
+  const ex=st.ex,V=QS.map(q=>verdict(q,ex.ans[q.id],ex.mk));
+  const good=V.filter(v=>v===1).length,todo=V.filter(v=>v===null).length,mins=Math.round(((ex.end||Date.now())-ex.start)/60000);
+  $("r-score").textContent=good+" / "+QS.length;$("ring").style.setProperty("--p",Math.round(good/QS.length*100));
+  $("r-title").textContent=(st.nm?st.nm+" · ":"")+"Grade "+D.grade+" "+D.title;
+  $("r-meta").textContent=(st.cl?"Class "+st.cl+" · ":"")+"Time used: "+mins+" min"+(ex.dur?" of "+ex.dur:"")+" · Left the screen: "+(ex.exits||0)+"×"+(ex.why==="time"?" · Time ran out":"");
+  $("r-todo").hidden=!todo;$("r-todo").textContent=todo?todo+" written answer"+(todo>1?"s need":" needs")+" marking. Compare each with the step-by-step solution below and tap ✓ or ✗.":"";
+  $("r-bars").innerHTML=Object.keys(PARTS).map(k=>{const ids=QS.map((q,i)=>i).filter(i=>QS[i].sk.part===k),g=ids.filter(i=>V[i]===1).length;
+    return `<div class="bar"><span>Part ${k} · ${esc(PARTS[k])}</span><i><em style="width:${g/ids.length*100}%"></em></i><b>${g}/${ids.length}</b></div>`;}).join("");
+  $("r-skills").innerHTML=SK.map(s=>{const v=s.qs.map(q=>V[QS.indexOf(q)]),g=v.filter(x=>x===1).length,unk=v.some(x=>x===null);
+    return `<button type="button" class="chip ${unk?"":g>=2?"ok":"weak"}" data-s="${s.n}">${s.n}. ${esc(s.title)} · ${g}/3</button>`;}).join("");
+  $("r-skills").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>openSkill(+b.dataset.s)));
+  $("r-list").innerHTML=SK.map(s=>`<section class="card sk"><span class="tag p-${s.part}">Part ${s.part}</span><h3 style="margin-top:6px">${s.n}. ${esc(s.title)}</h3><div class="std">${esc(s.std)}</div>${s.intro?`<p class="intro">${md(s.intro)}</p>`:""}`+
+    s.qs.map(q=>{const i=QS.indexOf(q),v=V[i],a=ex.ans[q.id]||{};
+      let yours="";if(q.kind==="mc")yours+=`<span class="l">Your choice</span>${a.o!=null?"ABCD"[a.o]+") "+md(q.options[a.o]):"<i>No answer</i>"}`;
+      if(q.kind!=="mc"||q.reason)yours+=(yours?"<br>":"")+`<span class="l">${q.kind==="mc"?"Your reasoning":"Your answer"}</span>${String(a.v||"").trim()?esc(a.v):"<i>No answer</i>"}`;
+      if(q.check!=null&&String(a.c||"").trim())yours+=`<br><span class="l">Your final answer (${esc(q.checkLabel||"")})</span>${esc(a.c)}`;
+      const vb=v===1?'<span class="verd y">✓ Correct</span>':v===0?'<span class="verd n">✗ Not correct</span>':'<span class="verd q">Mark it yourself</span>';
+      const self=q.kind==="text"&&!blank(a)?`<div class="selfm" data-q="${q.id}"><span>${q.check!=null&&String(a.c||"").trim()?"Checked by your final number. Change it?":"Compare with the solution:"}</span><button type="button" class="y${ex.mk[q.id]===1?" on":""}" data-m="1">✓ I got it right</button><button type="button" class="n${ex.mk[q.id]===0?" on":""}" data-m="0">✗ I got it wrong</button></div>`:"";
+      return `<div class="rq"><div class="head"><div><b>Question ${i+1}</b> <span style="color:var(--mut)">(${s.n}${q.label})</span></div>${vb}</div><div class="qtext" style="font-size:17px">${md(q.text)}</div>${qDiagrams(q)}
+        <div class="yours">${yours}</div><div class="final">Answer: ${md(q.final)}</div>${q.reason&&q.kind==="mc"?'<div class="std">Check your reasoning against the steps below.</div>':""}${solution(q,v!==1)}${self}</div>`;}).join("")+"</section>").join("");
+  $("r-list").querySelectorAll(".selfm button").forEach(b=>b.addEventListener("click",()=>{const id=b.parentNode.dataset.q,m=+b.dataset.m;
+    ex.mk[id]=ex.mk[id]===m?null:m;if(ex.mk[id]==null)delete ex.mk[id];save();const y=window.scrollY;drawResults();window.scrollTo(0,y);changed();}));
+}
+$("r-print").addEventListener("click",()=>{document.querySelectorAll("details.sol").forEach(d=>d.open=true);window.print();});
+$("r-home").addEventListener("click",home);
+
+/* ---------- PRACTICE ---------- */
+$("pr-open").addEventListener("click",skillList);
+$("sk-list").addEventListener("click",skillList);
+function prDone(s){return s.qs.filter(q=>st.pr.ok[q.id]).length;}
+function skillList(){
+  $("p-list").innerHTML=Object.keys(PARTS).map(k=>`<h3 style="margin:14px 0 8px">Part ${k} · ${esc(PARTS[k])}</h3><div class="sklist">${SK.filter(s=>s.part===k).map(s=>{const d=prDone(s);
+    return `<button type="button" class="skb${d===3?" done":""}" data-s="${s.n}"><span class="n">${s.n}</span><span class="tt">${esc(s.title)}</span><span class="pg">${d}/3</span></button>`;}).join("")}</div>`).join("");
+  $("p-list").querySelectorAll(".skb").forEach(b=>b.addEventListener("click",()=>openSkill(+b.dataset.s)));
+  show("s-prac");
+}
+let skN=1;
+function openSkill(n){
+  skN=n;const s=SK.find(x=>x.n===n),box=$("skill");
+  box.innerHTML=`<div><span class="tag p-${s.part}">Part ${s.part} · ${esc(PARTS[s.part])}</span></div><h1 style="margin:4px 0 0;font-size:26px">${s.n}. ${esc(s.title)}</h1><div class="std">${esc(s.std)}</div>
+    <div class="concept"><b class="h">Key concept</b>${md(s.concept)}</div><div class="example"><b class="h">Worked example</b>${md(s.example)}</div>${s.intro?`<p class="intro">${md(s.intro)}</p>`:""}`+
+    s.qs.map(q=>`<div class="pq" id="pq-${q.id}"></div>`).join("");
+  s.qs.forEach(drawPq);
+  $("sk-prev").disabled=n===SK[0].n;$("sk-next").disabled=n===SK[SK.length-1].n;show("s-skill");
+}
+$("sk-prev").addEventListener("click",()=>openSkill(skN-1));
+$("sk-next").addEventListener("click",()=>openSkill(skN+1));
+function drawPq(q){
+  const box=$("pq-"+q.id),a=st.pr.ans[q.id]||{},shown=!!(st.pr.ans[q.id]&&st.pr.ans[q.id].shown);
+  const auto=q.kind!=="text"||q.check!=null;
+  box.innerHTML=`<b>${q.sk.n}${q.label})</b> <div class="qtext" style="display:inline">${md(q.text)}</div><div style="height:10px"></div>${qDiagrams(q)}${inputHtml(q,a,"p"+q.id)}
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${auto?'<button type="button" class="btn sm" data-a="check">Check my answer</button>':""}<button type="button" class="btn ghost sm" data-a="sol">${shown?"Hide":"Show"} the solution</button></div>
+    <div class="fb" aria-live="polite"></div>${shown?`<div class="final">Answer: ${md(q.final)}</div>${solution(q,true)}${q.kind==="text"?`<div class="selfm" data-q="${q.id}"><span>Did you get it?</span><button type="button" class="y${st.pr.mk[q.id]===1?" on":""}" data-m="1">✓ Yes</button><button type="button" class="n${st.pr.mk[q.id]===0?" on":""}" data-m="0">✗ Not yet</button></div>`:""}`:""}`;
+  wireInputs(box,q,()=>st.pr.ans[q.id]||(st.pr.ans[q.id]={}),()=>{soon();box.querySelector(".fb").textContent="";});
+  const fb=box.querySelector(".fb");
+  if(auto)box.querySelector('[data-a="check"]').addEventListener("click",()=>{const a=st.pr.ans[q.id]||{};let v;
+    if(q.kind==="text"){v=String(a.c||"").trim()?(numOk(a.c,q.check,q.ctol)?1:0):null;}else v=blank(a)?null:verdict(q,a,null);
+    if(v===null){fb.className="fb n";fb.textContent=q.kind==="text"?"Type your final number in the box first.":"Answer the question first.";return;}
+    if(v===1){st.pr.ok[q.id]=1;fb.className="fb y";fb.textContent="✓ Correct! "+(q.reason?"Now compare your reasoning with the solution.":"");}
+    else{fb.className="fb n";fb.textContent="✗ Not yet. Try again, or open the solution.";}
+    save();changed();});
+  box.querySelector('[data-a="sol"]').addEventListener("click",()=>{const a=st.pr.ans[q.id]||(st.pr.ans[q.id]={});a.shown=!a.shown;save();drawPq(q);});
+  box.querySelectorAll(".selfm button").forEach(b=>b.addEventListener("click",()=>{const m=+b.dataset.m;st.pr.mk[q.id]=m;if(m===1)st.pr.ok[q.id]=1;else delete st.pr.ok[q.id];save();drawPq(q);changed();}));
+}
+
+/* ---------- PAPER: upload the corrected worksheet ---------- */
+let files=[];
+$("up-open").addEventListener("click",()=>{$("u-nm").value=st.nm||"";$("u-cl").value=st.cl||"";files=[];$("u-files").innerHTML="";$("u-msg").hidden=true;$("u-send").disabled=true;show("s-up");});
+["u-nm","u-cl"].forEach((id,i)=>$(id).addEventListener("input",()=>{st[i?"cl":"nm"]=$(id).value;$(i?"cl":"nm").value=$(id).value;save();}));
+$("u-file").addEventListener("change",()=>{files=Array.from($("u-file").files||[]).slice(0,12);
+  $("u-files").innerHTML=files.map((f,i)=>`<li id="uf${i}"><span>${esc(f.name)}</span><span>${(f.size/1048576).toFixed(1)} MB</span></li>`).join("");
+  $("u-send").disabled=!files.length;$("u-msg").hidden=true;});
+function devId(){let d=LS.get("ais-dev");if(!d||!/^[a-z0-9]{6,16}$/.test(d)){const A="abcdefghijklmnopqrstuvwxyz0123456789";try{d=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>A[x%36]).join("");}catch(e){d=(Math.random().toString(36).slice(2)+"000000000000").slice(0,12);}LS.set("ais-dev",d);}return d;}
+function readURL(f){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});}
+// photos are made smaller (max 2000 px, JPEG) so they upload quickly on school Wi-Fi
+function shrink(f){return readURL(f).then(u=>new Promise(ok=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height));
+  if(k===1&&f.size<1.5e6&&/^image\/(jpeg|png)$/.test(f.type)){ok({mime:f.type,url:u});return;}
+  const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  ok({mime:"image/jpeg",url:c.toDataURL("image/jpeg",0.85)});};im.onerror=()=>ok(null);im.src=u;}));}
+function umsg(t,c){$("u-msg").textContent=t;$("u-msg").className="msg"+(c?" "+c:"");$("u-msg").hidden=false;}
+$("u-send").addEventListener("click",async()=>{
+  const name=$("u-nm").value.trim(),cls=$("u-cl").value.trim();
+  if(name.length<2||!cls){umsg("Write your name and class first.","err");return;}
+  $("u-send").disabled=true;let okN=0;
+  for(let i=0;i<files.length;i++){const f=files[i],li=$("uf"+i);if(li.classList.contains("ok"))continue;li.lastChild.textContent="Uploading…";
+    try{let mime,url;
+      if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){if(f.size>10*1048576)throw new Error("Bigger than 10 MB");mime="application/pdf";url=await readURL(f);}
+      else{const r=await shrink(f);if(!r)throw new Error("This photo type cannot be read. Use JPG, PNG or PDF.");mime=r.mime;url=r.url;}
+      const body=JSON.stringify({a:"rev-upload",grade:D.grade,name,cls,d:devId(),fileName:f.name.slice(0,60),mime,data:url.slice(url.indexOf(",")+1)});
+      const r=await fetch(STATS_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body}).then(x=>x.json());
+      if(!r||!r.ok)throw new Error(r&&r.error||"Could not upload.");
+      li.className="ok";li.lastChild.textContent="✓ Uploaded";okN++;
+    }catch(e){li.className="err";li.lastChild.textContent=e&&e.message&&e.message.length<90?e.message:"Could not upload. Try again.";}
+  }
+  const bad=files.length-$("u-files").querySelectorAll("li.ok").length;
+  umsg(bad?bad+" file"+(bad>1?"s":"")+" did not upload. Press Upload to try again.":"Done ✓ Your teacher can see your worksheet.",bad?"err":"ok");
+  $("u-send").disabled=!bad;
+});
+
+/* ---------- "Send to my teacher" (ws-report) ---------- */
+function correct(q){const ex=st.ex;if(ex&&ex.sub&&verdict(q,ex.ans[q.id],ex.mk)===1)return 1;return st.pr.ok[q.id]?1:0;}
+function changed(){document.dispatchEvent(new Event("ais-ws-change"));}
+window.AISWS={id:D.id,title:"Grade "+D.grade+" "+D.title,grade:String(D.grade),parts:PARTS,
+  get:()=>({name:st.nm||"",cls:st.cl||"",items:QS.map(q=>q.sk.part+correct(q)+"0")})};
+
+/* ---------- start ---------- */
+if(st.ex&&!st.ex.sub&&st.ex.dur&&left()<=0){submit("time");}
+else if(qs.get("view")==="results"&&st.ex&&st.ex.sub)results();
+else home();
+})();
+</script>
+<!-- ===== Omega Worksheets: "Send to my teacher" (source/build.py adds this to every worksheet in source/worksheets/) =====
+     A worksheet joins in with three small additions (see HANDOVER.md, "Adding a worksheet"):
+       1. <div id="ais-report"></div> inside its result box
+       2. window.AISWS={id,title,grade,parts,get} once its questions are set up
+       3. document.dispatchEvent(new Event("ais-ws-change")) at the end of its score() function -->
+<style>
+#ais-report{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line,#ccd)}
+#ais-report .ar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#ais-report .ar-send{display:inline-flex;align-items:center;gap:8px}
+#ais-report .ar-send svg{width:18px;height:18px;flex:none}
+#ais-report .ar-msg{margin:8px 0 0;font-size:14px;color:var(--mut,#667)}
+#ais-report .ar-msg.ok{color:var(--green,#1e8e4a);font-weight:600}
+#ais-report .ar-msg.err{color:var(--red,#c62e3a)}
+#ais-report .ar-fine{margin:6px 0 0;font-size:12.5px;color:var(--mut,#667)}
+#ais-report .ar-live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut,#667)}
+#ais-report .ar-live i{width:8px;height:8px;border-radius:50%;background:var(--green,#1e8e4a)}
+.ar-class{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px 10px;flex-wrap:wrap;padding:7px 14px;
+  background:#0b7a5a;color:#fff;font:600 14px/1.35 Lexend,"Nunito",system-ui,sans-serif;text-align:center}
+.ar-class b{font-weight:800}
+@media (max-width:600px){.ar-class{font-size:13px}.ar-class .ar-long{display:none}}
+.ar-class .ar-code{font:800 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;background:rgba(255,255,255,.18);padding:5px 8px;border-radius:8px}
+.ar-class .ar-dot{width:9px;height:9px;border-radius:50%;background:#7CF2C0;box-shadow:0 0 0 4px rgba(124,242,192,.25)}
+input.ar-locked{background:rgba(11,122,90,.08)!important;font-weight:700}
+</style>
+<script>
+(function(){
+"use strict";
+var URL_="https://script.google.com/macros/s/AKfycbzPahnDRJJ1AcqR9gf5nNSSdm4xafydLe9gJND5tFeQgOQimifg5SkNRIPxJFYXpsvZ/exec", W=window.AISWS, box=document.getElementById("ais-report");
+if(!W||!box||!URL_)return;
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function devId(){var d=lsGet("ais-dev");if(!d||!/^[a-z0-9]{6,16}$/.test(d)){var A="abcdefghijklmnopqrstuvwxyz0123456789";try{d=Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return A[x%36];}).join("");}catch(e){d=(Math.random().toString(36).slice(2)+"000000000000").slice(0,12);}lsSet("ais-dev",d);}return d;}
+function today(){var t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
+var SENT="ais-ws-sent:"+W.id, ASG="ais-ws-class:"+W.id, sending=false, again=false, timer=0, retryT=0, lastBody="";
+var asg=null; try{asg=JSON.parse(lsGet(ASG)||"null");}catch(e){asg=null;}
+box.innerHTML='<div class="ar-row"><button type="button" class="ar-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Send to my teacher</span></button><span class="ar-live" hidden><i></i>Updates automatically</span></div>'+
+  '<p class="ar-msg" aria-live="polite"></p><p class="ar-fine">Sends your name, class and score for this worksheet to your math teacher.</p>';
+var btn=box.querySelector(".ar-send"), msg=box.querySelector(".ar-msg"), live=box.querySelector(".ar-live");
+function say(t,c){msg.textContent=t;msg.className="ar-msg"+(c?" "+c:"");}
+function payload(){
+  var g=W.get(); return {t:"ws",asg:asg?asg.code:"",d:devId(),date:today(),ws:W.id,title:W.title,grade:W.grade,name:String(g.name||"").trim(),cls:String(g.cls||"").trim(),
+    items:g.items.join(","),parts:Object.keys(W.parts).map(function(k){return k+":"+W.parts[k];}).join("|")};
+}
+function send(manual){
+  var p=payload();
+  if(p.name.length<2||!p.cls){if(manual)say("Write your name and class at the top first.","err");return;}
+  var body=JSON.stringify(p); if(!manual&&body===lastBody)return;
+  if(sending){again=true;return;}
+  sending=true; btn.disabled=true; if(manual)say("Sending…");
+  fetch(URL_,{method:"POST",headers:{"Content-Type":"text/plain"},body:body}).then(function(r){return r.json();}).then(function(r){
+    if(!r||!r.ok)throw new Error(r&&r.error||"no");
+    lastBody=body; lsSet(SENT,"1"); live.hidden=false;
+    if(asg&&r.asg!==asg.code){asg=null;try{localStorage.removeItem(ASG);}catch(x){}var bar=document.getElementById("ar-class");if(bar)bar.remove();}
+    var t=new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    say("Sent ✓ "+r.score+" / "+r.total+" at "+t+". Your teacher will see new answers automatically.","ok");
+    btn.querySelector("span").textContent="Send again";
+  }).catch(function(e){
+    say(e&&e.message==="name"?"Write your name and class at the top first.":"Could not send yet. We will keep trying – or press the button to try again.","err");
+    // try again by itself in 20 seconds (the school server can be slow, or the Wi-Fi may drop for a moment)
+    if(!(e&&e.message==="name")){lastBody="";clearTimeout(retryT);retryT=setTimeout(function(){send(false);},20000);}
+  }).then(function(){sending=false;btn.disabled=false;if(again){again=false;send(false);}});
+}
+btn.addEventListener("click",function(){send(true);});
+// once a student has sent this worksheet, later answers are sent automatically (a few seconds after each change)
+document.addEventListener("ais-ws-change",function(){if(lsGet(SENT)!=="1")return;clearTimeout(timer);timer=setTimeout(function(){send(false);},2500);});
+if(lsGet(SENT)==="1"){live.hidden=false;btn.querySelector("span").textContent="Send again";}
+
+/* ---- joined with a class code (join.html?c=CODE opens this worksheet with ?c=CODE) ----
+   The class comes from the teacher's code, and answers are sent automatically. */
+function e(t){return String(t).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function joined(a){
+  asg=a; lsSet(ASG,JSON.stringify(a)); lsSet(SENT,"1"); live.hidden=false;
+  var old=document.getElementById("ar-class"); if(old)old.remove();
+  var bar=document.createElement("div"); bar.id="ar-class"; bar.className="ar-class"; bar.setAttribute("role","status");
+  bar.innerHTML='<span class="ar-dot" aria-hidden="true"></span><span>You joined <b>'+e(a.teacher)+'’s class '+e(a.cls)+'</b>. Your answers go to your teacher automatically.</span><span class="ar-code">'+e(a.code)+'</span>';
+  document.body.insertBefore(bar,document.body.firstChild);
+  ["cl","gm-cl","gm-cl2"].forEach(function(id){var el=document.getElementById(id);if(!el)return;
+    if(el.value!==a.cls){el.value=a.cls;el.dispatchEvent(new Event("input",{bubbles:true}));}el.readOnly=true;el.classList.add("ar-locked");el.title="Set by your teacher’s class code";});
+  btn.querySelector("span").textContent="Send now";
+  say("Connected to "+a.teacher+"’s class "+a.cls+". Write your name, then just answer – your teacher sees your progress.","ok");
+  send(false);
+}
+var qc=(new URLSearchParams(location.search).get("c")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+var qk=(new URLSearchParams(location.search).get("k")||"").replace(/[^A-Za-z0-9 .\-]/g,"").slice(0,12);
+function lookup(n){
+  return fetch(URL_+"?a=join&c="+qc+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(t){return JSON.parse(t);})
+    .catch(function(x){if(n>0)return new Promise(function(ok){setTimeout(ok,1500);}).then(function(){return lookup(n-1);});throw x;});
+}
+if(qc.length===6&&(!asg||asg.code!==qc)){
+  lookup(2).then(function(r){
+    if(r&&r.ok&&r.ws===W.id)joined({code:r.code,cls:r.cls,teacher:r.teacher||"Your teacher",due:r.due||""});
+    else if(r&&r.error==="closed")say("This class code is closed. Ask your teacher for a new one.","err");
+  }).catch(function(){
+    // school server not reachable: still use the class from the teacher's link; answers are sent when it works
+    if(qk)joined({code:qc,cls:qk,teacher:"Your teacher",due:""});
+  });
+}else if(asg)joined(asg);
+})();
+</script>
+<!-- ===== AIS scientific calculator: shared by every page (source/build.py adds it before </body>; ../ = path to the site root) ===== -->
+<style>
+/* Flat, compact design in the site's own palette. Dark (Night/Dark themes) by default; light when the page is in Light mode. */
+.sc,.sc-fab{--sc-bg:#0d1324;--sc-bg2:#121a30;--sc-line:rgba(150,190,255,.14);--sc-ink:#eef3ff;--sc-mut:#8d9bbd;--sc-key:#18213a;--sc-key2:#1f2a47;
+  --sc-sci:transparent;--sc-acc:#3dbbff;--sc-acc-ink:#06121f;--sc-acc-soft:rgba(61,187,255,.14);--sc-green:#7cf2c0;--sc-green-soft:rgba(124,242,192,.10);--sc-warm:#ffb454}
+:root[data-theme="light"] .sc,:root[data-theme="light"] .sc-fab{--sc-bg:#ffffff;--sc-bg2:#f4f6fb;--sc-line:rgba(20,35,70,.12);--sc-ink:#10172a;--sc-mut:#66708a;--sc-key:#f2f4f9;--sc-key2:#e8ecf4;
+  --sc-acc:#0a6cf0;--sc-acc-ink:#ffffff;--sc-acc-soft:rgba(10,108,240,.10);--sc-green:#0f8a55;--sc-green-soft:rgba(15,138,85,.09);--sc-warm:#c25e00}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .sc,:root:not([data-theme]) .sc-fab{--sc-bg:#ffffff;--sc-bg2:#f4f6fb;--sc-line:rgba(20,35,70,.12);--sc-ink:#10172a;--sc-mut:#66708a;--sc-key:#f2f4f9;--sc-key2:#e8ecf4;
+  --sc-acc:#0a6cf0;--sc-acc-ink:#ffffff;--sc-acc-soft:rgba(10,108,240,.10);--sc-green:#0f8a55;--sc-green-soft:rgba(15,138,85,.09);--sc-warm:#c25e00}}
+.sc-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(var(--sc-lift,0px) + max(16px,env(safe-area-inset-bottom,0px)));z-index:60;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 12px;
+  border:1px solid var(--sc-line);border-radius:12px;background:var(--sc-bg);color:var(--sc-ink);font:600 14px/1 "Plus Jakarta Sans",Lexend,Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.22);cursor:pointer}
+.sc-fab i{display:grid;place-items:center;color:var(--sc-acc)}
+.sc-fab svg{width:20px;height:20px}
+.sc-fab svg rect,.sc-fab svg path{stroke:currentColor}
+.sc-fab:hover{border-color:var(--sc-acc)}
+.sc-fab:focus-visible,.sc .k:focus-visible,.sc-tb:focus-visible,.sc-vid button:focus-visible{outline:2px solid var(--sc-acc);outline-offset:2px}
+.sc-fab[aria-expanded=true]{display:none}
+html.exam .sc-fab,html.exam .sc,html.solo-dx .sc-fab,html.solo-dx .sc,body:has(.sheet:not([hidden])) .sc-fab,body:has(.gate:not([hidden])) .sc-fab{display:none!important}
+.sc{position:fixed;z-index:70;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);width:336px;max-height:calc(100vh - 24px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;
+  background:var(--sc-bg);color:var(--sc-ink);border:1px solid var(--sc-line);border-radius:18px;padding:12px;box-shadow:0 24px 60px rgba(0,0,0,.35);
+  font-family:"Plus Jakarta Sans",Lexend,Inter,system-ui,-apple-system,sans-serif;user-select:none;-webkit-user-select:none;scrollbar-width:none;outline:none;text-align:left;letter-spacing:0}
+.sc>*{flex-shrink:0}
+.sc button,.sc-fab,.sc-vid button{min-height:0;box-shadow:none;text-transform:none;letter-spacing:0}   /* never squeeze the display: the panel scrolls instead */
+.sc[hidden],.sc-hist[hidden],.sc-vid[hidden]{display:none!important}
+.sc *{box-sizing:border-box}
+.sc-top{display:flex;align-items:center;gap:6px}
+.sc-tb{height:32px;min-width:32px;border-radius:9px;border:1px solid var(--sc-line);background:transparent;color:var(--sc-ink);font-family:inherit;font-size:12.5px;font-weight:600;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.sc-tb:hover{background:var(--sc-key)}
+.sc-tb svg{width:15px;height:15px}
+.sc-tb.on{background:var(--sc-acc-soft);color:var(--sc-acc);border-color:var(--sc-acc)}
+.sc-top .sp{flex:1}
+.sc-disp{background:var(--sc-bg2);border:1px solid var(--sc-line);border-radius:12px;padding:10px 12px 8px;text-align:right;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:96px}
+.sc-mode{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--sc-acc);white-space:pre}
+.sc-expr{font-size:14px;color:var(--sc-mut);white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-height:20px;font-variant-numeric:tabular-nums}
+.sc-expr::-webkit-scrollbar{display:none}
+.sc-res{font-size:40px;font-weight:600;line-height:1.25;min-height:50px;white-space:nowrap;overflow:hidden;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sc-pad{position:relative}
+.sc-sci{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--sc-line)}
+.sc-std{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sc .k{border:0;border-radius:9px;color:var(--sc-ink);cursor:pointer;font-family:inherit;display:grid;place-items:center;padding:0;margin:0;transition:background-color .12s,color .12s,transform .08s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap}
+.sc-sci .k{height:30px;background:var(--sc-sci);color:var(--sc-mut);font-size:12.5px;font-weight:600}
+.sc-sci .k:hover{background:var(--sc-key);color:var(--sc-ink)}
+.sc-sci .k.x{color:var(--sc-green);background:var(--sc-green-soft)}
+.sc-std .k{height:44px;background:var(--sc-key);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums}
+.sc-std .k:hover{background:var(--sc-key2)}
+.sc .k.fn{background:transparent;border:1px solid var(--sc-line);color:var(--sc-warm);font-size:16px}
+.sc .k.op{background:var(--sc-acc-soft);color:var(--sc-acc);font-size:21px}
+.sc .k.op:hover{background:var(--sc-acc);color:var(--sc-acc-ink)}
+.sc .k[data-k="eq"]{background:var(--sc-acc);color:var(--sc-acc-ink)}
+.sc .k.on{background:var(--sc-acc);color:var(--sc-acc-ink)}
+.sc .k:active,.sc .k.hit{transform:scale(.96);background:var(--sc-acc-soft);color:var(--sc-acc)}
+.sc .k[data-k="eq"]:active,.sc .k[data-k="eq"].hit{background:var(--sc-acc);color:var(--sc-acc-ink);filter:brightness(1.12)}
+.sc-hist{position:absolute;inset:0;background:var(--sc-bg);display:flex;flex-direction:column;gap:8px;z-index:2}
+.sc-hist-h{display:flex;align-items:center;justify-content:space-between;padding:2px 2px;color:var(--sc-mut);font-size:12.5px;font-weight:600}
+.sc-hist ul{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:6px}
+.sc-hist li button{width:100%;text-align:right;border:1px solid var(--sc-line);border-radius:10px;background:var(--sc-bg2);color:var(--sc-ink);padding:8px 12px;cursor:pointer;font-family:inherit}
+.sc-hist li small{display:block;color:var(--sc-mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-hist li b{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.sc-hist .none{color:var(--sc-mut);text-align:center;padding:30px 10px;font-size:13px}
+.sc-note{margin:0 2px;font-size:11.5px;color:var(--sc-mut);text-align:center;line-height:1.4}
+.sc-spacer{height:72px}
+.sc-vid{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.82);display:grid;place-items:center;padding:20px}
+.sc-vid>div{width:min(960px,100%);display:flex;flex-direction:column;gap:12px}
+.sc-vid video{width:100%;border-radius:14px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.sc-vid p{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;color:#fff;font:600 16px/1.3 "Plus Jakarta Sans",Lexend,Inter,system-ui,sans-serif}
+.sc-vid button{border:1px solid rgba(255,255,255,.25);border-radius:10px;background:transparent;color:#fff;min-height:40px;padding:0 16px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+@media (min-width:1100px){body.sc-open{padding-right:364px}}
+@media (max-height:760px) and (min-width:701px){.sc-disp{min-height:84px}.sc-res{font-size:34px;min-height:44px}.sc-std .k{height:38px}.sc-sci .k{height:27px}.sc-note{display:none}}
+@media (max-width:700px){
+  .sc{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-height:86vh;border-radius:18px 18px 0 0;border-bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));gap:6px}
+  .sc-tb{height:30px;min-width:30px}
+  .sc-disp{min-height:64px;padding:6px 10px 4px}.sc-res{font-size:28px;min-height:36px}.sc-expr{font-size:12.5px;min-height:16px}
+  .sc-sci{gap:2px;margin-bottom:5px;padding-bottom:5px}.sc-sci .k{height:25px;font-size:12px}
+  .sc-std{gap:5px}.sc-std .k{height:37px;font-size:18px}.sc .k.op{font-size:20px}
+  .sc-note{display:none}
+  body.sc-open{padding-bottom:86vh}
+}
+@media (max-width:700px) and (max-height:700px){
+  .sc-sci .k{height:22px;font-size:11.5px}.sc-std .k{height:34px}.sc-disp{min-height:58px}
+}
+@media (prefers-reduced-motion:no-preference){.sc{animation:scIn .18s ease-out}@keyframes scIn{from{opacity:0;transform:translateY(calc(-50% + 8px))}}}
+@media (prefers-reduced-motion:no-preference) and (max-width:700px){.sc{animation:scUp .2s ease-out}@keyframes scUp{from{opacity:0;transform:translateY(16px)}}}
+</style>
+<div class="sc-spacer" aria-hidden="true"></div>
+<button class="sc-fab" id="sc-fab" type="button" aria-controls="sc-panel" aria-expanded="false"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7.5h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i>Calculator</button>
+<section class="sc" id="sc-panel" hidden role="dialog" aria-label="Scientific calculator" tabindex="-1">
+  <div class="sc-top">
+    <button class="sc-tb" id="sc-histbtn" type="button" aria-label="History" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <button class="sc-tb" id="sc-howbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>How to use</button>
+    <span class="sp"></span>
+    <button class="sc-tb" id="sc-close" type="button" aria-label="Close calculator">✕</button>
+  </div>
+  <div class="sc-disp"><span class="sc-mode" id="sc-mode">DEG</span><div class="sc-expr" id="sc-expr"></div><div class="sc-res" id="sc-res" aria-live="polite">0</div></div>
+  <div class="sc-pad">
+    <div class="sc-sci" id="sc-sci"></div>
+    <div class="sc-std" id="sc-std"></div>
+    <div class="sc-hist" id="sc-hist" hidden><div class="sc-hist-h"><span>History · tap one to use it</span><button class="sc-tb" id="sc-histclr" type="button">Clear</button></div><ul id="sc-histlist"></ul></div>
+  </div>
+  <p class="sc-note">Keyboard works too · <b>2nd</b> + tan gives tan⁻¹ · S⇔D shows a fraction</p>
+</section>
+<div class="sc-vid" id="sc-vid" hidden role="dialog" aria-modal="true" aria-label="How to use the calculator"><div>
+  <p><span>How to use the calculator</span><button type="button" id="sc-vidclose">Close ✕</button></p>
+  <video id="sc-video" controls playsinline preload="none" poster="../assets/calculator-howto.jpg"></video>
+</div></div>
+<script>
+{
+"use strict";
+const ROOT="../";
+const el=id=>document.getElementById(id);
+const panel=el("sc-panel"),fab=el("sc-fab"),exprEl=el("sc-expr"),resEl=el("sc-res"),modeEl=el("sc-mode");
+let tokens=[],ans=null,justEval=false,err=false,lastExpr="",deg=true,second=false,mem=0,preview="0",fracView=false;
+const BIN=["+","−","×","÷","^","C","P"],POST=["²","³","⁻¹","!","%","°"];
+const bad=()=>{throw new Error("math");};
+const toR=x=>deg?x*Math.PI/180:x, fromR=x=>deg?x*180/Math.PI:x, snap=v=>Math.abs(v)<1e-13?0:v;
+const FUNS={
+  "sin(":x=>snap(Math.sin(toR(x))),"cos(":x=>snap(Math.cos(toR(x))),
+  "tan(":x=>{const r=toR(x);if(Math.abs(Math.cos(r))<1e-12)bad();return snap(Math.tan(r));},
+  "sin⁻¹(":x=>(x<-1||x>1)?bad():fromR(Math.asin(x)),"cos⁻¹(":x=>(x<-1||x>1)?bad():fromR(Math.acos(x)),"tan⁻¹(":x=>fromR(Math.atan(x)),
+  "sinh(":Math.sinh,"cosh(":Math.cosh,"tanh(":Math.tanh,
+  "sinh⁻¹(":Math.asinh,"cosh⁻¹(":x=>x<1?bad():Math.acosh(x),"tanh⁻¹(":x=>(x<=-1||x>=1)?bad():Math.atanh(x),
+  "ln(":x=>x<=0?bad():Math.log(x),"log(":x=>x<=0?bad():Math.log10(x),"log₂(":x=>x<=0?bad():Math.log2(x),
+  "√(":x=>x<0?bad():Math.sqrt(x),"∛(":Math.cbrt,"e^(":Math.exp,"10^(":x=>Math.pow(10,x),"2^(":x=>Math.pow(2,x),"Abs(":Math.abs
+};
+const isFn=t=>typeof t==="string"&&Object.prototype.hasOwnProperty.call(FUNS,t);
+const isDigit=t=>typeof t==="string"&&/^[0-9.]$/.test(t);
+const isVal=t=>typeof t==="object"&&t!==null;
+const last=()=>tokens[tokens.length-1];
+const opener=t=>t===undefined||BIN.includes(t)||t==="("||isFn(t);
+
+/* ---- evaluation: lexer + recursive-descent parser (no eval) ---- */
+function lex(ts){
+  const out=[];let i=0;
+  while(i<ts.length){
+    const t=ts[i];
+    if(isDigit(t)){
+      let s="";while(i<ts.length&&isDigit(ts[i]))s+=ts[i++];
+      if(ts[i]==="E"){s+="e";i++;if(ts[i]==="−"||ts[i]==="+"){s+=ts[i]==="−"?"-":"+";i++;}let k="";while(i<ts.length&&isDigit(ts[i]))k+=ts[i++];if(!k||k.includes("."))bad();s+=k;}
+      const n=Number(s);if(isNaN(n))bad();out.push({t:"n",v:n});continue;
+    }
+    i++;
+    if(isVal(t))out.push({t:"n",v:t.v});
+    else if(t==="π")out.push({t:"n",v:Math.PI});
+    else if(t==="e")out.push({t:"n",v:Math.E});
+    else if(BIN.includes(t))out.push({t:"o",v:t});
+    else if(POST.includes(t))out.push({t:"p",v:t});
+    else if(isFn(t))out.push({t:"f",v:t});
+    else if(t==="("||t===")")out.push({t:t});
+    else bad();
+  }
+  return out;
+}
+function fact(n){if(n<0||n>170||!Number.isInteger(n))bad();let r=1;for(let k=2;k<=n;k++)r*=k;return r;}
+function perm(n,r){if(!Number.isInteger(n)||!Number.isInteger(r)||r<0||n<0||r>n)bad();let v=1;for(let k=0;k<r;k++)v*=n-k;return v;}
+function comb(n,r){if(!Number.isInteger(n)||!Number.isInteger(r)||r<0||n<0||r>n)bad();r=Math.min(r,n-r);let v=1;for(let k=1;k<=r;k++)v=v*(n-r+k)/k;return Math.round(v);}
+function pw(b,e){
+  if(b<0&&!Number.isInteger(e)){const q=1/e,r=Math.round(q);if(Math.abs(q-r)<1e-9&&Math.abs(r)%2===1)return -Math.pow(-b,e);bad();}
+  return Math.pow(b,e);
+}
+function evaluate(ts){
+  if(!ts.length)return null;
+  const L=lex(ts);let i=0;
+  const peek=()=>L[i], starts=x=>x&&(x.t==="n"||x.t==="f"||x.t==="(");
+  const isOp=(x,o)=>x&&x.t==="o"&&x.v===o;
+  function expr(){let v=term();while(isOp(peek(),"+")||isOp(peek(),"−")){const o=L[i++].v,r=term();v=o==="+"?v+r:v-r;}return v;}
+  function term(){let v=unary();for(;;){const p=peek();
+      if(isOp(p,"×")||isOp(p,"÷")){i++;const r=unary();if(p.v==="÷"){if(r===0)bad();v=v/r;}else v=v*r;}
+      else if(starts(p))v=v*unary();
+      else break;}
+    return v;}
+  function unary(){if(isOp(peek(),"−")){i++;return -unary();}if(isOp(peek(),"+")){i++;return unary();}return power();}
+  function power(){let b=post();
+    while(isOp(peek(),"C")||isOp(peek(),"P")){const o=L[i++].v,r=post();b=o==="C"?comb(b,r):perm(b,r);}
+    if(isOp(peek(),"^")){i++;return pw(b,unary());}return b;}
+  function post(){let v=prim();while(peek()&&peek().t==="p"){const o=L[i++].v;
+      if(o==="²")v=v*v;else if(o==="³")v=v*v*v;else if(o==="⁻¹"){if(v===0)bad();v=1/v;}else if(o==="%")v=v/100;else if(o==="°")v=deg?v:v*Math.PI/180;else v=fact(v);}
+    return v;}
+  function prim(){const p=L[i++];if(!p)bad();
+    if(p.t==="n")return p.v;
+    if(p.t==="f"){if(!peek()||peek().t===")")bad();const a=expr();if(peek()&&peek().t===")")i++;return FUNS[p.v](a);}
+    if(p.t==="("){const a=expr();if(peek()&&peek().t===")")i++;return a;}
+    bad();}
+  const v=expr();if(i<L.length||!isFinite(v))bad();return v;
+}
+function fmt(v){
+  if(Object.is(v,-0))v=0;const a=Math.abs(v);let s;
+  if(a!==0&&(a>=1e12||a<1e-7))s=v.toExponential(9).replace(/\.?0+e/,"e").replace("e+","e").replace("e","E");
+  else s=String(parseFloat(v.toPrecision(12)));
+  return s.replace("-","−");
+}
+function frac(v){   // best fraction with denominator up to 10000, or null
+  if(!isFinite(v)||Number.isInteger(v))return null;
+  let h1=1,h0=0,k1=0,k0=1,x=v;
+  for(let n=0;n<40;n++){const a=Math.floor(x);[h1,h0]=[a*h1+h0,h1];[k1,k0]=[a*k1+k0,k1];
+    if(k1>10000)return null;
+    if(Math.abs(v-h1/k1)<1e-9*Math.max(1,Math.abs(v)))return (h1<0?"−":"")+Math.abs(h1)+"/"+k1;
+    const f=x-a;if(f<1e-12)break;x=1/f;}
+  return null;
+}
+const disp=t=>isVal(t)?t.d:t;
+const depth=()=>tokens.reduce((d,t)=>d+(t==="("||isFn(t)?1:t===")"?-1:0),0);
+
+/* ---- history (kept in this browser only) ---- */
+let hist=[];try{hist=JSON.parse(localStorage.getItem("ais-calc-hist"))||[];if(!Array.isArray(hist))hist=[];}catch(e){hist=[];}
+hist=hist.filter(h=>h&&typeof h.e==="string"&&typeof h.r==="string"&&typeof h.v==="number").slice(0,30);
+const saveHist=()=>{try{localStorage.setItem("ais-calc-hist",JSON.stringify(hist.slice(0,30)));}catch(e){}};
+
+/* ---- key actions ---- */
+function clearAll(){tokens=[];justEval=false;err=false;preview="0";fracView=false;}
+function fresh(){if(justEval){tokens=[];justEval=false;err=false;}fracView=false;}
+function fromAns(){if(justEval){tokens=err||ans===null?[]:[{d:"Ans",v:ans}];justEval=false;err=false;}fracView=false;}
+function op(o){
+  fromAns();const L=last();
+  if(!tokens.length){if(o==="−")tokens.push("−");else if(ans!==null)tokens.push({d:"Ans",v:ans},o);return;}
+  if(L==="E"){if(o==="−")tokens.push("−");return;}
+  if(BIN.includes(L)){
+    const P=tokens[tokens.length-2];
+    if(L==="−"&&(tokens.length===1||opener(P)||P==="E"))return;   // a minus sign that belongs to the next number
+    if(o==="−"&&L!=="−"){tokens.push("−");return;}
+    tokens[tokens.length-1]=o;return;
+  }
+  if(L==="("||isFn(L)){if(o==="−")tokens.push("−");return;}
+  tokens.push(o);
+}
+function postfix(p){fromAns();if(opener(last())||last()==="E")return;tokens.push(p);}
+function fn(f){fresh();tokens.push(f);}
+function negate(){
+  fromAns();
+  let j=tokens.length;while(j>0&&(isDigit(tokens[j-1])||isVal(tokens[j-1])))j--;
+  if(j===tokens.length){if(opener(last()))tokens.push("−");return;}
+  const p=tokens[j-1];
+  if(p==="−"){if(j-1===0||opener(tokens[j-2]))tokens.splice(j-1,1);else tokens[j-1]="+";}
+  else if(p==="+")tokens[j-1]="−";
+  else tokens.splice(j,0,"−");
+}
+function equals(){
+  if(justEval||!tokens.length)return;
+  let v=null;try{v=evaluate(tokens);}catch(e){v=null;}
+  for(let n=depth();n>0;n--)tokens.push(")");
+  lastExpr=tokens.map(disp).join("")+" =";
+  if(v===null){err=true;}else{ans=v;err=false;hist.unshift({e:lastExpr,r:fmt(v),v:v});hist=hist.slice(0,30);saveHist();}
+  justEval=true;
+}
+function cur(){if(justEval)return err?null:ans;try{return evaluate(tokens);}catch(e){return null;}}
+const SECOND_KEYS=["ex","ln","sin","cos","tan","sinh","cosh","tanh"];
+function press(k){
+  if(/^[0-9]$/.test(k)){fresh();tokens.push(k);}
+  else switch(k){
+    case "dot":{fresh();let j=tokens.length;while(j>0&&isDigit(tokens[j-1]))j--;const run=tokens.slice(j);if(run.includes(".")||tokens[j-1]==="E")break;if(!run.length)tokens.push("0");tokens.push(".");break;}
+    case "add":op("+");break;case "sub":op("−");break;case "mul":op("×");break;case "div":op("÷");break;case "xy":op("^");break;
+    case "ncr":op("C");break;case "npr":op("P");break;
+    case "x2":postfix("²");break;case "x3":postfix("³");break;case "inv":postfix("⁻¹");break;case "fact":postfix("!");break;case "pct":postfix("%");break;case "deg":postfix("°");break;
+    case "yroot":fromAns();if(opener(last()))break;tokens.push("^","(","1","÷");break;
+    case "ex":fn(second?"2^(":"e^(");break;case "10x":fn("10^(");break;
+    case "sqrt":fn("√(");break;case "cbrt":fn("∛(");break;case "abs":fn("Abs(");break;
+    case "ln":fn(second?"log₂(":"ln(");break;case "log":fn("log(");break;
+    case "sin":case "cos":case "tan":case "sinh":case "cosh":case "tanh":fn(k+(second?"⁻¹":"")+"(");break;
+    case "e":fresh();tokens.push("e");break;case "pi":fresh();tokens.push("π");break;
+    case "ans":if(ans!==null){fresh();tokens.push({d:"Ans",v:ans});}break;
+    case "EE":{if(justEval)break;let j=tokens.length;while(j>0&&isDigit(tokens[j-1]))j--;if(j===tokens.length||tokens[j-1]==="E")break;tokens.push("E");break;}
+    case "rand":{fresh();const r=+Math.random().toFixed(8);tokens.push({d:fmt(r),v:r});break;}
+    case "(":fresh();tokens.push("(");break;
+    case ")":if(!justEval&&depth()>0&&!opener(last())&&last()!=="E")tokens.push(")");break;
+    case "neg":negate();break;
+    case "back":if(justEval)clearAll();else{tokens.pop();fracView=false;}break;
+    case "ac":clearAll();break;
+    case "eq":equals();fracView=false;break;
+    case "sd":if(!justEval)equals();if(justEval&&!err)fracView=!fracView;break;
+    case "2nd":second=!second;break;
+    case "rad":deg=!deg;break;
+    case "mc":mem=0;break;
+    case "m+":{const v=cur();if(v!==null)mem+=v;break;}
+    case "m−":{const v=cur();if(v!==null)mem-=v;break;}
+    case "mr":fresh();tokens.push({d:fmt(mem),v:mem});break;
+  }
+  if(second&&SECOND_KEYS.includes(k))second=false;   // like SHIFT: 2nd works for one key
+  relabel();update();
+}
+
+/* ---- keys and display ---- */
+const SCI=[["(","("],[")",")"],["mc","mc"],["m+","m+"],["m−","m−"],["mr","mr"],
+  ["2nd","2nd"],["x2","x²"],["x3","x³"],["xy","xʸ"],["ex","eˣ","2ˣ"],["10x","10ˣ"],
+  ["inv","1/x"],["sqrt","²√x"],["cbrt","³√x"],["yroot","ʸ√x"],["ln","ln","log₂"],["log","log₁₀"],
+  ["fact","x!"],["sin","sin","sin⁻¹"],["cos","cos","cos⁻¹"],["tan","tan","tan⁻¹"],["e","e"],["EE","EE"],
+  ["rand","Rand"],["sinh","sinh","sinh⁻¹"],["cosh","cosh","cosh⁻¹"],["tanh","tanh","tanh⁻¹"],["pi","π"],["rad","Rad"],
+  ["sd","S⇔D","","x"],["ncr","nCr","","x"],["npr","nPr","","x"],["abs","|x|","","x"],["deg","°","","x"],["ans","Ans","","x"]];
+const STD=[["back","⌫","fn","Backspace"],["ac","AC","fn","All clear"],["pct","%","fn","Percent"],["div","÷","op","Divide"],
+  ["7","7"],["8","8"],["9","9"],["mul","×","op","Multiply"],["4","4"],["5","5"],["6","6"],["sub","−","op","Minus"],
+  ["1","1"],["2","2"],["3","3"],["add","+","op","Plus"],["neg","±","","Change sign"],["0","0"],["dot",".","","Decimal point"],["eq","=","op","Equals"]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ARIA={sd:"Fraction or decimal",ncr:"Combinations n C r",npr:"Permutations n P r",abs:"Absolute value",deg:"Degrees symbol",ans:"Last answer",inv:"Reciprocal",yroot:"y-th root",fact:"Factorial"};
+el("sc-sci").innerHTML=SCI.map(([k,l,,c])=>'<button type="button" class="k '+(c||"")+'" data-k="'+esc(k)+'" aria-label="'+esc(ARIA[k]||l)+'">'+esc(l)+'</button>').join("");
+el("sc-std").innerHTML=STD.map(([k,l,c,a])=>'<button type="button" class="k '+(c||"")+'" data-k="'+esc(k)+'" aria-label="'+esc(a||l)+'">'+esc(l)+'</button>').join("");
+function relabel(){
+  SCI.forEach(([k,l,l2])=>{const b=panel.querySelector('[data-k="'+k+'"]');if(!b)return;
+    const t=k==="rad"?(deg?"Rad":"Deg"):(second&&l2?l2:l);if(b.textContent!==t){b.textContent=t;b.setAttribute("aria-label",k==="rad"?"Switch to "+(deg?"radians":"degrees"):(ARIA[k]||t));}});
+  panel.querySelector('[data-k="2nd"]').classList.toggle("on",second);
+}
+function update(){
+  exprEl.textContent=justEval?lastExpr:tokens.map(disp).join("");
+  exprEl.scrollLeft=exprEl.scrollWidth;
+  let big;
+  if(justEval)big=err?"Error":(fracView&&frac(ans))||fmt(ans);
+  else if(!tokens.length)big="0";
+  else{try{const v=evaluate(tokens);big=v===null?"0":fmt(v);preview=big;}catch(e){big=preview;}}
+  resEl.textContent=big;
+  const base=innerWidth<=700?28:(innerHeight<=760?34:40);resEl.style.fontSize=Math.max(18,Math.min(base,base*11/Math.max(11,big.length)))+"px";
+  modeEl.textContent=(deg?"DEG":"RAD")+(second?"  ·  2nd":"")+(mem!==0?"  ·  M":"")+(fracView&&justEval?"  ·  fraction":"");
+}
+function flash(k){const b=panel.querySelector('[data-k="'+k+'"]');if(!b)return;b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),110);}
+panel.querySelector(".sc-pad").addEventListener("click",e=>{const b=e.target.closest(".k");if(!b)return;press(b.dataset.k);if(e.detail>0){try{panel.focus({preventScroll:true});}catch(_){}}});
+
+/* history panel */
+const histEl=el("sc-hist"),histBtn=el("sc-histbtn");
+function renderHist(){el("sc-histlist").innerHTML=hist.length?hist.map((h,i)=>'<li><button type="button" data-h="'+i+'"><small>'+esc(h.e)+'</small><b>'+esc(h.r)+'</b></button></li>').join(""):'<li class="none">No calculations yet. Press = and they appear here.</li>';}
+function showHist(on){histEl.hidden=!on;histBtn.classList.toggle("on",on);histBtn.setAttribute("aria-pressed",on);if(on)renderHist();}
+histBtn.addEventListener("click",()=>showHist(histEl.hidden));
+el("sc-histclr").addEventListener("click",()=>{hist=[];saveHist();renderHist();});
+el("sc-histlist").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;const h=hist[+b.dataset.h];if(!h)return;fresh();tokens.push({d:h.r,v:h.v});showHist(false);update();});
+
+/* how-to video */
+const vid=el("sc-vid"),video=el("sc-video");
+function openVideo(){if(!video.getAttribute("src"))video.src=ROOT+"assets/calculator-howto.mp4";vid.hidden=false;const p=video.play();if(p&&p.catch)p.catch(()=>{});try{el("sc-vidclose").focus();}catch(e){}}
+function closeVideo(){try{video.pause();}catch(e){}vid.hidden=true;}
+el("sc-howbtn").addEventListener("click",openVideo);
+el("sc-vidclose").addEventListener("click",closeVideo);
+vid.addEventListener("click",e=>{if(e.target===vid)closeVideo();});
+document.querySelectorAll("[data-calc-video]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();openVideo();}));
+
+/* open / close, and keep the button above a phone tab bar */
+function openCalc(){panel.hidden=false;fab.setAttribute("aria-expanded","true");document.body.classList.add("sc-open");update();try{panel.focus({preventScroll:true});}catch(e){}}
+function closeCalc(){panel.hidden=true;showHist(false);fab.setAttribute("aria-expanded","false");document.body.classList.remove("sc-open");try{fab.focus({preventScroll:true});}catch(e){}}
+fab.addEventListener("click",openCalc);
+el("sc-close").addEventListener("click",closeCalc);
+document.querySelectorAll("[data-calc-open]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();panel.hidden?openCalc():closeCalc();}));
+function lift(){const t=document.querySelector(".tabbar");let h=0;if(t){const r=t.getBoundingClientRect();if(getComputedStyle(t).display!=="none"&&r.height>0)h=Math.max(0,innerHeight-r.top)+8;}
+  fab.style.setProperty("--sc-lift",h?Math.max(0,h-16)+"px":"0px");}
+addEventListener("resize",lift);lift();
+const KEYMAP={"+":"add","-":"sub","*":"mul","x":"mul","/":"div","^":"xy",".":"dot",",":"dot","(":"(",")":")","!":"fact","%":"pct","Enter":"eq","=":"eq","Backspace":"back","Delete":"ac","p":"pi","s":"sin","c":"cos","t":"tan"};
+document.addEventListener("keydown",e=>{
+  if(!vid.hidden&&e.key==="Escape"){closeVideo();return;}
+  if(panel.hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  const tg=e.target,tag=tg&&tg.tagName;
+  if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT")return;
+  if(e.key==="Escape"){e.preventDefault();if(!histEl.hidden)showHist(false);else closeCalc();return;}
+  if(e.key==="Enter"&&tag==="BUTTON")return;
+  const k=/^[0-9]$/.test(e.key)?e.key:KEYMAP[e.key];
+  if(!k)return;
+  e.preventDefault();press(k);flash(k);
+});
+relabel();update();
+}
+</script>
+</body>
+</html>

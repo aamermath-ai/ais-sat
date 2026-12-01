@@ -71,7 +71,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   try {
     var body = (e && e.postData && e.postData.contents) || '';
-    var big = /^\{"a":"(build-(new|save)|exam-(save|submit)|admin)"/.test(body.slice(0, 22));   // contributor upload (file) or saved worksheet draft
+    var big = /^\{"a":"(build-(new|save)|exam-(save|submit)|admin|rev-upload)"/.test(body.slice(0, 22));   // contributor upload (file) or saved worksheet draft
     if (body.length > (big ? MAX_UPLOAD_BODY : MAX_BODY)) return out_({ ok: false, error: big ? 'The file is too big (max 15 MB).' : '' });
     var d = JSON.parse(body || '{}');
     if (d.a) return out_(teacherApi_(d));   // teacher sign-in and dashboard (teacher.html)
@@ -320,6 +320,7 @@ function teacherApi_(d) {
   if (d.a === 'request') return requestAccess_(d.email, d.name);
   if (d.a === 'pro-request') return proRequest_(d);
   if (/^exam-/.test(String(d.a))) return examApi_(d);   // students taking an exam (exam.html)
+  if (d.a === 'rev-upload') return revUpload_(d);       // a student uploads a corrected revision worksheet (worksheets/revision.html)
   // everything below needs a valid session of an approved teacher
   var email = readSession_(d.s);
   if (!email) return { ok: false, error: 'session' };
@@ -332,7 +333,7 @@ function teacherApi_(d) {
   }
   if (d.a === 'assign') {   // create a class code for a worksheet
     var ws = String(d.ws || ''), file = String(d.file || ''), cls = plain_(d.cls, 12).toUpperCase();
-    if (!/^[a-z0-9][a-z0-9\-]{2,60}$/.test(ws) || !/^worksheets\/([a-z0-9\-]+\.html|w\.html\?id=w[a-z0-9]{8})$/.test(file) || !cls) return { ok: false, error: 'Choose a worksheet and type the class.' };
+    if (!/^[a-z0-9][a-z0-9\-]{2,60}$/.test(ws) || !/^worksheets\/([a-z0-9\-]+\.html|w\.html\?id=w[a-z0-9]{8}|revision\.html\?g=(9|10))$/.test(file) || !cls) return { ok: false, error: 'Choose a worksheet and type the class.' };
     var due = /^\d{4}-\d{2}-\d{2}$/.test(String(d.due)) ? String(d.due) : '';
     if (planOf_(email) !== 'pro' && assignments_().filter(function (a) { return a.email === email && a.status === 'open'; }).length >= FREE_OPEN_CODES)
       return { ok: false, error: 'The Free plan has ' + FREE_OPEN_CODES + ' open class codes at a time. Close one, or upgrade to Omega Pro for unlimited class codes.', pro: true };
@@ -557,6 +558,7 @@ function adminTeachers_(d) {
   if (op === 'stats') return stats_(d.since);
   if (/^build/.test(op)) return adminBuilds_(op, d);
   if (/^exam/.test(op)) return adminExams_(op, d);
+  if (op === 'revuploads') return revUploads_();   // Term revision: corrected worksheets uploaded by students
   if (op === 'plan') {
     var pe = cleanEmail_(d.email), tp = teachers_(), pi = findTeacher_(tp, pe);
     if (pi < 0) return { ok: false, error: 'Teacher not found.' };
@@ -1082,4 +1084,44 @@ function examList_() {
   var counts = {};
   attempts_().rows.forEach(function (r) { var k = String(r[1]); counts[k] = counts[k] || { started: 0, submitted: 0 }; counts[k].started++; if (String(r[8]) !== 'active') counts[k].submitted++; });
   return { ok: true, exams: exams_().rows.map(function (r) { var o = eRow_(r); o.counts = counts[o.id] || { started: 0, submitted: 0 }; return o; }) };
+}
+
+// ======================================================================================================
+// Term revision worksheets (worksheets/revision.html): students can download the paper worksheet, correct it
+// and upload a photo or PDF of it. Files go to the Drive folder "Omega revision uploads"; one row per file in
+// the "RevisionUploads" tab. The admin page lists them (op 'revuploads').
+// ======================================================================================================
+var RU_SHEET = 'RevisionUploads';
+var RU_HEAD = ['when', 'grade', 'name', 'class', 'device', 'fileName', 'fileId', 'worksheet'];
+var RU_TYPES = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg' };
+function revUpload_(d) {
+  var grade = String(d.grade || ''), dev = String(d.d || '');
+  if (['9', '10'].indexOf(grade) < 0 || !/^[a-z0-9]{6,16}$/.test(dev)) return { ok: false, error: 'Something went wrong. Reload the page and try again.' };
+  var name = plain_(d.name, 60), cls = plain_(d.cls, 12).toUpperCase();
+  if (name.length < 2 || !cls) return { ok: false, error: 'Write your name and class first.' };
+  var mime = String(d.mime || '');
+  if (!RU_TYPES[mime]) return { ok: false, error: 'Upload a PDF or a photo (JPG or PNG).' };
+  var cache = CacheService.getScriptCache();
+  if (count_(cache, 'ru:' + dev + ':' + new Date().toISOString().slice(0, 10), 86400) > 20) return { ok: false, error: 'Upload limit reached for today (20 files).' };
+  if (count_(cache, 'ruday:' + new Date().toISOString().slice(0, 10), 86400) > 1500) return { ok: false, error: 'Too many uploads today. Try again tomorrow.' };
+  var bytes; try { bytes = Utilities.base64Decode(String(d.data || '')); } catch (e) { return { ok: false, error: 'The file could not be read.' }; }
+  if (!bytes.length || bytes.length > 10 * 1048576) return { ok: false, error: 'The file is empty or bigger than 10 MB.' };
+  if (!magicOk_(bytes, mime)) return { ok: false, error: 'This file is not a real PDF or photo.' };
+  var orig = plain_(d.fileName, 60).replace(/^'/, '') || 'worksheet';
+  var when = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || 'Asia/Dubai', 'yyyy-MM-dd HH.mm');
+  var fname = 'Grade ' + grade + ' · ' + cls + ' · ' + name + ' · ' + when + ' · ' + orig;
+  if (!/\.(pdf|png|jpe?g)$/i.test(fname)) fname += '.' + RU_TYPES[mime];
+  var file = folder_('Omega revision uploads').createFile(Utilities.newBlob(bytes, mime, fname));
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try { tab_(RU_SHEET, RU_HEAD).appendRow([new Date(), "'" + grade, name, cls, dev, orig, file.getId(), 'rev-g' + grade + '-t1']); }
+  finally { try { lock.releaseLock(); } catch (x) {} }
+  return { ok: true };
+}
+function revUploads_() {
+  var sh = tab_(RU_SHEET, RU_HEAD), last = sh.getLastRow();
+  var rows = last > 1 ? sh.getRange(Math.max(2, last - 499), 1, Math.min(500, last - 1), RU_HEAD.length).getValues() : [];
+  return { ok: true, uploads: rows.reverse().map(function (r) {
+    return { when: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), grade: unplain_(r[1]), name: unplain_(r[2]), cls: unplain_(r[3]),
+      file: unplain_(r[5]), url: 'https://drive.google.com/file/d/' + String(r[6]) + '/view' };
+  }) };
 }
