@@ -17,7 +17,9 @@ const GRADES=[
         {code:"3.2",ws:"g9-algebra-3-2",title:"Slopes of Lines and Rates of Change",sub:"Eid Al Etihad edition · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-3-2-slopes-rates-of-change.html"}]},
       {name:"Module 4",topic:"Linear Functions and Models",items:[
         {code:"4.1",ws:"g9-algebra-4-1",title:"Relations and Functions",sub:"Eid Al Etihad edition · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-relations-functions.html"},
-        {code:"4.1",ws:"g9-algebra-4-1-quiz",title:"Relations and Functions Quiz",sub:"Quiz · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-quiz.html"}]}]}]},
+        {code:"4.1",ws:"g9-algebra-4-1-quiz",title:"Relations and Functions Quiz",sub:"Quiz · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-1-quiz.html"},
+        {code:"4.2",ws:"g9-algebra-4-2",title:"Linear Functions",sub:"Lesson video · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-2-linear-functions.html"},
+        {code:"4.4",ws:"g9-algebra-4-4",title:"Linear Models and Point-Slope Form",sub:"Lesson video · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-point-slope-form.html"}]}]}]},
   {id:"10",name:"Grade 10",course:"Geometry",terms:[
     {name:"Term 1",modules:[
       {name:"Revision",topic:"Term 1 exam revision",items:[
