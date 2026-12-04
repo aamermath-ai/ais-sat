@@ -2,6 +2,7 @@ import os, subprocess, json, sys, shutil
 sys.path.insert(0, os.path.dirname(__file__))
 from mathsvg import F, grid
 
+BRAND = "Algebra 1"
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1920px;height:1080px;font-family:Inter,Arial,sans-serif;background:#FBFAF6;color:#1d2433;overflow:hidden;position:relative}
@@ -37,7 +38,7 @@ def page(lesson, title, inner, idx, total):
     dots = "".join(f'<span class="{"on" if i <= idx else ""}"></span>' for i in range(total))
     return f"""<html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="top"><div class="tag">{lesson}</div><div class="ttl">{title}</div></div>
-<div class="brand">Mr Aamer · Algebra 1</div><div class="bar"></div>
+<div class="brand">Mr Aamer · {BRAND}</div><div class="bar"></div>
 {inner}
 <div class="foot"><div>American International School Dubai</div><div class="dots">{dots}</div></div>
 </body></html>"""

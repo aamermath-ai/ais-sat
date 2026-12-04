@@ -106,3 +106,54 @@ def grid(xmin, xmax, ymin, ymax, items=(), w=420, h=None, xstep=1, ystep=1,
             o.append(f'<text x="{X(x):.1f}" y="{Y(y):.1f}" font-size="{fs}" font-weight="700" fill="{c}" paint-order="stroke" stroke="#fff" stroke-width="4">{s}</text>')
     o.append('</svg>')
     return "".join(o)
+
+
+def rtri(base, height, labels=None, angle=None, colors=None, names=None, w=300, h=None, flip=False, font=15, pad=40, extra=""):
+    """Right triangle: right angle at bottom-left (or bottom-right if flip). legs: 'base' (horizontal), 'height' (vertical), 'hyp'.
+    angle=('base'|'top', label) marks the acute angle at the end of the base or at the top.
+    labels/colors keyed by 'base','height','hyp'. names = (right_vertex, base_vertex, top_vertex)."""
+    labels = labels or {}; colors = colors or {}
+    if h is None:
+        s = (w - 2 * pad) / base
+        h = height * s + 2 * pad
+    import re as _re
+    hl = len(_re.sub(r'<[^>]+>|&[a-z]+;', 'x', labels.get('height', ''))) * (font + 2) * 0.6 + 18
+    padL = max(pad, hl) if not flip else pad
+    padR = max(pad, hl) if flip else pad
+    s = min((w - padL - padR) / base, (h - 2 * pad) / height)
+    tw, th = base * s, height * s
+    ox = padL + (w - padL - padR - tw) / 2; oy = (h + th) / 2
+    R = (ox, oy); B = (ox + tw, oy); T = (ox, oy - th)
+    if flip:
+        R = (ox + tw, oy); B = (ox, oy); T = (ox + tw, oy - th)
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" width="{w:.0f}" height="{h:.0f}" font-family="Inter, Arial, sans-serif">']
+    def side(p, q, key):
+        c = colors.get(key, "#1d2433")
+        o.append(f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{q[0]:.1f}" y2="{q[1]:.1f}" stroke="{c}" stroke-width="{5 if key in colors else 3}" stroke-linecap="round"/>')
+    side(R, B, 'base'); side(R, T, 'height'); side(B, T, 'hyp')
+    q = 14 if not flip else -14
+    o.append(f'<path d="M{R[0]+q:.1f} {R[1]:.1f} V{R[1]-14:.1f} H{R[0]:.1f}" fill="none" stroke="#1d2433" stroke-width="2"/>')
+    def lab(x, y, t, c, anc="middle"):
+        o.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{font+2}" font-weight="800" fill="{c}" text-anchor="{anc}" paint-order="stroke" stroke="#fff" stroke-width="4">{t}</text>')
+    if 'base' in labels: lab((R[0] + B[0]) / 2, R[1] + font + 10, labels['base'], colors.get('base', '#1d2433'))
+    if 'height' in labels:
+        lab(R[0] + (-10 if not flip else 10), (R[1] + T[1]) / 2 + 5, labels['height'], colors.get('height', '#1d2433'), "end" if not flip else "start")
+    if 'hyp' in labels:
+        mx, my = (B[0] + T[0]) / 2, (B[1] + T[1]) / 2
+        lab(mx + (12 if not flip else -12), my - 8, labels['hyp'], colors.get('hyp', '#1d2433'), "start" if not flip else "end")
+    if angle:
+        where, t = angle
+        import math
+        P, Q1, Q2 = (B, R, T) if where == 'base' else (T, R, B)
+        a1 = math.atan2(Q1[1] - P[1], Q1[0] - P[0]); a2 = math.atan2(Q2[1] - P[1], Q2[0] - P[0])
+        r = 34
+        x1, y1 = P[0] + r * math.cos(a1), P[1] + r * math.sin(a1); x2, y2 = P[0] + r * math.cos(a2), P[1] + r * math.sin(a2)
+        sweep = 1 if ((a2 - a1) % (2 * math.pi)) < math.pi else 0
+        o.append(f'<path d="M{x1:.1f} {y1:.1f} A{r} {r} 0 0 {sweep} {x2:.1f} {y2:.1f}" fill="none" stroke="#E65100" stroke-width="3"/>')
+        am = (a1 + a2) / 2 if abs(a1 - a2) < math.pi else (a1 + a2) / 2 + math.pi
+        lab(P[0] + (r + 26) * math.cos(am), P[1] + (r + 26) * math.sin(am) + 6, t, "#E65100")
+    if names:
+        for (P, n, dx, dy) in [(R, names[0], -16 if not flip else 16, 18), (B, names[1], 16 if not flip else -16, 18), (T, names[2], 0, -10)]:
+            if n: lab(P[0] + dx, P[1] + dy, n, "#555")
+    o.append(extra + '</svg>')
+    return "".join(o)

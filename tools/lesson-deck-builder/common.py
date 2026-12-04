@@ -6,7 +6,7 @@ def title_slide(D, num, name, objective, flow, bigq):
     s = D.prs.slides.add_slide(D.blank); s._anims = []; s._timers = []
     D.box(s, 0, 0, 13.333, 0.35, fill="7030A0", shape=MSO_SHAPE.RECTANGLE)
     D.box(s, 0, 7.15, 13.333, 0.35, fill="7030A0", shape=MSO_SHAPE.RECTANGLE)
-    D.text(s, 0.6, 0.6, 3.2, 0.5, "**Grade 9 · Algebra 1 · Unit 4**", size=16, color="FFFFFF", fill="002060", align="c", anchor="m", shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    D.text(s, 0.6, 0.6, 4.0, 0.5, f"**{getattr(D, 'course_tag', 'Grade 9 · Algebra 1 · Unit 4')}**", size=16, color="FFFFFF", fill="002060", align="c", anchor="m", shape=MSO_SHAPE.ROUNDED_RECTANGLE)
     D.text(s, 0.6, 1.25, 12.1, 1.1, f"**{num}  {name}**", size=50, color="C00000")
     D.text(s, 0.6, 2.35, 12.1, 0.7, objective, size=24, color="002060")
     # flow boxes
