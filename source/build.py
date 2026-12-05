@@ -167,6 +167,10 @@ jp=landing(open(S+'/join.html').read()).replace('/*@@GRADES@@*/',grades,1).repla
 jp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Join your class on Omega with the code from your teacher').replace('<meta name="apple-mobile-web-app-title" content="Omega">','<meta name="apple-mobile-web-app-title" content="Omega">')+jp+'</html>\n'
 open(OUT+'/join.html','w').write(csp(jp, GS, None, "strict-origin-when-cross-origin"))
 print('worksheets:',len([f for f in os.listdir(S+'/worksheets') if f.endswith('.html')]))
+# ---- Future Ready (world news, problems, career paths with free courses): future.html + its poster/video in assets/future/
+os.makedirs(OUT+'/assets/future',exist_ok=True)
+for f in os.listdir(S+'/media/future'): shutil.copyfile(S+'/media/future/'+f, OUT+'/assets/future/'+f)
+open(OUT+'/future.html','w').write(csp(open(S+'/future.html').read(), "", None, "strict-origin-when-cross-origin"))
 adm=open(S+'/admin.html').read()
 open(OUT+'/admin.html','w').write(csp(adm, GS, None, "no-referrer"))   # private usage dashboard (needs the admin key)
 r=open(OUT+'/README.md').read()
