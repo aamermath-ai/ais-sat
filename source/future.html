@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Future Ready on Omega: what happened in the world, the big problems ahead, and a step-by-step career path with free courses and projects.">
+<meta name="theme-color" content="#05060B">
+<meta name="author" content="Aamer Bashir">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Future Ready · Omega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#05060B;--s1:#0C1020;--s2:#121833;--line:rgba(170,190,255,.14);--ink:#F2F5FF;--ink2:#B9C3DD;--muted:#8A95B4;--mint:#3FE6C1;--vio:#8C8DFF;--gold:#FFD27A;--red:#FF5A6A;--blue:#5DB4FF;--f-d:"Unbounded",Inter,system-ui,sans-serif;--f-u:Inter,system-ui,-apple-system,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(60% 40% at 15% 0%,rgba(63,230,193,.10),transparent 70%),radial-gradient(50% 40% at 100% 10%,rgba(140,141,255,.12),transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 var(--f-u);-webkit-font-smoothing:antialiased}
+a{color:var(--mint)}
+img,video{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,6,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 1.05rem var(--f-d);letter-spacing:-.02em}
+.brand img{width:32px;height:32px;border-radius:9px}
+nav.jump{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.jump a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:600;padding:8px 12px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+nav.jump a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+section{padding:64px 0 24px}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.08;font-weight:700;margin:10px 0 12px}
+h3{font-size:1.2rem;line-height:1.2;font-weight:600}
+p.lead{font-size:clamp(1.05rem,1.8vw,1.3rem);color:var(--ink2);max-width:62ch;margin:14px 0 0}
+.sub{color:var(--ink2);max-width:70ch;margin:0 0 26px}
+.red{color:var(--red)}.mint{color:var(--mint)}.gold{color:var(--gold)}.vio{color:var(--vio)}
+.hero{padding:72px 0 30px}
+.live{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,90,106,.12);border:1px solid rgba(255,90,106,.4);color:#FF8A96;font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:10px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--s1);border:1px solid var(--line);border-radius:22px;padding:22px}
+.vid{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vid video{width:100%;aspect-ratio:16/9;background:#000}
+.cap{font-size:.85rem;color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.fact b{display:block;font:700 1.9rem/1.1 var(--f-d);letter-spacing:-.03em}
+.fact span{color:var(--ink2);font-size:.92rem}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.story .n{font:800 2.2rem var(--f-d);color:var(--vio);line-height:1}
+.story p{color:var(--ink2);margin:8px 0 0}
+.lock{border-left:0}
+/* problems */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink2);font:600 .9rem var(--f-u);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:#05060B;border-color:var(--ink)}
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.prob{display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.prob::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--mint))}
+.ptop{display:flex;align-items:flex-start;gap:14px}
+.pico{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05);color:var(--c,var(--mint))}
+.pico svg{width:26px;height:26px}
+.when{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--c,var(--mint))}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{background:rgba(255,255,255,.035);border-radius:14px;padding:12px 14px}
+.box small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.box p{margin:0;font-size:.94rem;color:var(--ink)}
+.jobs{display:flex;flex-wrap:wrap;gap:6px}
+.jobs span{font-size:.82rem;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink)}
+ul.courses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.courses a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(93,180,255,.07);border:1px solid rgba(93,180,255,.18);color:var(--ink);text-decoration:none;font-weight:600;font-size:.94rem;min-height:44px}
+ul.courses a:hover{background:rgba(93,180,255,.15)}
+.tag{flex:none;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(63,230,193,.14);color:var(--mint)}
+.tag.paid{background:rgba(255,210,122,.14);color:var(--gold)}
+.proj{border:1px dashed rgba(255,210,122,.35);background:rgba(255,210,122,.05)}
+/* pathways */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink2);font:700 .95rem var(--f-u);cursor:pointer}
+.tab[aria-selected="true"]{background:linear-gradient(135deg,rgba(63,230,193,.22),rgba(140,141,255,.22));color:var(--ink);border-color:rgba(140,141,255,.5)}
+.path{position:relative;display:flex;flex-direction:column;gap:16px;padding-left:34px}
+.path::before{content:"";position:absolute;left:12px;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(var(--mint),var(--vio),var(--gold))}
+.stage{position:relative}
+.stage::before{content:"";position:absolute;left:-30px;top:24px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--mint)}
+.stage h3 span{display:inline-block;font:800 .72rem var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-right:8px;vertical-align:middle}
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pintro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}
+.st{background:#13284A;border-radius:18px;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.st b{font:800 2rem var(--f-d);color:var(--blue);line-height:1}
+.st h3{font-size:1rem}
+.st p{margin:0;font-size:.88rem;color:var(--ink2)}
+.st.last{background:var(--gold);color:#120C00}.st.last b{color:#120C00}.st.last p{color:#3A2A00}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table.dd{width:100%;border-collapse:collapse;font-size:.95rem}
+.dd th,.dd td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.dd th{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.035);cursor:pointer;min-height:44px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--mint);flex:none}
+.meter{height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--vio));transition:width .4s}
+.dl{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--s2)}
+.btn.pri{background:linear-gradient(135deg,var(--mint),var(--vio));color:#05060B;border:0}
+.posters{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.posters img{border-radius:16px;border:1px solid var(--line)}
+footer{padding:40px 0 60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:50px}
+footer a{color:var(--ink2)}
+@media (max-width:900px){.hero-grid,.probs,.two,.posters,.pintro{grid-template-columns:minmax(0,1fr)}.story,.facts,.stage-grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps .st{min-height:0!important}.row2{grid-template-columns:1fr}nav.jump{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html#home"><img src="favicon.svg" alt="">Omega</a>
+  <nav class="jump" aria-label="On this page">
+    <a href="#news">What happened</a><a href="#problems">World problems</a><a href="#paths">Career paths</a><a href="#plan">Your plan</a><a href="#tools">Downloads</a>
+  </nav>
+</div></header>
+
+<main>
+<div class="wrap">
+
+<section class="hero" id="news" aria-labelledby="h-hero">
+  <span class="live"><i></i>Breaking · December 2026</span>
+  <div class="hero-grid">
+    <div>
+      <h1 id="h-hero">Do you know <span class="red">what happened?</span></h1>
+      <p class="lead">On 5 December 2026, Anthropic and OpenAI said their newest AI models found weaknesses in some of the maths that protects the internet: your card payments, your bank app, your messages.</p>
+      <p class="lead"><b class="mint">There is no immediate danger to you.</b> But the whole world is now changing its digital “locks”. And it shows something bigger: <b>AI can now do work that only top experts could do.</b> That changes the jobs you will apply for.</p>
+      <div class="dl" style="margin-top:22px"><a class="btn pri" href="#paths">Find my career path →</a><a class="btn" href="#problems">See the world’s big problems</a></div>
+    </div>
+    <div>
+      <div class="vid"><video controls preload="metadata" playsinline poster="assets/future/locks-poster.png" src="assets/future/future-video.mp4" aria-label="44-second video: AI, the news and your future job"></video></div>
+      <p class="cap">Watch: AI, the news &amp; your future job (44 seconds, no sound)</p>
+    </div>
+  </div>
+  <div class="story" style="margin-top:34px">
+    <div class="card"><div class="n">1</div><h3>Imagine a lock</h3><p>Every house in the city uses the same lock. For decades, experts said it could not be picked.</p></div>
+    <div class="card"><div class="n">2</div><h3>A machine finds a flaw</h3><p>A new machine studies the design and spots a weakness that humans missed. Nobody has broken in.</p></div>
+    <div class="card"><div class="n">3</div><h3>Everyone changes locks</h3><p>Banks and apps can upgrade overnight. Systems where nobody is in charge, like Bitcoin, are much slower.</p></div>
+  </div>
+  <div class="facts">
+    <div class="card fact"><b class="mint">170M</b><span>new jobs expected worldwide by 2030 (WEF)</span></div>
+    <div class="card fact"><b class="red">92M</b><span>jobs expected to disappear by 2030 (WEF)</span></div>
+    <div class="card fact"><b class="gold">59%</b><span>of UAE job ads ask for communication, the #1 skill</span></div>
+  </div>
+</section>
+
+<section id="problems" aria-labelledby="h-prob">
+  <span class="k">Problems = opportunities</span>
+  <h2 id="h-prob">The world’s big problems, now and next</h2>
+  <p class="sub">Every big problem needs people to solve it. Find a problem you care about, and you have found a career. Each card shows the problem, the solution, the jobs, free courses to start today and a project you can do at school.</p>
+  <div class="filters" role="group" aria-label="Show problems for">
+    <button class="chip" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" data-f="tech" aria-pressed="false">Technology</button>
+    <button class="chip" data-f="planet" aria-pressed="false">Planet</button>
+    <button class="chip" data-f="people" aria-pressed="false">People &amp; society</button>
+  </div>
+  <div class="probs" id="probs"></div>
+</section>
+
+<section id="paths" aria-labelledby="h-path">
+  <span class="k">Step by step</span>
+  <h2 id="h-path">Your full career path, from Grade 8 to your first job</h2>
+  <p class="sub">Choose a pathway. Each one shows what to do in each stage of school, the free courses to take, the projects to build, the university degrees and the jobs at the end.</p>
+  <div class="tabs" role="tablist" aria-label="Career pathways" id="tabs"></div>
+  <div id="pathview" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section id="plan" aria-labelledby="h-plan">
+  <span class="k">Strategy</span>
+  <h2 id="h-plan">Your 5-step plan for a changing world</h2>
+  <p class="sub">Whatever path you choose, these five steps work for everyone. Climb one step at a time.</p>
+  <div class="steps">
+    <div class="st" style="min-height:190px"><b>1</b><h3>Stay informed</h3><p>10 minutes of trusted tech news a week. Ask: “How could this change jobs?”</p></div>
+    <div class="st" style="min-height:220px"><b>2</b><h3>Master the basics</h3><p>Maths, reading and writing. AI gives answers fast; you need logic to know if they are right.</p></div>
+    <div class="st" style="min-height:250px"><b>3</b><h3>Use AI wisely</h3><p>A study partner, not a copy machine. Ask it to explain, quiz you and give hints.</p></div>
+    <div class="st" style="min-height:280px"><b>4</b><h3>Build human skills</h3><p>Communication, teamwork, creativity and leadership. Join a club, present, lead a team.</p></div>
+    <div class="st last" style="min-height:310px"><b>5</b><h3>Build a portfolio</h3><p>Keep projects, certificates and competitions in one folder. Show what you can DO.</p></div>
+  </div>
+
+  <div class="two" style="margin-top:22px">
+    <div class="card">
+      <h3>Using AI the smart way</h3>
+      <table class="dd" style="margin-top:10px">
+        <tr><th class="mint">Do this</th><th class="red">Not this</th></tr>
+        <tr><td>“Explain this step in simpler words.”</td><td>“Do my homework.”</td></tr>
+        <tr><td>“Give me 5 practice questions.”</td><td>Copy answers you don’t understand</td></tr>
+        <tr><td>“Check my answer and show where I went wrong.”</td><td>Trust every answer without checking</td></tr>
+        <tr><td>“Give me a hint, not the full answer.”</td><td>Share passwords or personal details</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>My Future Ready checklist</h3>
+      <p class="cap" style="margin:4px 0 0">Tick what you have done. It is saved on this device only.</p>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <p class="cap" id="meter-t" style="margin:0 0 10px">0 of 8 done</p>
+      <ul class="check" id="check"></ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Protect yourself online (the news, in your life)</h3>
+    <div class="story" style="margin-top:12px">
+      <div><b class="mint">Update</b><p>Keep your phone and apps updated. Updates carry the new, stronger locks.</p></div>
+      <div><b class="mint">Strong passwords</b><p>Long and different for every account. Never share them, even with friends.</p></div>
+      <div><b class="mint">Two-factor login</b><p>Turn it on, so a stolen password alone is not enough.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tools" aria-labelledby="h-tools">
+  <span class="k">For students and teachers</span>
+  <h2 id="h-tools">Posters to download and share</h2>
+  <p class="sub">Use them in class, on Teams or on your wall.</p>
+  <div class="posters">
+    <figure style="margin:0"><img src="assets/future/mind-map.png" alt="Mind map poster: AI, the news and your future job, with jobs growing and shrinking, top UAE skills and a 5-step plan" loading="lazy"><figcaption class="cap"><a href="assets/future/mind-map.png" download>Download the mind-map poster</a></figcaption></figure>
+    <figure style="margin:0"><img src="assets/future/locks-poster.png" alt="Poster: AI found cracks in the locks of the internet, and the threat begins" loading="lazy"><figcaption class="cap"><a href="assets/future/locks-poster.png" download>Download the “locks” poster</a></figcaption></figure>
+  </div>
+  <p class="cap" style="margin-top:18px">Sources: World Economic Forum, Future of Jobs Report 2025; UAE Skills Index of 4,706 job listings; Khaleej Times (September 2026); Anthropic and OpenAI joint statement (5 December 2026). Courses marked <span class="tag">Free</span> can be studied free of charge; <span class="tag paid">Paid</span> means a fee for the course or its certificate. Always check with a parent before signing up to a website.</p>
+</section>
+
+</div>
+</main>
+<footer><div class="wrap">Future Ready on Omega · Made by Mr Aamer, Mathematics Department, American International School · <a href="index.html#home">Back to Omega home</a></div></footer>
+
+<script>
+(function(){
+const I={
+ ai:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg>',
+ heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/></svg>',
+ news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg>',
+ coin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg>',
+ plane:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18M8 16v-5M13 16V8M18 16v-9"/></svg>'
+};
+const C=(n,u,paid)=>({n,u,paid:!!paid});
+const P=[
+ {f:"tech",c:"var(--vio)",i:"ai",t:"AI is changing every job",now:"AI now writes, codes and finds problems experts missed.",next:"By 2030, most office jobs will be done with AI as a helper.",sol:"People who can build, check and guide AI, and use it safely and fairly.",jobs:["AI engineer","Data scientist","AI ethics specialist","Prompt and automation specialist","Robotics engineer"],
+  co:[C("Elements of AI (University of Helsinki)","https://www.elementsofai.com/"),C("CS50’s Introduction to AI with Python (Harvard)","https://cs50.harvard.edu/ai/"),C("AI For Everyone (DeepLearning.AI, audit free)","https://www.coursera.org/learn/ai-for-everyone"),C("Google AI Essentials (certificate)","https://grow.google/ai-essentials/",1)],
+  pr:"Train your own image classifier with Teachable Machine, for example one that sorts recycling. Test it and write down where it makes mistakes.",prl:"https://teachablemachine.withgoogle.com/"},
+ {f:"tech",c:"var(--red)",i:"lock",t:"Cyber attacks and broken encryption",now:"AI found weaknesses in some internet encryption (Dec 2026).",next:"Every bank, school and government must move to post-quantum encryption.",sol:"Cyber defenders who protect systems and build new, stronger locks.",jobs:["Cybersecurity analyst","Cryptographer","Ethical hacker","Security engineer","Digital forensics"],
+  co:[C("Introduction to Cybersecurity (Cisco NetAcad)","https://www.netacad.com/courses/introduction-to-cybersecurity"),C("picoCTF: free hacking games for students (Carnegie Mellon)","https://picoctf.org/"),C("Computers and the Internet (Khan Academy)","https://www.khanacademy.org/computing/computers-and-internet")],
+  pr:"Code a Caesar cipher in Python, then write a second program that breaks it by trying every key. Explain why modern locks need much bigger numbers."},
+ {f:"planet",c:"var(--mint)",i:"sun",t:"Climate change and clean energy",now:"Hotter summers, rising energy use and pressure to cut emissions.",next:"Huge growth in solar, batteries, electric transport and green buildings.",sol:"Engineers and planners who make energy clean, cheap and reliable.",jobs:["Renewable energy engineer","Environmental engineer","EV and battery specialist","Sustainability analyst","Urban planner"],
+  co:[C("UN CC:Learn climate courses (United Nations)","https://unccelearn.org/"),C("SDG Academy courses (UN Sustainable Development Solutions Network)","https://sdgacademy.org/"),C("Physics (Khan Academy)","https://www.khanacademy.org/science/physics")],
+  pr:"Do an energy audit of your classroom: count lights, AC units and devices, estimate kWh per day with a spreadsheet, and propose 3 savings."},
+ {f:"planet",c:"var(--blue)",i:"drop",t:"Water and food security",now:"The UAE imports most of its food and makes most of its water from the sea.",next:"Vertical farms, smart irrigation and lab-grown food will grow fast.",sol:"Scientists and engineers who grow more food with less water.",jobs:["Agri-tech engineer","Food scientist","Water engineer","Biotechnologist","Supply chain analyst"],
+  co:[C("FAO eLearning Academy (UN Food and Agriculture Organization)","https://elearning.fao.org/"),C("Biology (Khan Academy)","https://www.khanacademy.org/science/biology"),C("Statistics and probability (Khan Academy)","https://www.khanacademy.org/math/statistics-probability")],
+  pr:"Build a small hydroponic grow box. Measure plant height every 3 days, graph the growth and find the rate of change."},
+ {f:"people",c:"#FF8FB1",i:"heart",t:"Health and ageing populations",now:"People live longer and need more care; doctors use AI to read scans.",next:"Care jobs are among the fastest-growing jobs to 2030 (WEF).",sol:"Health workers who combine human care with new technology.",jobs:["Nurse","Doctor","Biomedical engineer","Health data analyst","Psychologist"],
+  co:[C("Health and medicine (Khan Academy)","https://www.khanacademy.org/science/health-and-medicine"),C("Introduction to Psychology (Yale, audit free)","https://www.coursera.org/learn/introduction-psychology"),C("Biology (Khan Academy)","https://www.khanacademy.org/science/biology")],
+  pr:"Run a class survey on sleep and screen time. Make charts, find the mean and median, and present 3 healthy tips based on your data."},
+ {f:"people",c:"var(--gold)",i:"news",t:"Fake news and misinformation",now:"AI can make fake photos, voices and videos in seconds.",next:"Checking what is true will be a key skill in every job.",sol:"People who find the truth and explain it clearly.",jobs:["Journalist","Fact-checker","Content creator","Communications specialist","Lawyer"],
+  co:[C("Checkology news literacy lessons (News Literacy Project)","https://checkology.org/"),C("TED-Ed lessons","https://ed.ted.com/"),C("Learning How to Learn (Coursera, audit free)","https://www.coursera.org/learn/learning-how-to-learn")],
+  pr:"Start a class “fact-check desk”: each week, check one viral claim, list your sources and post the verdict on Teams."},
+ {f:"people",c:"#7CF29A",i:"coin",t:"Money, prices and a changing economy",now:"Prices rise, payments go digital and crypto is risky.",next:"Fintech, digital banking and new businesses will need smart money skills.",sol:"People who understand money, risk and building businesses.",jobs:["Financial analyst","Fintech developer","Accountant","Entrepreneur","Economist"],
+  co:[C("Personal finance (Khan Academy)","https://www.khanacademy.org/college-careers-more/personal-finance"),C("Economics (Khan Academy)","https://www.khanacademy.org/economics-finance-domain"),C("IBM SkillsBuild (free digital and business courses)","https://skillsbuild.org/")],
+  pr:"Plan a mini-business for a school market: costs, price, break-even point and profit in a spreadsheet. Then run it for one day."},
+ {f:"tech",c:"#9AD0FF",i:"plane",t:"Aviation and space",now:"The UAE flies to Mars and runs some of the world’s busiest airports.",next:"Cleaner aircraft, drones and space missions need new engineers.",sol:"Engineers and pilots who make flying cleaner, safer and smarter.",jobs:["Aerospace engineer","Pilot","Drone engineer","Air traffic controller","Space scientist"],
+  co:[C("NASA learning resources for students","https://www.nasa.gov/learning-resources/"),C("NASA Space Apps Challenge","https://www.spaceappschallenge.org/"),C("Physics (Khan Academy)","https://www.khanacademy.org/science/physics")],
+  pr:"With the Aviation Club, design 3 paper or balsa gliders. Measure flight distance 5 times each and use the data to pick the best wing shape."},
+ {f:"tech",c:"#C4A1FF",i:"chart",t:"Too much data, not enough people who understand it",now:"Every app, shop and hospital collects data.",next:"Data skills are needed in almost every job, not just tech.",sol:"People who turn numbers into good decisions.",jobs:["Data analyst","Business analyst","Statistician","Sports analyst","Market researcher"],
+  co:[C("Kaggle Learn: Python, data and machine learning","https://www.kaggle.com/learn"),C("Statistics and probability (Khan Academy)","https://www.khanacademy.org/math/statistics-probability"),C("freeCodeCamp: Data Analysis with Python","https://www.freecodecamp.org/learn/data-analysis-with-python/")],
+  pr:"Collect your class’s favourite sports, subjects or apps. Clean the data, make 3 charts and write one surprising finding."},
+ {f:"people",c:"#FFB86B",i:"news",t:"Skills go out of date fast",now:"Nearly 40% of core job skills are expected to change by 2030 (WEF).",next:"Everyone will keep learning through their whole career, and teachers and trainers will be in demand.",sol:"Lifelong learners, and teachers and trainers who help others learn.",jobs:["Teacher","Corporate trainer","Learning designer","Education technologist","Career coach"],
+  co:[C("Learning How to Learn (Coursera, audit free)","https://www.coursera.org/learn/learning-how-to-learn"),C("Microsoft Learn (free tech courses)","https://learn.microsoft.com/en-us/training/"),C("TED-Ed lessons","https://ed.ted.com/")],
+  pr:"Teach a 5-minute mini-lesson to a younger class on something you know well. Ask them for feedback and improve it."}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const course=c=>'<li><a href="'+c.u+'" target="_blank" rel="noopener noreferrer"><span>'+esc(c.n)+'</span><span class="tag'+(c.paid?' paid">Paid':'">Free')+'</span></a></li>';
+function renderP(f){
+  document.getElementById("probs").innerHTML=P.filter(p=>f==="all"||p.f===f).map(p=>
+  '<article class="card prob" style="--c:'+p.c+'"><div class="ptop"><div class="pico" aria-hidden="true">'+I[p.i]+'</div><div><span class="when">The problem</span><h3>'+esc(p.t)+'</h3></div></div>'+
+  '<div class="row2"><div class="box"><small>Now</small><p>'+esc(p.now)+'</p></div><div class="box"><small>Coming years</small><p>'+esc(p.next)+'</p></div></div>'+
+  '<div class="box"><small>The solution</small><p>'+esc(p.sol)+'</p></div>'+
+  '<div><small class="when" style="color:var(--muted)">Jobs that solve it</small><div class="jobs" style="margin-top:6px">'+p.jobs.map(j=>'<span>'+esc(j)+'</span>').join("")+'</div></div>'+
+  '<div><small class="when" style="color:var(--muted)">Start learning</small><ul class="courses" style="margin-top:6px">'+p.co.map(course).join("")+'</ul></div>'+
+  '<div class="box proj"><small style="color:var(--gold)">School project</small><p>'+esc(p.pr)+(p.prl?' <a href="'+p.prl+'" target="_blank" rel="noopener noreferrer">Open the tool</a>':'')+'</p></div></article>').join("");
+}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));renderP(b.dataset.f);}));
+renderP("all");
+
+const UNI={ku:C("Khalifa University","https://www.ku.ac.ae/"),uaeu:C("UAE University","https://www.uaeu.ac.ae/"),aus:C("American University of Sharjah","https://www.aus.edu/"),nyu:C("NYU Abu Dhabi","https://nyuad.nyu.edu/"),eau:C("Emirates Aviation University","https://www.eau.ac.ae/"),mbz:C("MBZUAI (AI master’s and PhD)","https://mbzuai.ac.ae/")};
+const PW=[
+ {id:"ai",n:"AI & Data",why:"AI and big data are the fastest-growing skills to 2030 (WEF). You will build and check the tools everyone else uses.",subj:"Maths, Statistics, Computer Science, English",
+  st:[["Grade 8–9","Explore",[C("Code.org courses","https://code.org/"),C("Scratch","https://scratch.mit.edu/")],"Make a quiz game in Scratch that keeps score.","Join a coding or robotics club. Practise SAT/MAP maths on Omega."],
+      ["Grade 10","Build",[C("Elements of AI","https://www.elementsofai.com/"),C("Kaggle Learn: Intro to Programming","https://www.kaggle.com/learn")],"Train an image classifier with Teachable Machine and test where it fails.","Learn Python basics. Start your portfolio folder."],
+      ["Grade 11–12","Specialise",[C("CS50’s Introduction to Programming with Python","https://cs50.harvard.edu/python/"),C("CS50’s Introduction to AI with Python","https://cs50.harvard.edu/ai/")],"Analyse a real dataset (sport, weather or school survey) and present your findings.","Take AP Computer Science, AP Statistics and AP Calculus if offered. Enter a hackathon."],
+      ["University","Degree",[UNI.ku,UNI.nyu,UNI.mbz],"Do an internship in data or AI.","Computer Science, Data Science, Artificial Intelligence or Mathematics."],
+      ["First jobs","Work",[],"","Data analyst, junior AI engineer, machine-learning engineer, business analyst."]]},
+ {id:"cyber",n:"Cybersecurity",why:"This week’s news shows it: every system must get new digital locks. Cyber defenders are needed everywhere.",subj:"Maths, Computer Science, Physics",
+  st:[["Grade 8–9","Explore",[C("Computers and the Internet (Khan Academy)","https://www.khanacademy.org/computing/computers-and-internet"),C("Code.org","https://code.org/")],"Make a poster on how to build a strong password, with the maths of how long it takes to guess.","Learn how the internet works. Turn on two-factor login on your accounts."],
+      ["Grade 10","Build",[C("Introduction to Cybersecurity (Cisco)","https://www.netacad.com/courses/introduction-to-cybersecurity"),C("picoCTF","https://picoctf.org/")],"Code a Caesar cipher in Python and a program that breaks it.","Play picoCTF practice challenges with friends."],
+      ["Grade 11–12","Specialise",[C("CS50’s Introduction to Cybersecurity (Harvard)","https://cs50.harvard.edu/cybersecurity/"),C("CS50x: Introduction to Computer Science","https://cs50.harvard.edu/x/")],"Build a password-strength checker web page.","Take AP Computer Science. Enter picoCTF or a school cyber competition."],
+      ["University","Degree",[UNI.ku,UNI.aus,UNI.uaeu],"Earn an entry security certificate in your first year.","Cybersecurity, Computer Engineering, Computer Science or Mathematics (cryptography)."],
+      ["First jobs","Work",[],"","Security analyst, penetration tester, cryptography engineer, network security engineer."]]},
+ {id:"green",n:"Green Energy",why:"Climate change drives demand for renewable energy and environmental engineers, among the fastest-growing jobs (WEF).",subj:"Maths, Physics, Chemistry, Geography",
+  st:[["Grade 8–9","Explore",[C("UN CC:Learn","https://unccelearn.org/"),C("Physics (Khan Academy)","https://www.khanacademy.org/science/physics")],"Build a solar oven and record the temperature every 5 minutes.","Join the eco club. Learn rates, graphs and percentages well."],
+      ["Grade 10","Build",[C("SDG Academy","https://sdgacademy.org/"),C("Chemistry (Khan Academy)","https://www.khanacademy.org/science/chemistry")],"Do an energy audit of your classroom with a spreadsheet and propose 3 savings.","Read about the UAE’s clean energy projects."],
+      ["Grade 11–12","Specialise",[C("Physics (Khan Academy)","https://www.khanacademy.org/science/physics"),C("Statistics and probability (Khan Academy)","https://www.khanacademy.org/math/statistics-probability")],"Model the payback time of solar panels for a villa.","Take AP Physics, AP Environmental Science and AP Calculus if offered."],
+      ["University","Degree",[UNI.ku,UNI.uaeu,UNI.aus],"Intern with an energy or utilities company.","Mechanical, Electrical, Chemical or Environmental Engineering."],
+      ["First jobs","Work",[],"","Renewable energy engineer, sustainability analyst, EV and battery engineer, environmental consultant."]]},
+ {id:"health",n:"Health & Care",why:"Care jobs such as nurses, social workers and counsellors grow strongly to 2030 (WEF), and AI makes health work smarter.",subj:"Biology, Chemistry, Maths, Psychology",
+  st:[["Grade 8–9","Explore",[C("Health and medicine (Khan Academy)","https://www.khanacademy.org/science/health-and-medicine"),C("Biology (Khan Academy)","https://www.khanacademy.org/science/biology")],"Run a class survey on sleep and screen time and present the results.","Learn first aid. Volunteer to help others."],
+      ["Grade 10","Build",[C("Introduction to Psychology (Yale)","https://www.coursera.org/learn/introduction-psychology"),C("Chemistry (Khan Academy)","https://www.khanacademy.org/science/chemistry")],"Make a healthy-habits campaign with data and posters for younger students.","Shadow a health worker if possible."],
+      ["Grade 11–12","Specialise",[C("Biology (Khan Academy)","https://www.khanacademy.org/science/biology"),C("Statistics and probability (Khan Academy)","https://www.khanacademy.org/math/statistics-probability")],"Research a health problem in the UAE and present solutions.","Take AP Biology, AP Chemistry and AP Statistics if offered."],
+      ["University","Degree",[UNI.uaeu,UNI.ku,UNI.nyu],"Volunteer in a hospital or clinic.","Medicine, Nursing, Pharmacy, Biomedical Engineering or Psychology."],
+      ["First jobs","Work",[],"","Nurse, doctor (after training), biomedical engineer, health data analyst, therapist."]]},
+ {id:"air",n:"Aviation & Space",why:"The UAE is a world hub for flying and has reached Mars. New aircraft, drones and space missions need new engineers and pilots.",subj:"Maths, Physics, Computer Science",
+  st:[["Grade 8–9","Explore",[C("NASA learning resources","https://www.nasa.gov/learning-resources/"),C("Physics (Khan Academy)","https://www.khanacademy.org/science/physics")],"Design 3 gliders, measure each flight 5 times and pick the best wing.","Join the Aviation Club. Learn speed, distance and time well."],
+      ["Grade 10","Build",[C("NASA Space Apps Challenge","https://www.spaceappschallenge.org/"),C("Scratch or Code.org","https://code.org/")],"Code a simple flight simulator or rocket launch in Scratch.","Visit an air show or aviation museum."],
+      ["Grade 11–12","Specialise",[C("Physics (Khan Academy)","https://www.khanacademy.org/science/physics"),C("CS50x","https://cs50.harvard.edu/x/")],"Build and test a model rocket or drone with a team.","Take AP Physics and AP Calculus if offered. Enter NASA Space Apps."],
+      ["University","Degree",[UNI.eau,UNI.ku,UNI.aus],"Apply for airline cadet or engineering internship programmes.","Aerospace or Mechanical Engineering, Aviation Management, or pilot training."],
+      ["First jobs","Work",[],"","Aerospace engineer, pilot, drone engineer, air traffic controller, space scientist."]]},
+ {id:"biz",n:"Business & Finance",why:"Every new idea needs someone to fund it, plan it and sell it. Digital money and fintech are growing fast.",subj:"Maths, Business, Economics, English",
+  st:[["Grade 8–9","Explore",[C("Personal finance (Khan Academy)","https://www.khanacademy.org/college-careers-more/personal-finance"),C("Economics (Khan Academy)","https://www.khanacademy.org/economics-finance-domain")],"Make a monthly budget and savings plan in a spreadsheet.","Learn percentages, ratios and interest well."],
+      ["Grade 10","Build",[C("IBM SkillsBuild","https://skillsbuild.org/"),C("Statistics and probability (Khan Academy)","https://www.khanacademy.org/math/statistics-probability")],"Plan a mini-business: costs, price, break-even and profit.","Enter a school enterprise fair or young entrepreneur challenge."],
+      ["Grade 11–12","Specialise",[C("Economics (Khan Academy)","https://www.khanacademy.org/economics-finance-domain"),C("AI For Everyone (audit free)","https://www.coursera.org/learn/ai-for-everyone")],"Run your mini-business for real and report the results.","Take AP Economics, AP Statistics and AP Calculus if offered."],
+      ["University","Degree",[UNI.aus,UNI.nyu,UNI.uaeu],"Intern in a bank, fintech or start-up.","Finance, Economics, Business, Accounting or Fintech."],
+      ["First jobs","Work",[],"","Financial analyst, accountant, fintech product associate, entrepreneur, economist."]]}
+];
+const tabs=document.getElementById("tabs"),view=document.getElementById("pathview");
+tabs.innerHTML=PW.map((p,i)=>'<button class="tab" role="tab" id="t-'+p.id+'" aria-selected="'+(i===0)+'" aria-controls="pathview" data-id="'+p.id+'">'+esc(p.n)+'</button>').join("");
+function renderW(id){
+  const p=PW.find(x=>x.id===id);
+  view.setAttribute("aria-labelledby","t-"+id);
+  view.innerHTML='<div class="pintro"><div class="card"><span class="k">Why this path</span><p style="margin:8px 0 0;font-size:1.05rem">'+esc(p.why)+'</p></div><div class="card"><span class="k">Key school subjects</span><p style="margin:8px 0 0;font-size:1.05rem">'+esc(p.subj)+'</p></div></div><div class="path">'+
+  p.st.map(s=>'<div class="stage card"><h3><span>'+esc(s[0])+'</span>'+esc(s[1])+'</h3><div class="stage-grid">'+
+   (s[2].length?'<div><small class="when" style="color:var(--muted)">'+(s[0]==="University"?"UAE universities":"Courses")+'</small><ul class="courses" style="margin-top:6px">'+s[2].map(c=>course(c).replace(/<span class="tag[^>]*>(Free|Paid)<\/span>/,s[0]==="University"?'<span class="tag">Visit</span>':'$&')).join("")+'</ul></div>':'')+
+   (s[3]?'<div class="box proj"><small style="color:var(--gold)">'+(s[0]==="University"?"Experience":"Project")+'</small><p>'+esc(s[3])+'</p></div>':'')+
+   '<div class="box"><small>'+(s[0]==="University"?"Degrees":s[0]==="First jobs"?"Jobs":"Also do")+'</small><p>'+esc(s[4])+'</p></div></div></div>').join("")+'</div>';
+}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b?"true":"false"));renderW(b.dataset.id);});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const t=[...tabs.querySelectorAll(".tab")],i=t.indexOf(document.activeElement);if(i<0)return;const n=t[(i+(e.key==="ArrowRight"?1:-1)+t.length)%t.length];n.focus();n.click();});
+renderW(PW[0].id);
+
+const CK=["I read one tech news story this week","I can explain what happened to internet encryption","I chose a world problem I care about","I picked a career pathway to explore","I started one free course from this page","I started a school project from this page","I created my portfolio folder","I turned on two-factor login on my accounts"];
+let done={};try{done=JSON.parse(localStorage.getItem("omega-future-check")||"{}")||{};}catch(e){done={};}
+const ul=document.getElementById("check");
+ul.innerHTML=CK.map((t,i)=>'<li><label><input type="checkbox" data-i="'+i+'"'+(done[i]?" checked":"")+'><span>'+esc(t)+'</span></label></li>').join("");
+function meter(){const n=Object.values(done).filter(Boolean).length;document.getElementById("meter").style.width=(n/CK.length*100)+"%";document.getElementById("meter-t").textContent=n+" of "+CK.length+" done"+(n===CK.length?" · You are Future Ready!":"");}
+ul.addEventListener("change",e=>{const i=e.target.dataset.i;if(i==null)return;done[i]=e.target.checked;try{localStorage.setItem("omega-future-check",JSON.stringify(done));}catch(err){}meter();});
+meter();
+})();
+</script>
+</body>
+</html>

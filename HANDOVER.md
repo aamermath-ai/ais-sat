@@ -10,6 +10,12 @@ A free Digital SAT practice website for students of the American International S
 
 ---
 
+## Future Ready page (future.html)
+
+- **What it is:** a student page on world news, the big problems ahead, and step-by-step career paths with free courses, projects and UAE universities.
+- **How students reach it:** a "Do you know what happened?" pop-up on the home screen (shown once a day per device) and a red **Future Ready** band under the Worksheets, SAT and ACT cards.
+- **Editing:** the page is `source/future.html` (problems in the `P` list, pathways in `PW`). Its poster and video are in `source/media/future/`. Rebuild with `python3 source/build.py`.
+
 ## Worksheet builder (contributors)
 
 - **Giving someone access:**
