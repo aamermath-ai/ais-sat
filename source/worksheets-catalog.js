@@ -23,7 +23,11 @@ const GRADES=[
         {code:"4.2",ws:"g9-algebra-4-2-ell",title:"Linear Functions – ELL",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-2-ell.html"},
         {code:"4.2",ws:"g9-algebra-4-2-b",title:"Linear Functions – Group B: Practice",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-2-group-b-practice.html"},
         {code:"4.2",ws:"g9-algebra-4-2-c",title:"Linear Functions – Group C: Challenge",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-2-group-c-challenge.html"},
-        {code:"4.4",ws:"g9-algebra-4-4",title:"Linear Models and Point-Slope Form",sub:"Lesson video · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-point-slope-form.html"}]}]}]},
+        {code:"4.4",ws:"g9-algebra-4-4",title:"Linear Models and Point-Slope Form",sub:"Lesson video · 15 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-point-slope-form.html"},
+        {code:"4.4",ws:"g9-algebra-4-4-a",title:"Linear Models and Point-Slope Form – Group A: Reteach",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-group-a-reteach.html"},
+        {code:"4.4",ws:"g9-algebra-4-4-ell",title:"Linear Models and Point-Slope Form – ELL: Words and pictures",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-ell.html"},
+        {code:"4.4",ws:"g9-algebra-4-4-b",title:"Linear Models and Point-Slope Form – Group B: Practice",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-group-b-practice.html"},
+        {code:"4.4",ws:"g9-algebra-4-4-c",title:"Linear Models and Point-Slope Form – Group C: Challenge",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g9-algebra-4-4-group-c-challenge.html"}]}]}]},
   {id:"10",name:"Grade 10",course:"Geometry",terms:[
     {name:"Term 1",modules:[
       {name:"Revision",topic:"Term 1 exam revision",items:[

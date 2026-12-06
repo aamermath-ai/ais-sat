@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Linear Models and Point-Slope Form – Group B: Practice – Omega Worksheets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same system as 4.1: UAE flag colours, Lexend, stacked question cards with hints and worked steps.
+   Lesson: 4.4 Linear Models and Point-Slope Form (LO, standards F.LE.A.2, F.BF.A.1a, F.IF.B.4) */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1311);--ink:light-dark(#15191c,#eef2ef);--mut:light-dark(#56616a,#a3b0a9);
+--card:light-dark(#f4f8f5,#161e1a);--line:light-dark(#dbe4de,#2b3631);
+--green:light-dark(#00843D,#35b86f);--red:light-dark(#C8102E,#ff5d70);--soft:light-dark(#e3f3ea,#173325);
+--bad:light-dark(#fde8eb,#3a1a20);--sky:light-dark(#e8f3f9,#13212a);--blue:light-dark(#1f6fd1,#6fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.flag{display:grid;grid-template-columns:1fr 3fr;height:14px}.flag i{background:var(--red)}
+.flag b{background:linear-gradient(#00843D 0 33.3%,#fff 33.3% 66.6%,#111 66.6%)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:6px 0 12px;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;margin:0 0 4px}h3{font-size:17px;margin:0}
+.kick{color:var(--green);font-weight:600}.mut{color:var(--mut)}
+.lo{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.formula{font-size:26px;font-weight:700;color:var(--green);margin:4px 0}
+.formula small{font-size:18px;color:var(--mut);font-weight:600}
+.scene{background:var(--sky);border-radius:18px;overflow:hidden}.scene svg{display:block;width:100%;height:auto}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:14px}
+label{font-size:14px;color:var(--mut);display:block}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.meter{flex:1 1 160px;height:12px;background:var(--line);border-radius:9px;overflow:hidden}
+.meter div{height:100%;width:0;background:var(--green);transition:width .4s}
+.part{margin-top:34px}.part p{margin:4px 0 14px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.q.done{border-color:var(--green);box-shadow:inset 6px 0 0 var(--green)}
+.q svg{width:100%;height:auto;max-height:260px;display:block;margin:auto}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;font-size:15px;margin-right:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.row input{flex:1 1 140px;width:auto}
+button{font:inherit;font-size:16px;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:#fff;font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--green)}button:disabled{opacity:.55;cursor:default}.pick button.ok:disabled{opacity:1}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pick button{background:transparent;color:var(--ink);border-color:var(--line);text-align:left}
+.pick button.ok{background:var(--green);border-color:var(--green);color:#fff}.pick button.no{border-color:var(--red);color:var(--red)}
+.fb{margin-top:10px;border-radius:10px;padding:0}.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:var(--soft)}.fb.no{background:var(--bad)}
+.steps{margin:8px 0 0;padding-left:22px}.steps li{margin:2px 0}
+.tip{font-size:15px;color:var(--mut)}
+.result{background:var(--soft);border-radius:18px;padding:22px;margin-top:34px}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;color:var(--green);line-height:1}
+.sides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.sides div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
+footer{font-size:14px;color:var(--mut)}
+.calc-tip{margin-top:6px}.calc-tip a{color:var(--green);font-weight:600}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--green);font-weight:600;text-decoration:none}.back:hover{text-decoration:underline}
+.rule{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0 10px}
+.rule div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:15px}
+.rule b{color:var(--green)}
+.keys{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.keys span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.95em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 .15em}.fr span:last-child{padding:0 .15em}
+.vid{margin-top:12px}.vid summary{cursor:pointer;color:var(--green);font-weight:600;min-height:44px;display:flex;align-items:center}
+.vid video{width:100%;border-radius:12px;margin-top:6px;background:#000}
+@media(max-width:760px){.hero,.q{grid-template-columns:minmax(0,1fr)}.who,.sides{grid-template-columns:minmax(0,1fr)}.rule{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.meter div{transition:none}}
+</style>
+</head>
+<body>
+<div class="flag"><i></i><b></b></div>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <a class="back" href="../worksheets.html#grade-9">← All worksheets</a>
+    <div class="kick">Grade 9 Algebra 1 · Module 4 · Differentiated task</div>
+    <h1>4.4 Linear Models and Point-Slope Form <span style="display:block;color:var(--red)">– Group B: Practice</span></h1>
+    <p class="mut" style="margin:0">On-level practice. Try first, then use the hint. 10 questions.</p>
+    <div class="lo"><b>LO:</b> I can write a linear equation in point-slope form from a slope and a point, or from two points, and use it to model real life.<br>
+      <span class="tip">Standards: F.LE.A.2, F.BF.A.1a, F.IF.B.4 · In simple words: one slope + one point → the whole line.</span></div>
+    <div class="formula">y − y₁ = m(x − x₁) <small>(m = slope, (x₁, y₁) = a point)</small></div>
+    <div class="tip"><b>3 steps:</b> ① find m ② find a point ③ substitute, then simplify to y = mx + b.</div>
+    <div class="keys" aria-label="Keywords"><span>point-slope form</span><span>slope m</span><span>point (x₁, y₁)</span><span>rate of change</span><span>linear model</span><span>per · each · every</span></div>
+    <details class="vid"><summary>▶ Watch the lesson video (5 min) before you start</summary>
+      <video controls preload="none" playsinline src="../assets/video/4-4-point-slope-form.mp4" poster="../assets/video/4-4-point-slope-form.jpg"></video></details>
+    <div class="tip calc-tip">Need a calculator? Tap <b>Calculator</b> at the bottom right. <a href="#" data-calc-video>▶ Watch how to use it</a></div>
+    <div class="who">
+      <div><label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="First and last name"></div>
+      <div><label for="cl">Class</label><input id="cl" placeholder="e.g. 9B4"></div>
+    </div>
+  </div>
+  <div class="scene" aria-label="A grid with a green line. An orange dot marks one point (x1, y1) and the line is labelled slope m. The formula y minus y1 equals m times x minus x1 is at the top. A UAE flag flies beside the Dubai skyline.">
+    <svg viewBox="0 0 640 400" role="img"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f5"/><stop offset="1" stop-color="#f6fbfd"/></linearGradient>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C8102E"/></marker>
+        <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fd1"/></marker></defs>
+      <rect width="640" height="400" fill="url(#sk)"/><circle cx="590" cy="58" r="28" fill="#ffd34d"/>
+      <g fill="#9fb4c3"><rect x="430" y="250" width="34" height="122"/><rect x="470" y="210" width="28" height="162"/><path d="M512 372V150l12-70 12 70v222z"/><rect x="548" y="230" width="30" height="142"/><rect x="584" y="270" width="40" height="102"/></g>
+      <g transform="translate(600 120)"><rect x="-2" y="0" width="4" height="150" fill="#59636b"/><rect x="2" y="0" width="12" height="27" fill="#C8102E"/><rect x="14" y="0" width="34" height="9" fill="#00843D"/><rect x="14" y="9" width="34" height="9" fill="#fff"/><rect x="14" y="18" width="34" height="9" fill="#111"/></g>
+      <rect x="0" y="372" width="640" height="28" fill="#e9dcbc"/>
+      <line x1="70" y1="52" x2="70" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="106" y1="52" x2="106" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="142" y1="52" x2="142" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="178" y1="52" x2="178" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="214" y1="52" x2="214" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="250" y1="52" x2="250" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="286" y1="52" x2="286" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="322" y1="52" x2="322" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="358" y1="52" x2="358" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="394" y1="52" x2="394" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="340" x2="394" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="304" x2="394" y2="304" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="268" x2="394" y2="268" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="232" x2="394" y2="232" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="196" x2="394" y2="196" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="160" x2="394" y2="160" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="124" x2="394" y2="124" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="88" x2="394" y2="88" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="52" x2="394" y2="52" stroke="#15191c" stroke-opacity=".12"/><rect x="60" y="42" width="344" height="308" rx="10" fill="#fff" fill-opacity=".75"/><line x1="70" y1="52" x2="70" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="106" y1="52" x2="106" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="142" y1="52" x2="142" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="178" y1="52" x2="178" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="214" y1="52" x2="214" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="250" y1="52" x2="250" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="286" y1="52" x2="286" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="322" y1="52" x2="322" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="358" y1="52" x2="358" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="394" y1="52" x2="394" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="340" x2="394" y2="340" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="304" x2="394" y2="304" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="268" x2="394" y2="268" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="232" x2="394" y2="232" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="196" x2="394" y2="196" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="160" x2="394" y2="160" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="124" x2="394" y2="124" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="88" x2="394" y2="88" stroke="#15191c" stroke-opacity=".12"/><line x1="70" y1="52" x2="394" y2="52" stroke="#15191c" stroke-opacity=".12"/>
+      <line x1="70" y1="340" x2="394" y2="340" stroke="#15191c" stroke-width="2.5"/><line x1="70" y1="340" x2="70" y2="52" stroke="#15191c" stroke-width="2.5"/>
+      <line x1="70" y1="304" x2="376.0" y2="49.84" stroke="#00843D" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+      <circle cx="178" cy="214.0" r="10" fill="#E07B00" stroke="#fff" stroke-width="3"/>
+      <g font-family="Lexend,sans-serif" font-weight="700">
+        <text x="194" y="238.0" font-size="17" fill="#E07B00">one point (x₁, y₁)</text>
+        <text x="136" y="118" font-size="17" fill="#C8102E">slope m</text>
+        <rect x="200" y="22" width="300" height="46" rx="12" fill="#00843D"/><text x="350" y="53" text-anchor="middle" font-size="22" fill="#fff">y − y₁ = m(x − x₁)</text>
+      </g></svg>
+  </div>
+</div></header>
+
+<div class="bar"><div class="wrap"><b id="sc">Score 0 / 10</b><div class="meter"><div id="mt"></div></div><span class="tip" id="lv">Let’s start!</span></div></div>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+  <section class="part"><h2>Part A · Write and read</h2><p class="mut">Use <b>y − y₁ = m(x − x₁)</b>. Watch the signs.</p><div id="A"></div></section>
+  <section class="part"><h2>Part B · Change to y = mx + b</h2><p class="mut">Open the bracket, then move the number. Type a fraction like 1/2 if you need one.</p><div id="B"></div></section>
+  <section class="part"><h2>Part C · Two points</h2><p class="mut">Find the slope first: <span class="fr"><span>y₂ − y₁</span><span>x₂ − x₁</span></span>. Then use one point.</p><div id="C"></div></section>
+  <section class="part"><h2>Part D · Linear models</h2><p class="mut">Rate → m. “After … , …” → a point. The start is when x = 0.</p><div id="D"></div></section>
+
+  <section class="result" id="res">
+    <h2>My result</h2>
+    <p class="mut" id="who">Write your name at the top.</p>
+    <div class="big" id="big">0 / 10</div>
+    <div class="sides" id="brk"></div>
+    <div class="row"><button id="copy">Copy my result</button><button class="ghost" id="reset">Start again</button></div>
+    <p class="tip" id="cmsg">When you finish, send your result to your teacher, or copy it / take a screenshot for Microsoft Teams.</p>
+    <div id="ais-report"></div>
+  </section>
+  <footer><p>Graphs are drawn on a grid. Prices are for practice only. Write every step in your notebook as well.</p></footer>
+</div></main>
+
+<script>
+{
+const G='#00843D',R='#C8102E',B_='#1f6fd1',INK='currentColor';
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+const Q=[
+ {p:'A',id:'a1',kind:'pick',opts:['y − 3 = 6(x + 1)','y + 3 = 6(x − 1)','y − 3 = 6(x − 1)'],ans:'y − 3 = 6(x + 1)',t:'Slope <b>6</b>, point <b>(−1, 3)</b>. Which equation is correct?',d:{k:'card',rows:[['m = 6 · point (−1, 3)','big'],['x − (−1) = x + 1','l'],['Watch the sign!','sm']]},hint:'x − x₁ = x − (−1) = x + 1.',steps:['m = 6, x₁ = −1, y₁ = 3','y − 3 = 6(x − (−1))','y − 3 = 6(x + 1)']},
+ {p:'A',id:'a2',kind:'pick',opts:['m = −2, point (5, −4)','m = −2, point (−5, 4)','m = 2, point (5, 4)'],ans:'m = −2, point (5, −4)',t:'Name the slope and the point: <b>y + 4 = −2(x − 5)</b>',d:{k:'card',rows:[['y + 4 = −2(x − 5)','big'],['y + 4 = y − (−4)','l'],['m keeps its sign','sm']]},hint:'y + 4 means y₁ = −4. x − 5 means x₁ = 5.',steps:['m = −2','x₁ = 5, y₁ = −4','Point (5, −4)']},
+ {p:'B',id:'b1',t:'Write y − 9 = 3(x − 2) as y = 3x + b. What is <b>b</b>?',ans:3,tol:.01,d:{k:'card',rows:[['y − 9 = 3(x − 2)','big'],['y − 9 = 3x − 6','l'],['add 9','sm']]},hint:'Open the bracket, then add 9 to both sides.',steps:['y − 9 = 3x − 6','y = 3x + 3','b = 3']},
+ {p:'B',id:'b2',t:'Write y + 2 = −4(x − 1) as y = −4x + b. What is <b>b</b>?',ans:2,tol:.01,d:{k:'card',rows:[['y + 2 = −4(x − 1)','big'],['−4 × (−1) = +4','l'],['subtract 2','sm']]},hint:'−4 × (−1) = +4. Then subtract 2 from both sides.',steps:['y + 2 = −4x + 4','y = −4x + 2','b = 2']},
+ {p:'B',id:'b3',t:`Write y − 1 = ${fr(1,2)}(x − 6) as y = ${fr(1,2)}x + b. What is <b>b</b>?`,ans:-2,tol:.01,d:{k:'card',rows:[['y − 1 = ½(x − 6)','big'],['½ × 6 = 3','l'],['add 1','sm']]},hint:`${fr(1,2)} × (−6) = −3. Then add 1 to both sides.`,steps:[`y − 1 = ${fr(1,2)}x − 3`,`y = ${fr(1,2)}x − 2`,'b = −2']},
+ {p:'C',id:'c1',t:'Find the <b>slope</b> of the line through <b>(2, 5)</b> and <b>(5, 14)</b>.',ans:3,tol:.01,d:{k:'plot',x0:0,x1:6,y0:0,y1:16,gy:2,ly:4,lines:[[[2,5],[5,14]]],pts:[[2,5,'(2, 5)'],[5,14,'(5, 14)']],rr:{a:[2,5],b:[5,14],rise:'rise',run:'run'}},hint:`m = ${fr('y₂ − y₁','x₂ − x₁')}`,steps:[`m = ${fr('14 − 5','5 − 2')}`,`= ${fr(9,3)}`,'= 3']},
+ {p:'C',id:'c2',t:'The line through (2, 5) and (5, 14) has slope 3. Write it as y = 3x + b. What is <b>b</b>?',ans:-1,tol:.01,d:{k:'card',rows:[['y − 5 = 3(x − 2)','big'],['y − 5 = 3x − 6','l'],['add 5','sm']]},hint:'Use the point (2, 5): y − 5 = 3(x − 2). Then simplify.',steps:['y − 5 = 3(x − 2)','y − 5 = 3x − 6','y = 3x − 1, so b = −1']},
+ {p:'C',id:'c3',t:'A line passes through <b>(−2, 7)</b> and <b>(2, −1)</b>. Write it as y = mx + b. What is <b>b</b>?',ans:3,tol:.01,d:{k:'plot',x0:-4,x1:4,y0:-3,y1:9,lx:2,ly:2,lines:[[[-2,7],[2,-1]]],pts:[[-2,7,'(−2, 7)'],[2,-1,'(2, −1)']]},hint:'Slope first: (−1 − 7) ÷ (2 − (−2)). Then use one point.',steps:[`m = ${fr('−1 − 7','2 − (−2)')} = ${fr('−8',4)} = −2`,'y − 7 = −2(x + 2) → y − 7 = −2x − 4','y = −2x + 3, so b = 3']},
+ {p:'D',id:'d1',t:'📱 A phone plan costs <b>AED 40 each month</b> plus a joining fee. After <b>3 months</b> Ali has paid <b>AED 270</b>. What is the <b>joining fee</b>?',unit:'AED',ans:150,tol:.01,d:{k:'plot',x0:0,x1:6,y0:0,y1:400,gy:50,ly:100,lines:[[[0,150],[3,270]]],pts:[[3,270,'(3, 270)'],[0,150,'fee?']],xl:'months',yl:'AED'},hint:'m = 40, point (3, 270). Write y − 270 = 40(x − 3) and find b.',steps:['y − 270 = 40(x − 3)','y − 270 = 40x − 120','y = 40x + 150 → fee AED 150']},
+ {p:'D',id:'d2',t:'🕯️ A candle is <b>24 cm after 2 hours</b> and <b>15 cm after 5 hours</b>. After how many hours does it <b>burn out</b> (0 cm)?',unit:'hours',ans:10,tol:.01,d:{k:'plot',x0:0,x1:12,y0:0,y1:32,gy:4,ly:8,lines:[[[2,24],[5,15]]],pts:[[2,24,'(2, 24)'],[5,15,'(5, 15)']],xl:'hours',yl:'cm'},hint:'Find m from the two points. Write y = mx + b. Then solve y = 0.',steps:[`m = ${fr('15 − 24','5 − 2')} = −3 cm per hour`,'y − 24 = −3(x − 2) → y = −3x + 30','0 = −3x + 30 → x = 10 hours']}
+];
+
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmtN=v=>{const s=String(Math.round(v*1000)/1000);return s.replace('-','−')};
+const flagIcon=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect width="12" height="27" fill="${R}"/><rect x="12" width="36" height="9" fill="${G}"/><rect x="12" y="9" width="36" height="9" fill="#fff" stroke="#bbb" stroke-width=".5"/><rect x="12" y="18" width="36" height="9" fill="#111"/></g>`;
+const ST=`<style>.l{font:600 15px Lexend,sans-serif;fill:${INK}}.big{font:700 26px Lexend,sans-serif;fill:${INK}}.sm{font:600 12px Lexend,sans-serif;fill:${INK};opacity:.75}.gr{fill:${G}}.rd{fill:${R}}.bl{fill:${B_}}</style>`;
+const box=`<rect x="10" y="20" width="360" height="196" rx="18" fill="${G}" fill-opacity=".08" stroke="${G}" stroke-width="2"/>`;
+let uid=0;
+
+function draw(o){
+  if(o.k==='plot')return plot(o);
+  if(o.k==='map')return mapDiag(o);
+  if(o.k==='table')return tableDiag(o);
+  if(o.k==='formula')return `<svg viewBox="0 0 380 236" role="img" aria-label="Slope formula with the two points">${ST}${box}${flagIcon(26,34,.8)}
+    <text x="214" y="56" text-anchor="middle" class="l">(x₁, y₁) = (${o.x1}, ${o.y1})   (x₂, y₂) = (${o.x2}, ${o.y2})</text>
+    <text x="70" y="140" text-anchor="middle" class="big">m =</text>
+    <text x="226" y="118" text-anchor="middle" class="big"><tspan class="rd">${o.y2}</tspan> − <tspan class="rd">${o.y1.startsWith('−')?'('+o.y1+')':o.y1}</tspan></text>
+    <line x1="120" y1="132" x2="332" y2="132" stroke="currentColor" stroke-width="2.5"/>
+    <text x="226" y="166" text-anchor="middle" class="big"><tspan class="bl">${o.x2}</tspan> − <tspan class="bl">${o.x1.startsWith('−')?'('+o.x1+')':o.x1}</tspan></text>
+    <text x="190" y="204" text-anchor="middle" class="sm">rise on top (red) · run underneath (blue)</text></svg>`;
+  if(o.k==='error')return `<svg viewBox="0 0 380 236" role="img" aria-label="Julia's work: m = (4 − 3) ÷ (−2 − 1) = −1/3, marked wrong">${ST}
+    <rect x="10" y="20" width="360" height="196" rx="18" fill="${R}" fill-opacity=".07" stroke="${R}" stroke-width="2"/>
+    <text x="30" y="56" class="l">Julia’s work</text><text x="350" y="56" text-anchor="end" style="font:700 26px Lexend,sans-serif;fill:${R}">✗</text>
+    <text x="190" y="104" text-anchor="middle" class="big">m = (4 − 3) ÷ (−2 − 1)</text>
+    <text x="190" y="146" text-anchor="middle" class="big">m = 1 ÷ (−3) = −1/3</text>
+    <text x="190" y="190" text-anchor="middle" class="l" style="fill:${R}">Which values should be on top?</text></svg>`;
+  if(o.k==='card'){const ys=o.rows.length===4?[78,120,154,188]:[96,140,184];return `<svg viewBox="0 0 380 236" role="img" aria-label="${esc(o.rows.map(r=>r[0]).join(', '))}">${ST}${box}${flagIcon(26,34,.8)}
+    ${o.rows.map((r,i)=>`<text x="190" y="${ys[i]}" text-anchor="middle" class="${r[1]}">${esc(r[0])}</text>`).join('')}</svg>`;}
+  return '';
+}
+// mapping diagram: inputs on the left, outputs on the right, one arrow per pair
+function mapDiag(o){
+  const W=380,H=236,id='m'+(++uid),gap=Math.min(34,150/Math.max(o.dom.length,o.rng.length)),cy=128;
+  const ys=n=>Array.from({length:n},(_,i)=>cy-(n-1)*gap/2+i*gap);
+  const yd=ys(o.dom.length),yr=ys(o.rng.length),h=Math.max(o.dom.length,o.rng.length)*gap/2+24;
+  let g=`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker></defs>`;
+  g+=`<text x="100" y="22" text-anchor="middle" class="l">Domain (x)</text><text x="280" y="22" text-anchor="middle" class="l">Range (y)</text>`;
+  g+=`<ellipse cx="100" cy="${cy}" rx="34" ry="${h}" fill="${B_}" fill-opacity=".08" stroke="${B_}" stroke-width="2.5"/>`;
+  g+=`<ellipse cx="280" cy="${cy}" rx="34" ry="${h}" fill="#E07B00" fill-opacity=".08" stroke="#E07B00" stroke-width="2.5"/>`;
+  o.dom.forEach((v,i)=>g+=`<text x="100" y="${yd[i]+6}" text-anchor="middle" class="l" style="font-size:18px">${fmtN(v)}</text>`);
+  o.rng.forEach((v,i)=>g+=`<text x="280" y="${yr[i]+6}" text-anchor="middle" class="l" style="font-size:18px">${fmtN(v)}</text>`);
+  o.pairs.forEach(([a,b])=>{const y1=yd[o.dom.indexOf(a)],y2=yr[o.rng.indexOf(b)];
+    g+=`<line x1="116" y1="${y1}" x2="262" y2="${y2}" stroke="${INK}" stroke-width="2.5" marker-end="url(#${id})"/>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapping diagram: ${o.pairs.map(([a,b])=>a+' to '+b).join(', ')}">${ST}${g}</svg>`;
+}
+// table of values with an x column and a y column
+function tableDiag(o){
+  const W=380,cw=92,rh=30,x0=(W-2*cw)/2,y0=14,H=y0+rh*(o.rows.length+1)+14;
+  let g=`<rect x="${x0}" y="${y0}" width="${2*cw}" height="${rh}" fill="${G}"/>`;
+  g+=`<text x="${x0+cw/2}" y="${y0+21}" text-anchor="middle" style="font:700 17px Lexend,sans-serif;fill:#fff">x</text><text x="${x0+1.5*cw}" y="${y0+21}" text-anchor="middle" style="font:700 17px Lexend,sans-serif;fill:#fff">y</text>`;
+  o.rows.forEach((r,i)=>{const y=y0+rh*(i+1);
+    g+=`<rect x="${x0}" y="${y}" width="${2*cw}" height="${rh}" fill="${INK}" fill-opacity="${i%2?.06:0}" stroke="${INK}" stroke-opacity=".25"/><line x1="${x0+cw}" y1="${y}" x2="${x0+cw}" y2="${y+rh}" stroke="${INK}" stroke-opacity=".25"/>`;
+    r.forEach((v,j)=>g+=`<text x="${x0+cw/2+j*cw}" y="${y+21}" text-anchor="middle" class="l" style="font-size:17px">${esc(v)}</text>`);});
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Table: ${o.rows.map(r=>'x '+r[0]+', y '+r[1]).join('; ')}">${ST}${g}</svg>`;
+}
+// a coordinate grid with lines, labelled points and rise/run arrows
+function plot(o){
+  const W=380,H=262,L=52,Rr=362,T=o.yl?40:22,Bt=210,id='c'+(++uid);
+  const sx=v=>L+(v-o.x0)*(Rr-L)/(o.x1-o.x0), sy=v=>Bt-(v-o.y0)*(Bt-T)/(o.y1-o.y0);
+  const gx=o.gx||1, gy=o.gy||1, lx=o.lx||gx, ly=o.ly||gy;
+  let g='';
+  for(let x=Math.ceil(o.x0/gx)*gx;x<=o.x1+1e-9;x+=gx)g+=`<line x1="${sx(x)}" y1="${T}" x2="${sx(x)}" y2="${Bt}" stroke="${INK}" stroke-opacity=".12"/>`;
+  for(let y=Math.ceil(o.y0/gy)*gy;y<=o.y1+1e-9;y+=gy)g+=`<line x1="${L}" y1="${sy(y)}" x2="${Rr}" y2="${sy(y)}" stroke="${INK}" stroke-opacity=".12"/>`;
+  const ax=sx(Math.max(o.x0,Math.min(o.x1,0))), ay=sy(Math.max(o.y0,Math.min(o.y1,0)));
+  g+=`<line x1="${L}" y1="${ay}" x2="${Rr}" y2="${ay}" stroke="${INK}" stroke-width="2"/><line x1="${ax}" y1="${T}" x2="${ax}" y2="${Bt}" stroke="${INK}" stroke-width="2"/>`;
+  for(let x=Math.ceil(o.x0/lx)*lx;x<=o.x1+1e-9;x+=lx)if(Math.abs(x)>1e-9)g+=`<text x="${sx(x)}" y="${ay+16}" text-anchor="middle" class="sm">${fmtN(x)}</text>`;
+  for(let y=Math.ceil(o.y0/ly)*ly;y<=o.y1+1e-9;y+=ly)if(Math.abs(y)>1e-9)g+=`<text x="${ax-7}" y="${sy(y)+4}" text-anchor="end" class="sm">${fmtN(y)}</text>`;
+  g+=`<clipPath id="${id}"><rect x="${L}" y="${T}" width="${Rr-L}" height="${Bt-T}"/></clipPath>`;
+  (o.lines||[]).filter(Boolean).forEach(([a,b,c,lab])=>{c=c||G;
+    let p1,p2;
+    if(a[0]===b[0]){p1=[sx(a[0]),T];p2=[sx(a[0]),Bt];}
+    else{const m=(b[1]-a[1])/(b[0]-a[0]),y=x=>a[1]+m*(x-a[0]),pad=(o.x1-o.x0);p1=[sx(o.x0-pad),sy(y(o.x0-pad))];p2=[sx(o.x1+pad),sy(y(o.x1+pad))];}
+    g+=`<line clip-path="url(#${id})" x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`;
+    if(lab){const lxp=a[0]===b[0]?sx(a[0])+8:sx(o.x1)-6, lyp=a[0]===b[0]?T+16:sy(a[1]+(b[1]-a[1])/(b[0]-a[0])*(o.x1-a[0]))+(b[1]<a[1]?-8:16);
+      g+=`<text x="${lxp}" y="${Math.max(T+14,Math.min(Bt-6,lyp))}" text-anchor="${a[0]===b[0]?'start':'end'}" style="font:700 15px Lexend,sans-serif;fill:${c}">${esc(lab)}</text>`;}});
+  (o.curves||[]).forEach(([pts,c])=>{g+=`<polyline clip-path="url(#${id})" points="${pts.map(([x,y])=>sx(x).toFixed(1)+','+sy(y).toFixed(1)).join(' ')}" fill="none" stroke="${c||B_}" stroke-width="4" stroke-linejoin="round"/>`;});
+  if(o.vl!==undefined){g+=`<line x1="${sx(o.vl)}" y1="${T}" x2="${sx(o.vl)}" y2="${Bt}" stroke="${R}" stroke-width="3" stroke-dasharray="8 6"/>`;(o.hits||[]).forEach(([x,y])=>{g+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="7" fill="${R}" stroke="#fff" stroke-width="2.5"/>`;});}
+  if(o.rr){const [a,b]=[o.rr.a,o.rr.b],X1=sx(a[0]),Y1=sy(a[1]),X2=sx(b[0]),Y2=sy(b[1]),up=Y2<Y1;
+    g+=`<path d="M${X1} ${Y1}H${X2-(X2>X1?9:-9)}" stroke="${B_}" stroke-width="3.5"/><path d="M${X2} ${Y1}l${X2>X1?-11:11} -6v12z" fill="${B_}"/>`;
+    g+=`<path d="M${X2} ${Y1}V${Y2+(up?9:-9)}" stroke="${R}" stroke-width="3.5"/><path d="M${X2} ${Y2}l-6 ${up?11:-11}h12z" fill="${R}"/>`;
+    g+=`<text x="${(X1+X2)/2}" y="${Y1+(up?20:-10)}" text-anchor="middle" style="font:700 14px Lexend,sans-serif;fill:${B_}">${esc(o.rr.run)}</text>`;
+    g+=`<text x="${X2+8}" y="${(Y1+Y2)/2+5}" style="font:700 14px Lexend,sans-serif;fill:${R}">${esc(o.rr.rise)}</text>`;}
+  const ln=(o.lines||[]).find(Boolean)||(o.rr?[o.rr.a,o.rr.b]:null), up=ln?((ln[1][1]-ln[0][1])*(ln[1][0]-ln[0][0])>=0):true;
+  (o.pts||[]).forEach(([x,y,t,pos])=>{const X=sx(x),Y=sy(y),w=String(t||'').length*8.2;
+    g+=`<circle cx="${X}" cy="${Y}" r="6.5" fill="${INK}" stroke="#fff" stroke-width="2.5"/>`;
+    if(!t)return;
+    // uphill line: the free corners are up-left and down-right; downhill: up-right and down-left
+    let left=up, above=true;
+    if(left&&X-10-w<L){left=false;above=false;} else if(!left&&X+10+w>W-2){left=true;above=false;}
+    if(pos==='below')above=false;
+    if(above&&Y-12<T+4)above=false; if(!above&&Y+20>Bt-2)above=true;
+    g+=`<text x="${X+(left?-10:10)}" y="${Y+(above?-10:20)}" text-anchor="${left?'end':'start'}" style="font:700 14px Lexend,sans-serif;fill:${INK}">${esc(t)}</text>`;});
+  if(o.xl)g+=`<text x="${Rr}" y="${Bt+38}" text-anchor="end" class="l">${esc(o.xl)}</text>`;
+  if(o.yl)g+=`<text x="${L-44}" y="${T-20}" class="l">${esc(o.yl)}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph">${ST}${g}</svg>`;
+}
+
+const KEY='ptslope44-groupB';let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.q=S.q||{};const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const parse=s=>{s=String(s).trim().replace(/[−–]/g,'-').replace(/,/g,'.').replace(/[^0-9.\/\-]/g,'');if(!s)return NaN;if(s.includes('/')){const[a,b]=s.split('/').map(Number);return b?a/b:NaN}return Number(s)};
+
+let n=0;
+for(const q of Q){
+  n++;const box=document.createElement('article');box.className='q';box.id='q-'+q.id;
+  const ctl=q.kind==='pick'
+    ?`<div class="pick">${q.opts.map(o=>`<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`
+    :`<div class="row"><input inputmode="text" aria-label="Answer for question ${n}" placeholder="Your answer${q.unit?' ('+q.unit+')':''}"><button type="button" class="chk">Check</button></div>`;
+  box.innerHTML=`<div><h3><span class="num">${n}</span>Question ${n}</h3><p>${q.t}</p>${ctl}<div class="fb" aria-live="polite"></div></div><div>${draw(q.d)}</div>`;
+  $(q.p).appendChild(box);
+  const fb=box.querySelector('.fb'),st=S.q[q.id]||(S.q[q.id]={done:false,tries:0,v:''});
+  const show=(ok,msg)=>{fb.className='fb '+(ok?'ok':'no');fb.innerHTML=msg};
+  const stepsHtml=(part)=>{if(!q.steps)return '';const L=part?q.steps.slice(0,-1).concat(['Now finish this last step yourself.']):q.steps;return `<ol class="steps">${L.map(s=>`<li>${s}</li>`).join('')}</ol>`};
+  const win=()=>{box.classList.add('done');show(true,'<b>Correct! Well done.</b>'+stepsHtml())};
+  const judge=ok=>{
+    if(ok){st.done=true;win()}
+    else{st.tries++;show(false,st.tries<2||!q.steps||q.kind==='pick'?`<b>Not yet.</b> Hint: ${q.hint}`:`<b>Not yet.</b> Follow these steps, then try again:${stepsHtml(true)}`)}
+    save();score();
+  };
+  if(q.kind==='pick'){
+    box.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>{
+      if(st.done)return;const ok=b.dataset.o===q.ans;b.classList.add(ok?'ok':'no');judge(ok);
+      if(ok)box.querySelectorAll('.pick button').forEach(x=>x.disabled=true)}));
+    if(st.done){box.querySelectorAll('.pick button').forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add('ok')});win()}
+  }else{
+    const inp=box.querySelector('input'),btn=box.querySelector('.chk');inp.value=st.v||'';
+    const go=()=>{if(st.done)return;st.v=inp.value;const v=parse(inp.value);
+      if(isNaN(v)){show(false,'Type a number first, like 7 or −3.');return}
+      const ok=Math.abs(v-q.ans)<=q.tol;judge(ok);if(ok){inp.disabled=true;btn.disabled=true}};
+    btn.addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+    if(st.done){inp.disabled=true;btn.disabled=true;win()}
+  }
+}
+
+const parts={A:'Write and read',B:'Change to y = mx + b',C:'Two points',D:'Linear models'};
+function score(){
+  const got=Q.filter(q=>S.q[q.id]&&S.q[q.id].done).length,tot=Q.length;
+  $('sc').textContent=`Score ${got} / ${tot}`;$('mt').style.width=(got/tot*100)+'%';$('big').textContent=`${got} / ${tot}`;
+  $('lv').textContent=got===tot?'All done – amazing!':got>=tot-3?'Nearly there!':got>=4?'Good progress!':'Let’s start!';
+  $('brk').innerHTML=Object.keys(parts).map(k=>{const qs=Q.filter(q=>q.p===k);const g=qs.filter(q=>S.q[q.id]&&S.q[q.id].done).length;return `<div><b>${g} / ${qs.length}</b><br>${parts[k]}</div>`}).join('');
+  const nm=($('nm').value||'').trim(),cl=($('cl').value||'').trim();
+  $('who').textContent=nm?`${nm}${cl?' · '+cl:''} · 4.4 Linear Models and Point-Slope Form – Practice · ${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}`:'Write your name at the top.';
+  document.dispatchEvent(new Event('ais-ws-change'));
+}
+$('nm').value=S.nm||'';$('cl').value=S.cl||'';
+window.AISWS={id:'g9-algebra-4-4-b',title:'4.4 Linear Models and Point-Slope Form – Practice',grade:'9',parts,
+  get:()=>({name:$('nm').value,cls:$('cl').value,items:Q.map(q=>{const s=S.q[q.id]||{};return q.p+(s.done?1:0)+Math.min(9,s.tries||0)})})};
+['nm','cl'].forEach(id=>$(id).addEventListener('input',()=>{S[id]=$(id).value;save();score()}));
+$('copy').addEventListener('click',async()=>{
+  const got=Q.filter(q=>S.q[q.id]&&S.q[q.id].done).length;
+  const txt=`${($('nm').value||'Name').trim()} – ${($('cl').value||'Class').trim()} – 4.4 Linear Models and Point-Slope Form (Practice) – Score ${got}/${Q.length}${window.AIS_GAME?' – '+window.AIS_GAME.summary():''} – ${new Date().toLocaleDateString('en-GB')}`;
+  try{await navigator.clipboard.writeText(txt);$('cmsg').textContent='Copied! Paste it in Microsoft Teams.'}
+  catch(e){$('cmsg').textContent='Copy did not work here. Take a screenshot of this box instead.'}
+});
+let armed=false;
+$('reset').addEventListener('click',()=>{
+  if(!armed){armed=true;$('reset').textContent='Tap again to clear all answers';setTimeout(()=>{armed=false;$('reset').textContent='Start again'},4000);return}
+  S={q:{},nm:$('nm').value,cl:$('cl').value};save();location.reload();
+});
+score();
+}
+</script>
+</body>
+</html>
