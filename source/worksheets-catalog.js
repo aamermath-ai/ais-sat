@@ -11,7 +11,11 @@ const GRADES=[
         {code:"7.3",ws:"g8-math-7-3-a",title:"Solve Systems by Substitution – Group A: Reteach",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-3-group-a-reteach.html"},
         {code:"7.3",ws:"g8-math-7-3-ell",title:"Solve Systems by Substitution – ELL: Words and pictures",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-3-ell.html"},
         {code:"7.3",ws:"g8-math-7-3-b",title:"Solve Systems by Substitution – Group B: Practice",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-3-group-b-practice.html"},
-        {code:"7.3",ws:"g8-math-7-3-c",title:"Solve Systems by Substitution – Group C: Challenge",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-3-group-c-challenge.html"}]}]}]},
+        {code:"7.3",ws:"g8-math-7-3-c",title:"Solve Systems by Substitution – Group C: Challenge",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-3-group-c-challenge.html"},
+        {code:"7.4",ws:"g8-math-7-4-a",title:"Solve Systems by Elimination – Group A: Reteach",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-4-group-a-reteach.html"},
+        {code:"7.4",ws:"g8-math-7-4-ell",title:"Solve Systems by Elimination – ELL: Words and pictures",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-4-ell.html"},
+        {code:"7.4",ws:"g8-math-7-4-b",title:"Solve Systems by Elimination – Group B: Practice",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-4-group-b-practice.html"},
+        {code:"7.4",ws:"g8-math-7-4-c",title:"Solve Systems by Elimination – Group C: Challenge",sub:"Differentiated task · 10 questions with hints and worked steps",file:"worksheets/g8-math-7-4-group-c-challenge.html"}]}]}]},
   {id:"9",name:"Grade 9",course:"Algebra 1",terms:[
     {name:"Term 1",modules:[
       {name:"Revision",topic:"Term 1 exam revision",items:[
