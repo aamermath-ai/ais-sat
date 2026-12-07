@@ -77,6 +77,31 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .box.wide{grid-column:1/-1}
 .unis{display:flex;flex-wrap:wrap;gap:6px}
 .unis a{font-size:.85rem;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(93,180,255,.10);border:1px solid rgba(93,180,255,.3);color:#BFE0FF}
+/* mixed degrees + certificates */
+.mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mixc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.mixc::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--a),var(--b))}
+.mixc .eq{font:700 1.35rem var(--f-d);letter-spacing:-.02em}
+.mixc .eq span{color:var(--a)}.mixc .eq i{font-style:normal;color:var(--b)}
+.mixc p{margin:0;color:var(--ink2);font-size:.95rem}
+.deg{display:grid;gap:8px}
+.deg a{display:block;text-decoration:none;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink)}
+.deg a b{display:block;font-size:.95rem}
+.deg a span{display:block;font-size:.82rem;color:var(--ink2);margin-top:2px}
+.deg a em{font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cert{display:flex;flex-direction:column;gap:8px}
+.cert .who{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cert p{margin:0;color:var(--ink2);font-size:.92rem}
+.cert .badges{display:flex;flex-wrap:wrap;gap:6px}
+.cert .badges span{font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink2)}
+.cert .badges span.mf{background:rgba(255,210,122,.14);color:var(--gold)}
+.cert .badges span.mc{background:rgba(140,141,255,.16);color:#C9CAFF}
+.cert .badges span.fr{background:rgba(63,230,193,.14);color:var(--mint)}
+.cert .ver{font-size:.82rem;color:var(--muted);margin-top:auto}
+.cert a.go{font-weight:700}
+@media (max-width:980px){.mix{grid-template-columns:minmax(0,1fr)}.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.certs{grid-template-columns:minmax(0,1fr)}}
 /* fast track */
 .fast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .fast .card p{color:var(--ink2);margin:8px 0 10px;font-size:.93rem}
@@ -134,7 +159,7 @@ footer a{color:var(--ink2)}
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html#home"><img src="favicon.svg" alt="">Omega</a>
   <nav class="jump" aria-label="Sections">
-    <a href="#start">Start here</a><a href="#careers">Careers</a><a href="#fast">Job-ready routes</a><a href="#unis">Universities</a><a href="#finder">Scholarship finder</a><a href="#timeline">Timeline</a><a href="#emirati">Emirati students</a>
+    <a href="#start">Start here</a><a href="#careers">Careers</a><a href="#mix">Mixed degrees</a><a href="#certs">Certificates</a><a href="#fast">Job-ready routes</a><a href="#unis">Universities</a><a href="#finder">Scholarship finder</a><a href="#timeline">Timeline</a><a href="#emirati">Emirati students</a>
   </nav>
 </div></header>
 
@@ -143,7 +168,7 @@ footer a{color:var(--ink2)}
   <span class="pill">Careers · After Grade 12 · UAE</span>
   <h1>Your career compass,<br><span class="mint">from Grade 12 to a secure job.</span></h1>
   <p class="lead">A one-stop guide for American curriculum students in the UAE. See which careers the UAE needs most, the major to study, the AP courses to take now, the UAE universities that teach it, and the exact marks you need for each scholarship.</p>
-  <div class="cta"><a class="btn primary" href="#finder">Find my scholarships →</a><a class="btn" href="#careers">Explore careers</a><a class="btn" href="#unis">Compare universities</a></div>
+  <div class="cta"><a class="btn primary" href="#finder">Find my scholarships →</a><a class="btn" href="#careers">Explore careers</a><a class="btn" href="#mix">Maths + Finance / CS</a><a class="btn" href="#unis">Compare universities</a></div>
   <div class="facts">
     <div class="card fact"><b class="mint">1 million</b><span>more workers the UAE will need by 2030. Tech jobs are forecast to grow 54%.</span><small>Source: ServiceNow &amp; Pearson forecast, via <a href="https://gulfnews.com/business/uae-needs-1-million-more-workers-by-2030-here-are-the-top-sectors-driving-the-hiring-surge-1.500382341">Gulf News</a></small></div>
     <div class="card fact"><b class="gold">40,000+</b><span>new openings each in finance and in healthcare. Energy (+33%) and education (+31%) grow fastest.</span><small>Same forecast, via <a href="https://gulfnews.com/business/uae-needs-1-million-more-workers-by-2030-here-are-the-top-sectors-driving-the-hiring-surge-1.500382341">Gulf News</a></small></div>
@@ -172,6 +197,22 @@ footer a{color:var(--ink2)}
   <p class="sub">Each card shows why the job is in demand in the UAE (with the source), the majors to study, the AP courses to take now, first jobs, professional certificates, and UAE universities that teach it. Tap “Show the full path”.</p>
   <div class="filters" role="group" aria-label="Filter careers" id="ff"></div>
   <div class="fields" id="fields"></div>
+</div></section>
+
+<section id="mix"><div class="wrap">
+  <span class="k">Mixed degrees</span>
+  <h2>Maths + Finance and Maths + Computer Science</h2>
+  <p class="sub">Love maths but also want a business or tech job? These mixed degrees join maths with finance or with computing. Employers like them because you can do the maths <b>and</b> use it at work. Every degree below is taught in the UAE and links to the official course page.</p>
+  <div class="mix" id="mixl"></div>
+</div></section>
+
+<section id="certs"><div class="wrap">
+  <span class="k">Verified online certificates</span>
+  <h2>Certificates from trusted sources</h2>
+  <p class="sub">Only official providers: universities (Harvard, Stanford, Columbia, Yale, Imperial, Wharton, MIT) and professional bodies (CFA Institute, Society of Actuaries, Bloomberg). Most courses can be studied for free; you pay only if you want the certificate. Each certificate has its own link or ID, so a university or employer can check that it is real.</p>
+  <div class="filters" role="group" aria-label="Filter certificates" id="cf"></div>
+  <div class="certs" id="certl"></div>
+  <p class="note">Tip: Coursera offers financial aid for paid certificates, and the CFA Institute has a student price. Prices and rules change, so always check the official page.</p>
 </div></section>
 
 <section id="fast"><div class="wrap">
@@ -269,7 +310,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 /* ---------- universities (checked Dec 2026; every claim links to an official page) ---------- */
 const U=[
  {id:"ku",n:"Khalifa University",c:"Abu Dhabi",f:["eng","tech","energy","math"],
-  co:["Engineering (16 bachelor’s programmes incl. petroleum, aerospace, electrical)","Computer science and sciences"],
+  co:["Engineering (16 bachelor’s programmes incl. petroleum, aerospace, electrical)","<b>BSc Applied Mathematics, Statistics and Data Science</b> (Financial Mathematics concentration)","Computer Science"],
   en:["Grade 12 + MoE equivalency (attested)","CGPA 75%+ with 2 AP subjects (2024–25 catalogue)","SAT Math 700+ considered","May sit KU Math and Physics tests"],
   sc:"Emiratis admitted directly: <strong>full scholarship</strong>. International and resident students are placed in a scholarship tier by merit (partial to full). Tuition is AED 2,500 per credit hour without a scholarship.",
   a:"https://www.ku.ac.ae/undergraduate-admissions",s:"https://www.ku.ac.ae/scholarships-undergraduate"},
@@ -279,7 +320,7 @@ const U=[
   sc:"Aid for non-Emiratis is <strong>need-based</strong>, up to the full cost of attendance. File the CSS Profile (opens 1 October, school code 2785) before the deadline. All admitted students are also considered for limited merit aid. All admitted Emiratis receive a government fellowship.",
   a:"https://nyuad.nyu.edu/",s:"https://nyuad.nyu.edu/en/admissions/undergraduate/financial-support.html"},
  {id:"aus",n:"American University of Sharjah",c:"Sharjah",f:["eng","fin","math","tech","bus"],
-  co:["Engineering, Computer Science, Mathematics","Business: finance, accounting, economics","Architecture and design"],
+  co:["<b>BS Mathematics</b> + Minor in Actuarial Mathematics","<b>BS Data Science</b> (from Fall 2025); Minor in Applied and Computational Mathematics","Engineering, Computer Science; business: finance, accounting"],
   en:["American diploma through regular admission","Competitive: the minimum average depends on seats each year"],
   sc:"<strong>Merit 10–20%</strong> of tuition and lab fees, automatic, for <strong>95%+ in Grades 10 and 11</strong> (Grade 12 not used). Financial grants plus merit and family grants can reach 55% of tuition. Chancellor’s Scholarship 75–100% for top UAE school graduates with leadership.",
   a:"https://infodesk.aus.edu/hc/en-us/articles/115008750408-American-Curriculum",s:"https://infodesk.aus.edu/hc/en-us/articles/25256982468380-Financial-Grants-and-Merit-scholarships"},
@@ -293,8 +334,8 @@ const U=[
   en:["American diploma after 12 years of school","Priority to high grades; medicine needs a very high average"],
   sc:"<strong>50% off the first semester</strong> for admitted students with <strong>90%+</strong> (not medicine or dentistry). Keep CGPA 3.0 (non-nationals). Full scholarships for the top 5 UAE graduates in each stream.",
   a:"https://sharjah.ac.ae/oa",s:"https://www.sharjah.ac.ae/Admissions/Scholarship-and-Discounts/Guidelines-for-Discounts"},
- {id:"uaeu",n:"UAE University",c:"Al Ain",f:["eng","health","tech","bus","edu"],
-  co:["Engineering, IT, science","Medicine and health","Business and education"],
+ {id:"uaeu",n:"UAE University",c:"Al Ain",f:["eng","health","tech","bus","edu","math","fin"],
+  co:["<b>BSc Mathematics of Data Science</b>; BSc Statistics and Data Analytics","BSc Mathematics (Financial Mathematics, Cryptography electives)","Finance and Banking (FinTech concentration); engineering, IT, medicine"],
   en:["Federal university; check the international admission page"],
   sc:"Undergraduate scholarship for international students: <strong>95% high school score</strong> plus an English test; covers tuition only; at least 15 credit hours each semester.",
   a:"https://www.uaeu.ac.ae/en/",s:"https://www.uaeu.ac.ae/en/admission/undergraduate-scholarships.shtml"},
@@ -309,12 +350,12 @@ const U=[
   sc:"Academic Scholarship: 80–84.99% → <strong>5%</strong>, 85–89.99% → <strong>15%</strong>, 90–94.99% → <strong>25%</strong>, 95–97.99% → <strong>35%</strong>, 98%+ → <strong>45%</strong>. Dean’s 30% by subject grades; financial aid up to 50%.",
   a:"https://www.rit.edu/dubai/",s:"https://www.rit.edu/dubai/scholarships-and-financial-aid"},
  {id:"hw",n:"Heriot-Watt University Dubai",c:"Dubai",f:["math","fin","tech","eng"],
-  co:["<b>Actuarial Data Science</b>, Data Science, Statistical Data Science","Finance, accounting, business","Engineering, computer science"],
+  co:["<b>Actuarial Data Science</b>; Statistical Data Science (incl. Actuarial and Financial Mathematics)","<b>Computer Science (Data Science)</b>","Finance, accounting, business; engineering"],
   en:["Actuarial Data Science: American diploma 70% (70% in Maths) + SAT 1100 (500 English, 600 Maths)","Same British degree as the UK campus"],
   sc:"Merit Scholarship for the American diploma: <strong>85% → 30%</strong>, <strong>90% → 40%</strong>, <strong>95% → 50%</strong>. Computing and Mathematics Scholars Award: AED 18,000 off first-year tuition.",
   a:"https://hw.ac.uk/dubai/study/undergraduate/actuarial-data-science",s:"https://hw.ac.uk/dubai/study/fees-and-funding/scholarships-and-discounts/undergraduate-merit-scholarship"},
  {id:"uob",n:"University of Birmingham Dubai",c:"Dubai",f:["fin","math","tech","eng","bus"],
-  co:["Accounting and finance, economics","Mathematics, computer science, AI","Engineering, business, psychology"],
+  co:["Accounting and Finance; <b>Money, Banking and Finance</b> (economic mathematics, statistics)","<b>Artificial Intelligence and Computer Science</b>","MSc Financial Mathematics / Financial Data Science (after a degree)"],
   en:["High school transcript and certificate, personal statement","MoE attestation and equivalency"],
   sc:"Chancellor’s Academic Merit Scholarship <strong>up to 30% every year</strong>, automatic. Published American GPA bands: 3.0 → 10%, 3.5 → 20%, 3.7 → 30%. Extra 10% in year one for UAE residents who enrol early (Secure Your Spot).",
   a:"https://www.birmingham.ac.uk/dubai/study/apply",s:"https://www.birmingham.ac.uk/dubai/study/fees/scholarships/undergraduate-chancellors"},
@@ -509,6 +550,82 @@ function find(){
 }
 ["fp","fp1011","fg","fs","fsm","fn"].forEach(id=>$(id).addEventListener("input",find));find();
 
+/* ---------- mixed degrees ---------- */
+const MX=[
+ {a:"var(--mint)",b:"var(--gold)",l:"Maths",r:"Finance",
+  d:"Use probability, statistics and calculus to price risk and money: insurance, banking, investment and fintech. In the UAE, finance is one of the biggest hiring sectors.",
+  jobs:["Actuary","Quantitative (quant) analyst","Risk analyst","Financial engineer","Investment analyst","Fintech data analyst"],
+  core:["Probability and statistics","Financial mathematics (interest, annuities, bonds)","Derivatives and risk models","Econometrics and time series","Python or R programming"],
+  ap:["AP Calculus BC","AP Statistics","AP Macroeconomics / Microeconomics","AP Computer Science A"],
+  deg:[["Khalifa University","BSc Applied Mathematics, Statistics and Data Science — Financial Mathematics concentration","https://www.ku.ac.ae/department-of-mathematics/"],
+   ["Heriot-Watt University Dubai","BSc Actuarial Data Science","https://hw.ac.uk/dubai/study/undergraduate/actuarial-data-science"],
+   ["Heriot-Watt University Dubai","BSc Statistical Data Science (includes Actuarial and Financial Mathematics)","https://www.hw.ac.uk/dubai/study/undergraduate/statistical-data-science"],
+   ["American University of Sharjah","BS Mathematics + Minor in Actuarial Mathematics","https://www.aus.edu/node/99041"],
+   ["UAE University","Bachelor of Finance and Banking — FinTech concentration (Finance Analytics, Financial Econometrics)","https://uaeu.ac.ae/en/catalog/undergraduate/programs/bachelor-of-finance-and-banking.shtml"],
+   ["University of Birmingham Dubai","BSc Money, Banking and Finance (economic mathematics, applied statistics); later MSc Financial Mathematics","https://www.birmingham.ac.uk/dubai/study/courses/undergraduate/money-banking-finance-bsc-with-integrated-foundation-year.aspx"]]},
+ {a:"var(--mint)",b:"var(--vio)",l:"Maths",r:"Computer Science",
+  d:"Turn maths into code: data science, AI, machine learning, cryptography and algorithms. Tech jobs in the UAE are forecast to grow fastest of all.",
+  jobs:["Data scientist","Machine learning / AI engineer","Cryptographer / security analyst","Algorithm or quant developer","AI researcher"],
+  core:["Linear algebra and calculus","Discrete mathematics and logic","Statistics and machine learning","Algorithms and data structures","Optimisation and computational maths"],
+  ap:["AP Calculus BC","AP Computer Science A","AP Statistics","AP Physics C or 1"],
+  deg:[["Khalifa University","BSc Applied Mathematics, Statistics and Data Science; BSc Computer Science","https://www.ku.ac.ae/department-of-mathematics/"],
+   ["UAE University","BSc in the Mathematics of Data Science","https://uaeu.ac.ae/en/catalog/undergraduate/programs/bachelor-of-science-in--the-mathematics-of-data-science.shtml"],
+   ["UAE University","BSc Statistics and Data Analytics","https://www.uaeu.ac.ae/en/cbe/programs/undergraduate/bachelor-of-science-in-statistics-and-data-analytics.shtml"],
+   ["American University of Sharjah","BS Data Science; Minor in Applied and Computational Mathematics","https://www.aus.edu/sites/default/files/aus-cas-bsdsc.pdf"],
+   ["Heriot-Watt University Dubai","BSc Computer Science (Data Science)","https://www.hw.ac.uk/dubai/study/undergraduate/computer-science-data-science.htm"],
+   ["University of Birmingham Dubai","BSc Artificial Intelligence and Computer Science","https://www.birmingham.ac.uk/dubai/study/courses/undergraduate/artificial-intelligence-computer-science-with-integrated-foundation-bsc"],
+   ["Sorbonne University Abu Dhabi","Bachelor in Mathematics — Data Science for Artificial Intelligence","https://www.sorbonne.ae/program/bachelor-in-mathematics"]]}
+];
+$("mixl").innerHTML=MX.map(m=>'<article class="card mixc" style="--a:'+m.a+';--b:'+m.b+'"><div class="eq"><span>'+m.l+'</span> + <i>'+m.r+'</i></div><p>'+m.d+'</p><div class="grid2">'+
+  '<div class="box"><h4>Jobs</h4>'+li(m.jobs)+'</div><div class="box"><h4>What you study</h4>'+li(m.core)+'</div>'+
+  '<div class="box wide"><h4>AP courses to take now</h4>'+li(m.ap)+'</div></div>'+
+  '<div class="box"><h4>Degrees taught in the UAE</h4><div class="deg">'+m.deg.map(d=>'<a href="'+d[2]+'"><em>'+esc(d[0])+'</em><b>'+esc(d[1])+'</b><span>Official course page →</span></a>').join("")+'</div></div></article>').join("");
+
+/* ---------- verified online certificates ---------- */
+const CT=[
+ {t:"Financial Engineering and Risk Management",w:"Columbia University · Coursera",k:"mf",lv:"University",
+  d:"5 courses: pricing options and derivatives, portfolio optimisation and computational methods in Python. Real quant finance.",
+  v:"Shareable Coursera certificate · intermediate · about 2 months at 10 hours a week",u:"https://www.coursera.org/specializations/financialengineering"},
+ {t:"Topics in Mathematics with Applications in Finance (18.S096)",w:"MIT OpenCourseWare",k:"mf",lv:"University",free:1,
+  d:"MIT maths lectures (linear algebra, probability, stochastic processes) mixed with lectures from finance professionals: Black–Scholes, Value at Risk, yield curves.",
+  v:"Free lectures and notes · no certificate (great for learning)",u:"https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/"},
+ {t:"Investment Foundations Certificate",w:"CFA Institute",k:"mf",lv:"Grade 12+",
+  d:"The basics of markets, financial statements and ethics, similar in topics to CFA Level I. A strong first step towards the CFA.",
+  v:"Online test (100 questions) + digital badge · USD 350, or USD 79 for full-time students",u:"https://www.cfainstitute.org/programs/investment-foundations-certificate"},
+ {t:"Exam P (Probability) and Exam FM (Financial Mathematics)",w:"Society of Actuaries (SOA)",k:"mf",lv:"University",
+  d:"The first official actuarial exams. Many actuarial internships go to students who have already passed P or FM.",
+  v:"Official professional exams · 3-hour multiple choice, computer-based · exam fee applies",u:"https://soa.org/education/overview"},
+ {t:"Business and Financial Modeling",w:"Wharton (University of Pennsylvania) · Coursera",k:"mf",lv:"Grade 12+",
+  d:"5 courses on building spreadsheet models: forecasting, risk, regression and financial decisions, with a capstone project.",
+  v:"Career certificate from the University of Pennsylvania (shareable)",u:"https://www.coursera.org/specializations/wharton-business-financial-modeling"},
+ {t:"Financial Markets",w:"Yale University · Coursera",k:"mf",lv:"Grade 11+",
+  d:"Nobel Prize winner Robert Shiller explains risk, stocks, bonds, banks and insurance. Beginner level; 2.4 million+ learners.",
+  v:"Free to audit · paid certificate (financial aid available)",u:"https://www.coursera.org/learn/financial-markets-global"},
+ {t:"Bloomberg Market Concepts (BMC)",w:"Bloomberg for Education",k:"mf",lv:"University",
+  d:"About 8 hours of self-paced lessons on economics, currencies, bonds and equities using the Bloomberg Terminal.",
+  v:"Certificate of completion · free on a Bloomberg Terminal (many universities have one)",u:"https://portal.bloombergforeducation.com/"},
+ {t:"CS50x: Introduction to Computer Science",w:"Harvard University · edX",k:"mc",lv:"Grade 9+",free:1,
+  d:"Harvard’s famous first course: algorithms, C, Python, SQL and web. Follow with CS50 AI or CS50 Python.",
+  v:"Free certificate (unique URL) or paid verified edX certificate",u:"https://cs50.harvard.edu/x/"},
+ {t:"Mathematics for Machine Learning and Data Science",w:"DeepLearning.AI · Coursera",k:"mc",lv:"Grade 11+",
+  d:"Beginner-friendly: the linear algebra, calculus and probability behind AI, practised in Python labs.",
+  v:"Career certificate from DeepLearning.AI (shareable) · needs basic Python",u:"https://www.coursera.org/specializations/mathematics-for-machine-learning-and-data-science"},
+ {t:"Mathematics for Machine Learning",w:"Imperial College London · Coursera",k:"mc",lv:"Grade 12+",
+  d:"3 courses: linear algebra, multivariate calculus and PCA, using Python and Jupyter. Best after AP Calculus.",
+  v:"Shareable Coursera certificate",u:"https://www.coursera.org/specializations/mathematics-machine-learning"},
+ {t:"Machine Learning Specialization",w:"Stanford University & DeepLearning.AI · Coursera",k:"mc",lv:"Grade 12+",
+  d:"Andrew Ng’s beginner course: regression, neural networks, decision trees and recommender systems in Python.",
+  v:"Career certificate from Stanford (shareable) · 3 courses",u:"https://www.coursera.org/specializations/machine-learning-introduction"},
+ {t:"Data Analytics Professional Certificate",w:"Google · Coursera",k:"mc",lv:"Grade 11+",
+  d:"Spreadsheets, SQL, R and dashboards for entry-level data analyst jobs. Useful with any maths degree.",
+  v:"Professional certificate from Google (shareable)",u:"https://www.coursera.org/professional-certificates/google-data-analytics"}
+];
+let ck="all";
+$("cf").innerHTML=[["all","All"],["mf","Maths + Finance"],["mc","Maths + Computer Science"],["free","Free"]].map(([k,l])=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(k==="all")+'">'+l+'</button>').join("");
+function drawC(){$("certl").innerHTML=CT.filter(c=>ck==="all"||(ck==="free"?c.free:c.k===ck)).map(c=>'<article class="card cert"><span class="who">'+esc(c.w)+'</span><h3>'+esc(c.t)+'</h3><div class="badges"><span class="'+c.k+'">'+(c.k==="mf"?"Maths + Finance":"Maths + CS")+'</span><span>'+c.lv+'</span>'+(c.free?'<span class="fr">Free</span>':'')+'</div><p>'+esc(c.d)+'</p><div class="ver">✔ '+esc(c.v)+'</div><a class="go" href="'+c.u+'">Official page →</a></article>').join("");}
+$("cf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ck=b.dataset.k;$("cf").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));drawC();});
+drawC();
+
 /* ---------- sources ---------- */
 const S=[
  ["Gulf News: UAE needs 1 million more workers by 2030 (ServiceNow & Pearson)","https://gulfnews.com/business/uae-needs-1-million-more-workers-by-2030-here-are-the-top-sectors-driving-the-hiring-surge-1.500382341"],
@@ -521,7 +638,13 @@ const S=[
  ["KHDA: US (American) curriculum guidance","https://web.khda.gov.ae/en/Educational-Consultation-for-Parents/US-(American)-Curriculum"],
  ["UAE Ministry of Education: certificate equivalency guide","https://www.moe.gov.ae/en/guides/Documents/Equivalency%202025/Guide%20to%20Academic%20certificate%20equivalency-private%20schools-En%20(1).pdf"],
  ["u.ae: admission of UAE nationals (NAPO)","https://u.ae/en/information-and-services/education/higher-education/joining-higher-education-institutions-/admission-to-colleges"],
- ["GDRFA Dubai: Golden residency for top students","https://gdrfad.gov.ae/en/node/13917"]
+ ["GDRFA Dubai: Golden residency for top students","https://gdrfad.gov.ae/en/node/13917"],
+ ["Khalifa University: Department of Mathematics (Financial Mathematics concentration)","https://www.ku.ac.ae/department-of-mathematics/"],
+ ["AUS: Department of Mathematics and Statistics","https://www.aus.edu/node/99041"],
+ ["UAEU: BSc in the Mathematics of Data Science","https://uaeu.ac.ae/en/catalog/undergraduate/programs/bachelor-of-science-in--the-mathematics-of-data-science.shtml"],
+ ["CFA Institute: Investment Foundations Certificate (student price)","https://www.cfainstitute.org/discover/investment-foundations-certificate-students"],
+ ["Harvard CS50: courses and certificates","https://cs50.harvard.edu/x/courses/"],
+ ["Society of Actuaries: education overview","https://soa.org/education/overview"]
 ];
 $("srcl").innerHTML=S.map(([t,u])=>'<li><a href="'+u+'">'+esc(t)+'</a></li>').join("")+U.map(u=>'<li><a href="'+u.s+'">'+esc(u.n)+': scholarships</a></li>').join("");
 })();
