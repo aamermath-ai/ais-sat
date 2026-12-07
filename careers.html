@@ -16,17 +16,27 @@
 <style>
 :root{--bg:#05060B;--s1:#0C1020;--s2:#121833;--line:rgba(170,190,255,.14);--ink:#F2F5FF;--ink2:#B9C3DD;--muted:#8A95B4;--mint:#3FE6C1;--vio:#8C8DFF;--gold:#FFD27A;--red:#FF5A6A;--blue:#5DB4FF;--pink:#FF8FB1;--f-d:"Unbounded",Inter,system-ui,sans-serif;--f-u:Inter,system-ui,-apple-system,Arial,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:170px}
 body{margin:0;background:radial-gradient(60% 40% at 10% 0%,rgba(140,141,255,.14),transparent 70%),radial-gradient(50% 40% at 100% 8%,rgba(63,230,193,.10),transparent 70%),var(--bg);color:var(--ink);font:16px/1.6 var(--f-u);-webkit-font-smoothing:antialiased}
 a{color:var(--mint)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(5,6,11,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 1.05rem var(--f-d);letter-spacing:-.02em}
-.brand img{width:32px;height:32px;border-radius:9px}
-nav.jump{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
-nav.jump a{color:var(--ink2);text-decoration:none;font-size:.86rem;font-weight:600;padding:8px 11px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
-nav.jump a:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(14,18,40,.96),rgba(6,8,16,.94));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.top .hrow{display:flex;align-items:center;gap:16px;min-height:74px}
+.hcta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;color:#04120E;background:linear-gradient(135deg,#3FE6C1,#7CF0D6);box-shadow:0 0 0 1px rgba(63,230,193,.5),0 8px 26px rgba(63,230,193,.35);transition:transform .2s}
+.hcta:hover{transform:translateY(-2px)}
+.navwrap{padding-bottom:12px}
+.hline{height:3px;background:linear-gradient(90deg,#3FE6C1,#5DB4FF,#8C8DFF,#FF8FB1,#FFD27A,#3FE6C1);background-size:200% 100%;animation:hl 8s linear infinite}
+@keyframes hl{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.hline{animation:none}}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:13px;box-shadow:0 0 18px rgba(93,180,255,.35)}
+.brand b{display:block;font:800 1.55rem/1.1 var(--f-d);letter-spacing:-.03em;background:linear-gradient(100deg,#fff,#BFE6FF 50%,#3FE6C1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+nav.jump{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+nav.jump a{color:var(--ink);text-decoration:none;font-size:.86rem;line-height:1.2;font-weight:700;padding:8px 6px;border-radius:14px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-bottom:3px solid var(--c);transition:transform .2s,background .2s,box-shadow .2s}
+nav.jump a .ic{font-size:1.45rem;line-height:1}
+nav.jump a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 30%,transparent)}
+nav.jump a.on{background:var(--c);color:#05060B;box-shadow:0 6px 22px color-mix(in srgb,var(--c) 45%,transparent)}
 section{padding:60px 0 20px}
 .k{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 h1,h2,h3{font-family:var(--f-d);letter-spacing:-.03em;margin:0}
@@ -174,11 +184,16 @@ footer a{color:var(--ink2)}
 @media (max-width:760px){
   #bg{display:none!important}
   .wrap{padding:0 16px}
-  header.top .wrap{padding-top:6px;padding-bottom:6px;gap:6px}
-  nav.jump{display:flex!important;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 12px 4px;width:calc(100% + 32px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .top .hrow{min-height:60px;gap:10px}
+  .brand img{width:38px;height:38px}.brand b{font-size:1.25rem}.brand small{font-size:.66rem}
+  .hcta{white-space:nowrap;min-height:40px;padding:0 14px;font-size:.85rem}
+  .navwrap{padding-bottom:8px}
+  nav.jump{display:flex!important;grid-template-columns:none;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 12px 4px;width:calc(100% + 32px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   nav.jump::-webkit-scrollbar{display:none}
-  nav.jump a{flex:none;background:rgba(255,255,255,.06);font-size:.84rem;min-height:38px;padding:6px 12px}
-  html{scroll-padding-top:116px}
+  nav.jump a{flex:none;flex-direction:row;gap:7px;font-size:.9rem;min-height:42px;padding:0 13px}
+  nav.jump a .ic{font-size:1.1rem}
+  .brand small{display:none}
+  html{scroll-padding-top:130px}
   .hero{padding:30px 0 8px}
   h1{font-size:2.05rem;line-height:1.12}
   p.lead{font-size:1rem}
@@ -217,12 +232,12 @@ footer a{color:var(--ink2)}
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<header class="top" id="top"><div class="wrap">
-  <a class="brand" href="index.html#home"><img src="favicon.svg" alt="">Omega</a>
-  <nav class="jump" aria-label="Sections">
-    <a href="#start">Start here</a><a href="#careers">Careers</a><a href="#mix">Mixed degrees</a><a href="#certs">Certificates</a><a href="#fast">Job-ready routes</a><a href="#unis">Universities</a><a href="#finder">Scholarship finder</a><a href="#timeline">Timeline</a><a href="#emirati">Emirati students</a>
-  </nav>
-</div></header>
+<header class="top" id="top"><div class="wrap hrow">
+  <a class="brand" href="index.html#home"><img src="favicon.svg" alt=""><span><b>Omega</b><small>Careers after Grade 12 · UAE</small></span></a>
+  <a class="hcta" href="#finder">💰 Find my scholarships</a>
+</div>
+<div class="wrap navwrap"><nav class="jump" aria-label="Sections"><a href="#start" data-nav="start" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">🚀</span>Start here</a><a href="#careers" data-nav="careers" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">💼</span>Careers</a><a href="#mix" data-nav="mix" style="--c:#FFD27A"><span class="ic" aria-hidden="true">➗</span>Maths + Finance / CS</a><a href="#certs" data-nav="certs" style="--c:#8C8DFF"><span class="ic" aria-hidden="true">🎓</span>Certificates</a><a href="#fast" data-nav="fast" style="--c:#FF9F43"><span class="ic" aria-hidden="true">⚡</span>Job-ready routes</a><a href="#unis" data-nav="unis" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">🏛️</span>Universities</a><a href="#finder" data-nav="finder" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">💰</span>Scholarship finder</a><a href="#timeline" data-nav="timeline" style="--c:#FF8FB1"><span class="ic" aria-hidden="true">🗓️</span>Timeline</a><a href="#emirati" data-nav="emirati" style="--c:#FF5A6A"><span class="ic" aria-hidden="true">🇦🇪</span>Emirati students</a></nav></div>
+<div class="hline" aria-hidden="true"></div></header>
 
 <main>
 <section class="hero"><div class="wrap">
@@ -866,6 +881,11 @@ secs.forEach(sec=>sec.querySelector(".shd").addEventListener("click",e=>{if(!mq.
 function openFor(id){const t=document.getElementById(id);const sec=t&&t.closest("section.sec");if(sec&&sec.classList.contains("closed"))setOpen(sec,true);}
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(id)openFor(id);},true);
 if(location.hash)openFor(location.hash.slice(1));
+
+/* ---------- highlight the menu button of the section on screen ---------- */
+const navA=[...document.querySelectorAll("nav.jump a[data-nav]")];
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){navA.forEach(a=>{const on=a.dataset.nav===e.target.id;a.classList.toggle("on",on);if(on&&mq.matches)a.scrollIntoView({block:"nearest",inline:"center"});});}});},{rootMargin:"-45% 0px -50% 0px"});
+  navA.forEach(a=>{const t=document.getElementById(a.dataset.nav);if(t)io.observe(t);});}
 
 /* ---------- sources ---------- */
 const S=[
