@@ -182,6 +182,8 @@ print('worksheets:',len([f for f in os.listdir(S+'/worksheets') if f.endswith('.
 os.makedirs(OUT+'/assets/future',exist_ok=True)
 for f in os.listdir(S+'/media/future'): shutil.copyfile(S+'/media/future/'+f, OUT+'/assets/future/'+f)
 open(OUT+'/future.html','w').write(csp(open(S+'/future.html').read(), "", None, "strict-origin-when-cross-origin"))
+# ---- Careers after Grade 12 (UAE careers, majors, universities, scholarship finder): careers.html, with the Translate button for ELLs
+open(OUT+'/careers.html','w').write(csp(add_translate(open(S+'/careers.html').read()), GT_NET, None, "strict-origin-when-cross-origin", scripts=GT_JS, styles=GT_CSS, imgs=GT_IMG, inline=True))
 adm=open(S+'/admin.html').read()
 open(OUT+'/admin.html','w').write(csp(adm, GS, None, "no-referrer"))   # private usage dashboard (needs the admin key)
 r=open(OUT+'/README.md').read()

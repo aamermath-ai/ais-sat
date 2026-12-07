@@ -10,6 +10,12 @@ A free Digital SAT practice website for students of the American International S
 
 ---
 
+## Careers page (careers.html)
+
+- **What it is:** a one-stop guide for American curriculum students in the UAE after Grade 12: secure UAE careers (with sources), majors, AP courses, first jobs, certificates, job-ready routes, 16 UAE universities with entry rules and scholarship criteria, a scholarship finder (type your % / GPA / SAT), a Grade 9–12 timeline, Emirati routes and the Golden Visa.
+- **How students reach it:** the fourth card, **Careers**, on the home screen next to Worksheets, SAT and ACT.
+- **Editing:** `source/careers.html`. Universities are in the `U` list, career fields in `F`, job-ready routes in `R`, sources in `S`; the finder rules are in `find()`. Scholarship bands change every year: re-check them each autumn. Rebuild with `python3 source/build.py`.
+
 ## Future Ready page (future.html)
 
 - **What it is:** a student page on world news, the big problems ahead, and step-by-step career paths with free courses, projects and UAE universities.

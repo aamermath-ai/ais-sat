@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rDHv7EkJEw+wUoAih2tkGc5MaDXTT4zcfIa5psoDZ5o=' 'sha256-frO9GM2PzKDhPuzFfye/Jmn88h+/gl/acyVLCWRQ6NM=' 'sha256-3NgA5FoBqKLJakKwiXoUegSwQCrubXthT+ErugOfxeQ=' 'sha256-CzDjdyDefc1roLkg3p+fTN3G3NTKli8Fh71aeXMZ4yk=' 'sha256-S+GTTyW0McHAQZAHv87GCYqlsPaBvYYFfQTVpHuS7RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.desmos.com https://sceptrell.github.io; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rDHv7EkJEw+wUoAih2tkGc5MaDXTT4zcfIa5psoDZ5o=' 'sha256-2XpuJeSGF+jtzNRWw24/gWA2MJeUKINPzqEeKVF5KJw=' 'sha256-3NgA5FoBqKLJakKwiXoUegSwQCrubXthT+ErugOfxeQ=' 'sha256-CzDjdyDefc1roLkg3p+fTN3G3NTKli8Fh71aeXMZ4yk=' 'sha256-S+GTTyW0McHAQZAHv87GCYqlsPaBvYYFfQTVpHuS7RE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://www.youtube-nocookie.com https://www.desmos.com https://sceptrell.github.io; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Omega SAT: free adaptive Digital SAT practice. The last word in math.">
@@ -809,13 +809,16 @@ html:not([data-theme="night"]) .gate{background:radial-gradient(70% 60% at 50% 0
 .gate-note{max-width:60ch;font-size:1.06rem;line-height:1.7;color:var(--ink-2)}
 .gate-q{margin:4px 0 6px;max-width:56ch;font-family:var(--f-display);font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:600;letter-spacing:-.01em;line-height:1.35;color:var(--ink)}
 .gate-q cite{display:block;margin-top:6px;font-family:var(--f-ui);font-style:normal;font-size:.84rem;font-weight:600;color:var(--muted)}
-.gate-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;margin-top:6px}
+.gate-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;margin-top:6px}
 .gate-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:24px;border-radius:24px;border:1px solid var(--line);color:var(--ink);text-decoration:none!important;background:var(--surface);box-shadow:0 20px 50px rgba(0,0,0,.25);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .gate-card:hover{transform:translateY(-4px);box-shadow:0 28px 60px rgba(0,0,0,.35)}
 .gate-card.sat{background:radial-gradient(120% 120% at 0% 0%,rgba(10,132,255,.28),transparent 60%),var(--surface)}
 .gate-card.act{background:radial-gradient(120% 120% at 100% 0%,rgba(255,180,67,.28),transparent 60%),var(--surface)}
 .gate-card.ws{background:radial-gradient(120% 120% at 0% 0%,rgba(52,199,89,.26),transparent 60%),var(--surface)}
 .gate-card.ws b{color:var(--good);font-size:2.3rem}
+.gate-card.cr{background:radial-gradient(120% 120% at 100% 0%,rgba(140,141,255,.30),transparent 60%),var(--surface)}
+.gate-card.cr b{color:#A9AAFF;font-size:2.3rem}
+@media (max-width:1100px) and (min-width:901px){.gate-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gate-card b{font-family:var(--f-display);font-size:3rem;letter-spacing:-.05em;line-height:1}
 .gate-card.sat b{color:var(--accent)}.gate-card.act b{color:var(--gold)}
 .gc-k{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
@@ -825,7 +828,7 @@ html:not([data-theme="night"]) .gate{background:radial-gradient(70% 60% at 50% 0
 [data-theme="night"] .gate-card{backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);background-color:rgba(10,15,30,.7)}
 @media (prefers-reduced-motion:no-preference){.gate-in>*{animation:gateUp .7s cubic-bezier(.2,.8,.2,1) both}.gate-in>*:nth-child(2){animation-delay:.05s}.gate-in>*:nth-child(3){animation-delay:.1s}.gate-in>*:nth-child(4){animation-delay:.18s}.gate-in>*:nth-child(5){animation-delay:.26s}.gate-in>*:nth-child(6){animation-delay:.34s}.gate-in>*:nth-child(7){animation-delay:.42s}}
 @keyframes gateUp{from{opacity:0;transform:translateY(14px)}}
-@media (max-width:900px){.gate-cards{grid-template-columns:minmax(0,1fr)}.gate-card{padding:20px}.gate-card b,.gate-card.ws b{font-size:2.4rem}}
+@media (max-width:900px){.gate-cards{grid-template-columns:minmax(0,1fr)}.gate-card{padding:20px}.gate-card b,.gate-card.ws b,.gate-card.cr b{font-size:2.4rem}}
 /* ---------- creator credit + profile ---------- */
 html.no-creator .credit,html.no-creator .sitefoot a,html.no-creator #v-creator{display:none!important}
 html.no-creator .sitefoot{justify-content:center}
@@ -1682,6 +1685,7 @@ a.brand-row:hover{opacity:.85}
       <a class="gate-card ws" id="gate-ws" href="worksheets.html"><span class="gc-k">Grades 6–12</span><b>Worksheets</b><span class="gc-d">Interactive class worksheets by grade, term and module, with hints, worked steps and a score</span><i>Open worksheets →</i></a>
       <button class="gate-card sat" id="gate-sat"><span class="gc-k">Digital SAT</span><b>SAT</b><span class="gc-d">Adaptive practice, Desmos, formulas, 2,900+ Hard questions and university guidance</span><i>Start SAT prep →</i></button>
       <a class="gate-card act" id="gate-act" href="act.html"><span class="gc-k">Enhanced ACT</span><b>ACT</b><span class="gc-d">Real timed sections: English, Math, Reading and optional Science, scored 1–36</span><i>Start ACT prep →</i></a>
+      <a class="gate-card cr" id="gate-cr" href="careers.html"><span class="gc-k">After Grade 12 · UAE</span><b>Careers</b><span class="gc-d">Secure UAE careers, the major to study, universities and the marks you need for each scholarship</span><i>Plan my future →</i></a>
     </div>
     <a class="fr-band" href="future.html" id="gate-fr">
       <span class="fr-live"><i></i>New · Future Ready</span>
@@ -1701,7 +1705,7 @@ a.brand-row:hover{opacity:.85}
       <div class="rv-h"><div><h2 id="rv-t">What our community says</h2><p id="fbk-avg"></p></div><button type="button" class="rv-btn" data-fbk-open="feedback">Write a review</button></div>
       <div class="rv-list" id="fbk-list"></div>
     </section>
-    <p class="gate-foot">Free for every student · You can switch between Worksheets, SAT and ACT at any time. · <a href="#" data-fbk-open="feedback">Share feedback or a concern</a></p>
+    <p class="gate-foot">Free for every student · You can switch between Worksheets, SAT, ACT and Careers at any time. · <a href="#" data-fbk-open="feedback">Share feedback or a concern</a></p>
   </div>
 </div>
 <div class="frpop" id="frpop" hidden role="dialog" aria-modal="true" aria-labelledby="frpop-t" aria-describedby="frpop-d">
@@ -2955,7 +2959,7 @@ document.querySelectorAll(".gtable").forEach(t=>{const h=[...t.querySelectorAll(
   if(location.hash==="#home"||(!seen&&(!location.hash||location.hash==="#")))show();
   window.addEventListener("hashchange",()=>{if(location.hash==="#home")show();else if(!$("gate").hidden)hide();});
   $("gate-sat").addEventListener("click",()=>{done();if(location.hash==="#home")location.hash="#today";hide();play("open");});
-  $("gate-act").addEventListener("click",done);$("gate-ws").addEventListener("click",done);})();
+  $("gate-act").addEventListener("click",done);$("gate-ws").addEventListener("click",done);$("gate-cr").addEventListener("click",done);})();
 /* ---------- "Do you know what happened?" pop-up on the home screen (once a day; links to future.html) ---------- */
 (function(){if(EXAM||VIEW)return;const pop=$("frpop");if(!pop)return;const KEY="omega-frpop-day";let last=null;
   const today=new Date().toISOString().slice(0,10);
