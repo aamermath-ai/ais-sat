@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'sha256-3cD6NixTzxRZkLz1ObsmblFaHJi/4L43DPB93a+nfDU=' 'sha256-xCjEyz16IcR7fF2r1IePC8McPM0xk9ocBXYWQVIX63E=' 'strict-dynamic' 'unsafe-eval'"><script>window.__v=[];document.addEventListener("securitypolicyviolation",function(e){__v.push(e.violatedDirective+" | "+e.blockedURI+" | "+(e.sample||""))});</script></head><body><p>The slope of the line is two. Find the y-intercept of the graph.</p>
+<!-- ===== Omega translate (ELL support): Persian, Russian, Arabic, Urdu, Hindi. Added to every worksheet by build.py.
+     Google Translate loads only after a student picks a language; the choice is remembered on this device for every worksheet. ===== -->
+<style>
+#omt{position:fixed;z-index:98;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));font:600 15px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+#omt-btn{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border:0;border-radius:999px;background:#1f6fd1;color:#fff;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(10,30,70,.28)}
+#omt-btn:hover{background:#185bb0}#omt-btn:focus-visible{outline:3px solid #ffc000;outline-offset:2px}
+#omt-btn svg{width:22px;height:22px;flex:none}
+#omt-menu{position:absolute;left:0;bottom:56px;width:248px;max-height:calc(100vh - 100px);overflow-y:auto;padding:10px;border-radius:16px;background:#fff;color:#15191c;box-shadow:0 14px 40px rgba(10,30,70,.3);border:1px solid #dfe5ec}
+#omt-menu[hidden]{display:none}
+#omt-menu .omt-h{padding:4px 8px 8px;font-size:13px;color:#5b6673;font-weight:600}
+#omt-menu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;margin:2px 0;padding:10px 12px;border:0;border-radius:10px;background:none;color:inherit;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;cursor:pointer;text-align:left}
+#omt-menu button small{font-size:13px;font-weight:500;color:#5b6673}
+#omt-menu button:hover{background:#eef4fc}
+#omt-menu button[aria-checked="true"]{background:#1f6fd1;color:#fff}#omt-menu button[aria-checked="true"] small{color:#dce9fb}
+#omt-menu .omt-note{margin:8px 8px 2px;font-size:12px;font-weight:500;color:#5b6673}
+#omt-msg{position:absolute;left:0;bottom:56px;width:248px;padding:10px 12px;border-radius:12px;background:#b3261e;color:#fff;font-size:14px;font-weight:500}
+#omt-msg[hidden],#omt-ge{display:none}
+/* keep Google's own bar, tooltip and highlight out of the worksheet */
+iframe.skiptranslate,body>.skiptranslate,#goog-gt-tt,.goog-te-banner-frame,.goog-te-balloon-frame,[class*="VIpgJd-ZVi9od-ORHb"],[class*="VIpgJd-yAWNEb-L7lbkb"]{display:none!important}
+html body{top:0!important}
+.goog-text-highlight,[class*="VIpgJd-yAWNEb-VIpgJd"]{background:none!important;box-shadow:none!important}
+@media print{#omt{display:none!important}}
+</style>
+<div id="omt" class="notranslate" translate="no">
+<div id="omt-msg" role="status" hidden></div>
+<div id="omt-menu" role="menu" aria-label="Translate this worksheet" hidden>
+<div class="omt-h">Read this worksheet in:</div>
+<button type="button" role="menuitemradio" data-l="en">English <small>original</small></button>
+<button type="button" role="menuitemradio" data-l="fa">فارسی <small>Persian</small></button>
+<button type="button" role="menuitemradio" data-l="ru">Русский <small>Russian</small></button>
+<button type="button" role="menuitemradio" data-l="ar">العربية <small>Arabic</small></button>
+<button type="button" role="menuitemradio" data-l="ur">اردو <small>Urdu</small></button>
+<button type="button" role="menuitemradio" data-l="hi">हिन्दी <small>Hindi</small></button>
+<p class="omt-note">Translated by Google. The maths stays the same. Your answers are kept.</p>
+</div>
+<button id="omt-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="omt-menu" title="Translate this worksheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg><span id="omt-cur">Translate</span></button>
+<div id="omt-ge"></div>
+</div>
+<script>
+(function(){
+var NAMES={en:"Translate",fa:"فارسی",ru:"Русский",ar:"العربية",ur:"اردو",hi:"हिन्दी"},KEY="omega-lang",loaded=false;
+var $=function(id){return document.getElementById(id)},btn=$("omt-btn"),menu=$("omt-menu"),msg=$("omt-msg");
+function getLang(){try{var l=localStorage.getItem(KEY);return NAMES[l]?l:"en";}catch(e){return "en";}}
+function setLang(l){try{if(l==="en")localStorage.removeItem(KEY);else localStorage.setItem(KEY,l);}catch(e){}}
+function cookie(l){
+  var v="googtrans="+(l==="en"?"":"/en/"+l)+";path=/"+(l==="en"?";expires=Thu, 01 Jan 1970 00:00:00 GMT":""),h=location.hostname;
+  document.cookie=v;
+  if(h&&h.indexOf(".")>0){document.cookie=v+";domain="+h;document.cookie=v+";domain=."+h;}
+}
+/* maths, graphs and answer boxes are never translated */
+var KEEP=".katex,.katex-display,.MathJax,mjx-container,math,svg,canvas,code,pre,input,textarea,select,[contenteditable]";
+function keep(root){if(!root||!root.querySelectorAll)return;var a=root.querySelectorAll(KEEP);for(var i=0;i<a.length;i++){if(!a[i].hasAttribute("translate")){a[i].setAttribute("translate","no");a[i].classList.add("notranslate");}}}
+var mo=null;
+function guard(){keep(document.body);if(mo||!window.MutationObserver)return;mo=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType===1){if(n.matches&&n.matches(KEEP)&&!n.hasAttribute("translate")){n.setAttribute("translate","no");n.classList.add("notranslate");}keep(n);}}});mo.observe(document.body,{childList:true,subtree:true});}
+function show(l){
+  $("omt-cur").textContent=NAMES[l];
+  var b=menu.querySelectorAll("button[data-l]");for(var i=0;i<b.length;i++)b[i].setAttribute("aria-checked",b[i].getAttribute("data-l")===l?"true":"false");
+}
+function fail(){msg.textContent="Translation could not load. Check the internet and try again.";msg.hidden=false;setTimeout(function(){msg.hidden=true;},6000);}
+function load(){
+  if(loaded)return;loaded=true;
+  window.omtInit=function(){try{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"fa,ru,ar,ur,hi",autoDisplay:false},"omt-ge");}catch(e){fail();}};
+  var s=document.createElement("script");s.src="https://translate.google.com/translate_a/element.js?cb=omtInit";s.async=true;
+  s.onerror=function(){loaded=false;fail();};document.head.appendChild(s);
+}
+/* once Google's (hidden) language box exists, point it at the chosen language */
+function apply(l,tries){
+  var c=document.querySelector("select.goog-te-combo");
+  if(c&&c.options.length>1){if(c.value!==l){c.value=l;c.dispatchEvent(new Event("change"));}return;}
+  if((tries||0)<60)setTimeout(function(){apply(l,(tries||0)+1);},250);
+}
+function choose(l){
+  menu.hidden=true;btn.setAttribute("aria-expanded","false");
+  if(l===getLang())return;
+  setLang(l);cookie(l);show(l);
+  if(l==="en"){location.reload();return;}   /* back to the original English page (answers are saved on this device) */
+  guard();load();apply(l);
+}
+btn.addEventListener("click",function(e){e.stopPropagation();var o=menu.hidden;menu.hidden=!o;msg.hidden=true;btn.setAttribute("aria-expanded",o?"true":"false");});
+menu.addEventListener("click",function(e){var b=e.target.closest("button[data-l]");if(b){e.stopPropagation();choose(b.getAttribute("data-l"));}});
+document.addEventListener("click",function(e){if(!menu.hidden&&!$("omt").contains(e.target)){menu.hidden=true;btn.setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden){menu.hidden=true;btn.setAttribute("aria-expanded","false");btn.focus();}});
+var start=getLang();show(start);
+if(start!=="en"){cookie(start);var go=function(){guard();load();apply(start);};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();}
+})();
+</script>
+</body></html>
