@@ -16,6 +16,12 @@ A free Digital SAT practice website for students of the American International S
 - **How students reach it:** a "Do you know what happened?" pop-up on the home screen (shown once a day per device) and a red **Future Ready** band under the Worksheets, SAT and ACT cards.
 - **Editing:** the page is `source/future.html` (problems in the `P` list, pathways in `PW`). Its poster and video are in `source/media/future/`. Rebuild with `python3 source/build.py`.
 
+## Translate button on worksheets (ELL support)
+
+- **What it is:** every worksheet (lesson worksheets, builder worksheets `w.html` and term revision) has a blue **Translate** button at the bottom left. Students choose **Persian, Russian, Arabic, Urdu or Hindi**, or **English** to go back to the original.
+- **How it works:** Google Translate is loaded only after a student picks a language. Maths (KaTeX), graphs and answer boxes are not translated. The choice is remembered on that device for every worksheet.
+- **Editing:** `source/translate.html` (languages are the buttons and `includedLanguages`). `source/build.py` adds it to every worksheet page, so new worksheets get it automatically. Keep it on all Omega worksheets.
+
 ## Worksheet builder (contributors)
 
 - **Giving someone access:**

@@ -69,15 +69,25 @@ head='''<!doctype html>
 src=head+src.replace('</style>\n','</style>\n</head>\n<body>\n',1)+'</body>\n</html>\n'
 # ---- security: strict Content Security Policy (only our own scripts run; only listed services are contacted)
 import re, hashlib, base64
-def csp(html, connect, frames, referrer, scripts="", styles="", fonts=""):
+def csp(html, connect, frames, referrer, scripts="", styles="", fonts="", imgs=""):
     hashes=" ".join("'sha256-"+base64.b64encode(hashlib.sha256(m.encode()).digest()).decode()+"'"
                     for m in re.findall(r"<script>(.*?)</script>", html, re.S))
     pol=("default-src 'self'; script-src "+hashes+(" "+scripts if scripts else "")+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com"+(" "+styles if styles else "")+"; "
-         "font-src https://fonts.gstatic.com"+(" "+fonts if fonts else "")+"; img-src 'self' data:; media-src 'self'; connect-src 'self' "+connect+"; "
+         "font-src https://fonts.gstatic.com"+(" "+fonts if fonts else "")+"; img-src 'self' data:"+(" "+imgs if imgs else "")+"; media-src 'self'; connect-src 'self' "+connect+"; "
          "frame-src "+(frames or "'none'")+"; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
     meta='<meta http-equiv="Content-Security-Policy" content="'+pol+'">\n<meta name="referrer" content="'+referrer+'">\n'
     return html.replace('<meta charset="utf-8">\n','<meta charset="utf-8">\n'+meta,1)
 GS="https://script.google.com https://script.googleusercontent.com"
+# Omega translate (source/translate.html): Google Translate for ELLs, on every worksheet page. These hosts are only contacted after a student picks a language.
+translate_widget=open(S+"/translate.html").read()
+GT_JS="https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com"
+GT_CSS="https://translate.googleapis.com https://www.gstatic.com"
+GT_IMG="https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://www.google.com"
+GT_NET="https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com"
+def add_translate(html):
+    i=html.rfind('</body>'); assert i>0
+    return html[:i]+translate_widget+html[i:]
+def j(*a): return " ".join(x for x in a if x)
 calc_widget=open(S+'/calculator.html').read()   # the shared scientific calculator (button + panel + how-to video)
 fx_widget=open(S+'/omega-fx.html').read()
 def add_fx(html):
@@ -124,9 +134,9 @@ for f in sorted(os.listdir(S+'/worksheets')):
         w=open(S+'/worksheets/'+f).read()
         i=w.rfind('</body>'); assert i>0
         w=w[:i]+kit.replace('@@QR@@','qr/'+f[:-5]+'.svg').replace('@@URL@@',url)+report+w[i:]
-        w=add_calc(w,'../')
+        w=add_translate(add_calc(w,'../'))
         KX="https://cdnjs.cloudflare.com" if "KaTeX" in w else ""   # calculus worksheets typeset maths with KaTeX
-        open(OUT+'/worksheets/'+f,'w').write(csp(w, GS, None, "strict-origin-when-cross-origin", scripts=KX, styles=KX, fonts=KX))
+        open(OUT+'/worksheets/'+f,'w').write(csp(w, j(GS,GT_NET), None, "strict-origin-when-cross-origin", scripts=j(KX,GT_JS), styles=j(KX,GT_CSS), fonts=KX, imgs=GT_IMG))
 # ---- Exams in lockdown mode: exam.html (students) and exam-print.html (printable scripts for teachers).
 #      The papers themselves are NOT in this repository: they live in the school's Drive/Apps Script.
 KXS="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/"
@@ -146,7 +156,7 @@ rp=open(S+'/revision.html').read().replace('/*@@REV@@*/{}',json.dumps(rev,ensure
 rp=rp.replace('@@STATS_URL@@',STATS_URL).replace('@@LOGO@@',logo)
 i=rp.rfind('</body>'); rp=rp[:i]+report+rp[i:]
 rp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Omega Term 1 revision: real exam practice with step-by-step solutions').replace('href="favicon.svg"','href="../favicon.svg"').replace('href="logo.png"','href="../logo.png"').replace('href="apple-touch-icon.png"','href="../apple-touch-icon.png"')+rp+'</html>\n'
-open(OUT+'/worksheets/revision.html','w').write(csp(add_calc(rp,'../'), GS, None, "strict-origin-when-cross-origin", scripts=KXS+"katex.min.js", styles=KXS+"katex.min.css", fonts=KXS+"fonts/"))
+open(OUT+'/worksheets/revision.html','w').write(csp(add_translate(add_calc(rp,'../')), j(GS,GT_NET), None, "strict-origin-when-cross-origin", scripts=j(KXS+"katex.min.js",GT_JS), styles=j(KXS+"katex.min.css",GT_CSS), fonts=KXS+"fonts/", imgs=GT_IMG))
 # ---- Worksheet builder (contributors upload lessons, edit drafts): build.html
 bp=open(S+'/build.html').read().replace('@@STATS_URL@@',STATS_URL).replace('/*@@SHARED_CSS@@*/',css,1).replace('@@LOGO@@',logo)
 bp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Omega Worksheet builder').replace('<meta name="apple-mobile-web-app-title" content="Omega">','<meta name="apple-mobile-web-app-title" content="Omega">')+bp+'</html>\n'
@@ -155,7 +165,7 @@ open(OUT+'/build.html','w').write(csp(bp, GS, None, "no-referrer"))
 lv=open(S+'/worksheet-live.html').read().replace('@@STATS_URL@@',STATS_URL)
 late='<template id="ws-late">'+kit.replace('@@QR@@','').replace('@@URL@@','')+report+'</template>'
 lv=lv.replace('<!--@@LATE@@-->',late,1).replace('/*@@QRLIB@@*/',open(S+'/vendor/qrcode.js').read(),1)
-open(OUT+'/worksheets/w.html','w').write(csp(add_calc(lv,'../'), GS, None, "strict-origin-when-cross-origin"))
+open(OUT+'/worksheets/w.html','w').write(csp(add_translate(add_calc(lv,'../')), j(GS,GT_NET), None, "strict-origin-when-cross-origin", scripts=GT_JS, styles=GT_CSS, imgs=GT_IMG))
 # ---- Teacher sign-in (Sign in with Google) + worksheet results dashboard
 qrlib=open(S+'/vendor/qrcode.js').read()   # QR Code Generator by Kazuhiko Arase (MIT licence, header kept), for class-code QR codes
 tp=landing(open(S+'/teacher.html').read()).replace('@@STATS_URL@@',STATS_URL).replace('/*@@GRADES@@*/',grades,1)
