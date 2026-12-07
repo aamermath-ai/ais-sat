@@ -79,6 +79,19 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .box.wide{grid-column:1/-1}
 .unis{display:flex;flex-wrap:wrap;gap:6px}
 .unis a{font-size:.85rem;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(93,180,255,.10);border:1px solid rgba(93,180,255,.3);color:#BFE0FF}
+/* section headers, contents, phone layout */
+.shd{display:flex;align-items:flex-start;gap:14px}
+.shd .sht{flex:1;min-width:0}
+.shd .sub{margin-bottom:20px}
+.num{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:800 1rem var(--f-d);color:#0A0A22;background:linear-gradient(135deg,var(--mint),var(--vio));margin-top:4px}
+.tog{display:none}
+.toc{padding:34px 0 0}.toch{font-size:1.2rem;margin:0 0 12px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toc a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.02);min-height:52px}
+.toc a:hover{border-color:rgba(63,230,193,.45)}
+.toc a .num{width:30px;height:30px;border-radius:9px;font-size:.85rem;margin:0}
+.toc a b{display:block;font-size:.93rem;line-height:1.3}.toc a small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+#totop{display:none}
 /* animated background: planes, ethical hacking, accountancy, flower meadow */
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 header.top{z-index:20}main,footer{position:relative;z-index:1}
@@ -158,11 +171,53 @@ footer a{color:var(--ink2)}
 @media (max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.fast{grid-template-columns:repeat(2,minmax(0,1fr))}.fields,.em{grid-template-columns:minmax(0,1fr)}.finder{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.steps,.fast,.grid2{grid-template-columns:minmax(0,1fr)}.tli{grid-template-columns:minmax(0,1fr);gap:4px}.src{columns:1}nav.jump{display:none}}
 @media print{#bg,header.top,.filters,.tools,.finder,#omt{display:none!important}body{background:#fff;color:#000}.card,.box{border-color:#ccc;background:#fff}}
+@media (max-width:760px){
+  #bg{display:none!important}
+  .wrap{padding:0 16px}
+  header.top .wrap{padding-top:6px;padding-bottom:6px;gap:6px}
+  nav.jump{display:flex!important;flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 12px 4px;width:calc(100% + 32px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav.jump::-webkit-scrollbar{display:none}
+  nav.jump a{flex:none;background:rgba(255,255,255,.06);font-size:.84rem;min-height:38px;padding:6px 12px}
+  html{scroll-padding-top:116px}
+  .hero{padding:30px 0 8px}
+  h1{font-size:2.05rem;line-height:1.12}
+  p.lead{font-size:1rem}
+  .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cta .btn{justify-content:center;text-align:center;padding:0 12px;font-size:.9rem;min-height:48px}
+  .facts{grid-template-columns:1fr;gap:10px}.fact b{font-size:1.45rem}
+  .toc ol{grid-template-columns:1fr}
+  section.sec{padding:10px 0}
+  section.sec>.wrap{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 12px}
+  .shd{cursor:pointer;gap:12px}
+  .shd .sht .k{font-size:.7rem}
+  .shd h2{font-size:1.22rem;line-height:1.25;margin:4px 0}
+  .shd .sub{font-size:.9rem;margin:0}
+  .num{width:34px;height:34px;margin-top:2px}
+  .tog{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:64px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--s2);color:var(--mint);font:700 .85rem var(--f-u)}
+  .sec.closed .sbody{display:none}
+  .sec.closed .shd .sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sbody{margin-top:16px}
+  .card{padding:16px;border-radius:16px}
+  .steps,.fast,.certs,.fields,.mix,.em{grid-template-columns:1fr;gap:12px}
+  .grid2{grid-template-columns:1fr}
+  .step{padding-top:52px}
+  .tools{flex-direction:column;align-items:stretch}.tools input{min-width:0}
+  .tw{border:0;overflow:visible}
+  table{min-width:0;display:block}thead{display:none}tbody,tr,td{display:block;width:auto!important}
+  tr{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--s2);padding:4px 0}
+  td{border-bottom:1px solid var(--line);padding:10px 14px}td:last-child{border-bottom:0}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .finder .row{flex-direction:column;gap:0}
+  .r{flex-direction:column;gap:8px}.r .amt{align-self:flex-start}
+  .tli{grid-template-columns:1fr}
+  .src{columns:1}
+  footer{padding:30px 0 100px}
+  #totop{display:grid;place-items:center;position:fixed;right:16px;bottom:16px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--s2);color:var(--ink);font-size:1.3rem;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+}
 </style>
 </head>
 <body>
 <canvas id="bg" aria-hidden="true"></canvas>
-<header class="top"><div class="wrap">
+<header class="top" id="top"><div class="wrap">
   <a class="brand" href="index.html#home"><img src="favicon.svg" alt="">Omega</a>
   <nav class="jump" aria-label="Sections">
     <a href="#start">Start here</a><a href="#careers">Careers</a><a href="#mix">Mixed degrees</a><a href="#certs">Certificates</a><a href="#fast">Job-ready routes</a><a href="#unis">Universities</a><a href="#finder">Scholarship finder</a><a href="#timeline">Timeline</a><a href="#emirati">Emirati students</a>
@@ -183,10 +238,14 @@ footer a{color:var(--ink2)}
   </div>
 </div></section>
 
-<section id="start"><div class="wrap">
-  <span class="k">Start here</span>
-  <h2>6 steps every American curriculum student must do</h2>
-  <p class="sub">Most UAE universities ask for the same things. Do these early and you will not lose a seat or a scholarship.</p>
+<section id="toc" class="toc"><div class="wrap"><div class="card"><h2 class="toch">On this page</h2><ol><li><a href="#start"><span class="num">1</span><span><b>6 steps every American curriculum student must do</b><small>Start here</small></span></a></li><li><a href="#careers"><span class="num">2</span><span><b>Secure careers in the UAE, with the major to choose</b><small>Career explorer</small></span></a></li><li><a href="#mix"><span class="num">3</span><span><b>Maths + Finance and Maths + Computer Science</b><small>Mixed degrees</small></span></a></li><li><a href="#certs"><span class="num">4</span><span><b>Certificates from trusted sources</b><small>Verified online certificates</small></span></a></li><li><a href="#fast"><span class="num">5</span><span><b>Faster, job-ready routes</b><small>Job-oriented routes</small></span></a></li><li><a href="#unis"><span class="num">6</span><span><b>UAE universities: courses, entry and scholarships</b><small>University finder</small></span></a></li><li><a href="#finder"><span class="num">7</span><span><b>What could my marks win?</b><small>Scholarship finder</small></span></a></li><li><a href="#timeline"><span class="num">8</span><span><b>Your plan from Grade 9 to the first day of university</b><small>Timeline</small></span></a></li><li><a href="#emirati"><span class="num">9</span><span><b>Extra routes for UAE nationals</b><small>For Emirati students</small></span></a></li><li><a href="#golden"><span class="num">10</span><span><b>A 95% average can earn a Golden Visa</b><small>Golden Visa</small></span></a></li><li><a href="#sources"><span class="num">11</span><span><b>Where these facts come from</b><small>Research sources</small></span></a></li></ol></div></div></section>
+
+<section id="start" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">1</span><div class="sht"><span class="k">Start here</span>
+  <h2 id="start-t">6 steps every American curriculum student must do</h2>
+  <p class="sub">Most UAE universities ask for the same things. Do these early and you will not lose a seat or a scholarship.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="start-b">Hide</button></div>
+  <div class="sbody" id="start-b">
   <div class="steps">
     <div class="card step"><h3>Protect your GPA from Grade 10</h3><p>Scholarships are given by your average. Some universities look at <b>Grades 10 and 11</b>, not Grade 12 — for example, AUS merit scholarships need 95%+ in Grades 10 and 11.</p></div>
     <div class="card step"><h3>Take the right AP courses</h3><p>Choose APs that match your major (see each career below). Khalifa University asks American applicants for AP subjects as well as a strong average.</p></div>
@@ -195,43 +254,58 @@ footer a{color:var(--ink2)}
     <div class="card step"><h3>Apply early, apply to 4–6</h3><p>Mix one dream, two good-fit and two safe universities. Many scholarships are first come, first served or have their own deadline and form.</p></div>
     <div class="card step"><h3>Apply for every scholarship</h3><p>Merit awards are often automatic, but need-based aid and special awards need a separate form (for example NYUAD needs the CSS Profile). Use the <a href="#finder">scholarship finder</a>.</p></div>
   </div>
+  </div>
 </div></section>
 
-<section id="careers"><div class="wrap">
-  <span class="k">Career explorer</span>
-  <h2>Secure careers in the UAE, with the major to choose</h2>
-  <p class="sub">Each card shows why the job is in demand in the UAE (with the source), the majors to study, the AP courses to take now, first jobs, professional certificates, and UAE universities that teach it. Tap “Show the full path”.</p>
+<section id="careers" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">2</span><div class="sht"><span class="k">Career explorer</span>
+  <h2 id="careers-t">Secure careers in the UAE, with the major to choose</h2>
+  <p class="sub">Each card shows why the job is in demand in the UAE (with the source), the majors to study, the AP courses to take now, first jobs, professional certificates, and UAE universities that teach it. Tap “Show the full path”.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="careers-b">Hide</button></div>
+  <div class="sbody" id="careers-b">
   <div class="filters" role="group" aria-label="Filter careers" id="ff"></div>
   <div class="fields" id="fields"></div>
+  </div>
 </div></section>
 
-<section id="mix"><div class="wrap">
-  <span class="k">Mixed degrees</span>
-  <h2>Maths + Finance and Maths + Computer Science</h2>
-  <p class="sub">Love maths but also want a business or tech job? These mixed degrees join maths with finance or with computing. Employers like them because you can do the maths <b>and</b> use it at work. Every degree below is taught in the UAE and links to the official course page.</p>
+<section id="mix" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">3</span><div class="sht"><span class="k">Mixed degrees</span>
+  <h2 id="mix-t">Maths + Finance and Maths + Computer Science</h2>
+  <p class="sub">Love maths but also want a business or tech job? These mixed degrees join maths with finance or with computing. Employers like them because you can do the maths <b>and</b> use it at work. Every degree below is taught in the UAE and links to the official course page.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="mix-b">Hide</button></div>
+  <div class="sbody" id="mix-b">
   <div class="mix" id="mixl"></div>
+  </div>
 </div></section>
 
-<section id="certs"><div class="wrap">
-  <span class="k">Verified online certificates</span>
-  <h2>Certificates from trusted sources</h2>
-  <p class="sub">Only official providers: universities (Harvard, Stanford, Columbia, Yale, Imperial, Wharton, MIT) and professional bodies (CFA Institute, Society of Actuaries, Bloomberg). Most courses can be studied for free; you pay only if you want the certificate. Each certificate has its own link or ID, so a university or employer can check that it is real.</p>
+<section id="certs" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">4</span><div class="sht"><span class="k">Verified online certificates</span>
+  <h2 id="certs-t">Certificates from trusted sources</h2>
+  <p class="sub">Only official providers: universities (Harvard, Stanford, Columbia, Yale, Imperial, Wharton, MIT) and professional bodies (CFA Institute, Society of Actuaries, Bloomberg). Most courses can be studied for free; you pay only if you want the certificate. Each certificate has its own link or ID, so a university or employer can check that it is real.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="certs-b">Hide</button></div>
+  <div class="sbody" id="certs-b">
   <div class="filters" role="group" aria-label="Filter certificates" id="cf"></div>
   <div class="certs" id="certl"></div>
   <p class="note">Tip: Coursera offers financial aid for paid certificates, and the CFA Institute has a student price. Prices and rules change, so always check the official page.</p>
+  </div>
 </div></section>
 
-<section id="fast"><div class="wrap">
-  <span class="k">Job-oriented routes</span>
-  <h2>Faster, job-ready routes</h2>
-  <p class="sub">Not everyone wants a long degree first. These routes lead straight to work, or can be done next to your degree to get hired sooner.</p>
+<section id="fast" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">5</span><div class="sht"><span class="k">Job-oriented routes</span>
+  <h2 id="fast-t">Faster, job-ready routes</h2>
+  <p class="sub">Not everyone wants a long degree first. These routes lead straight to work, or can be done next to your degree to get hired sooner.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="fast-b">Hide</button></div>
+  <div class="sbody" id="fast-b">
   <div class="fast" id="fastl"></div>
+  </div>
 </div></section>
 
-<section id="unis"><div class="wrap">
-  <span class="k">University finder</span>
-  <h2>UAE universities: courses, entry and scholarships</h2>
-  <p class="sub">Every row links to the official admission and scholarship pages. Numbers were checked in December 2026 — rules change every year, so always confirm on the university page before you apply.</p>
+<section id="unis" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">6</span><div class="sht"><span class="k">University finder</span>
+  <h2 id="unis-t">UAE universities: courses, entry and scholarships</h2>
+  <p class="sub">Every row links to the official admission and scholarship pages. Numbers were checked in December 2026 — rules change every year, so always confirm on the university page before you apply.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="unis-b">Hide</button></div>
+  <div class="sbody" id="unis-b">
   <div class="tools">
     <input id="uq" type="search" placeholder="Search a university, city or course (e.g. actuarial, finance, Sharjah)" aria-label="Search universities">
     <select id="uf" aria-label="Filter by career field"><option value="">All career fields</option></select>
@@ -242,12 +316,15 @@ footer a{color:var(--ink2)}
     <tbody id="ut"></tbody>
   </table></div>
   <p class="note" id="ucount"></p>
+  </div>
 </div></section>
 
-<section id="finder"><div class="wrap">
-  <span class="k">Scholarship finder</span>
-  <h2>What could my marks win?</h2>
-  <p class="sub">Type your marks. The finder checks each university’s published bands and shows what you may qualify for. It is a guide only: the university makes the final decision.</p>
+<section id="finder" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">7</span><div class="sht"><span class="k">Scholarship finder</span>
+  <h2 id="finder-t">What could my marks win?</h2>
+  <p class="sub">Type your marks. The finder checks each university’s published bands and shows what you may qualify for. It is a guide only: the university makes the final decision.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="finder-b">Hide</button></div>
+  <div class="sbody" id="finder-b">
   <div class="finder">
     <div class="card">
       <label>Grade 12 average (%)<input id="fp" type="number" min="50" max="100" step="0.1" inputmode="decimal" placeholder="e.g. 92"></label>
@@ -259,11 +336,15 @@ footer a{color:var(--ink2)}
     </div>
     <div><div class="res" id="fres"></div></div>
   </div>
+  </div>
 </div></section>
 
-<section id="timeline"><div class="wrap">
-  <span class="k">Timeline</span>
-  <h2>Your plan from Grade 9 to the first day of university</h2>
+<section id="timeline" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">8</span><div class="sht"><span class="k">Timeline</span>
+  <h2 id="timeline-t">Your plan from Grade 9 to the first day of university</h2>
+  <p class="sub">What to do in each school year, so you never miss a test, a deadline or a scholarship.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="timeline-b">Hide</button></div>
+  <div class="sbody" id="timeline-b">
   <div class="tl card">
     <div class="tli"><div class="when">Grades 9–10</div><ul><li>Build a strong GPA — it decides most scholarships.</li><li>Take Honors maths and science. Start Algebra and Geometry SAT practice on <a href="index.html#today">Omega</a>.</li><li>Join one club or project you can lead later (robotics, MUN, Aviation Club, SAT leaders).</li></ul></div>
     <div class="tli"><div class="when">Grade 11</div><ul><li>Take 2–3 APs linked to your major (Calculus, Statistics, Physics, Computer Science, Economics).</li><li>First SAT in spring. Keep Grades 10–11 at 95%+ if you want AUS merit awards.</li><li>Shortlist 6 universities with the <a href="#unis">university finder</a>.</li></ul></div>
@@ -272,11 +353,15 @@ footer a{color:var(--ink2)}
     <div class="tli"><div class="when">Jan–May</div><ul><li>Offers arrive (Khalifa early offers January–May). Send any separate scholarship forms (UOWD, CUD, AUD).</li><li>Compare offers: tuition after scholarship, housing, and the CGPA you must keep.</li></ul></div>
     <div class="tli"><div class="when">Jun–Aug</div><ul><li>Final grades. 95%+? Apply for the <a href="https://gdrfad.gov.ae/en/node/13917">Golden Visa</a>.</li><li>Get your MoE equivalency and attested certificate. Pay the deposit, then enrol.</li></ul></div>
   </div>
+  </div>
 </div></section>
 
-<section id="emirati"><div class="wrap">
-  <span class="k">For Emirati students</span>
-  <h2>Extra routes for UAE nationals</h2>
+<section id="emirati" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">9</span><div class="sht"><span class="k">For Emirati students</span>
+  <h2 id="emirati-t">Extra routes for UAE nationals</h2>
+  <p class="sub">Full scholarships, sponsored training and government programmes only for Emirati students.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="emirati-b">Hide</button></div>
+  <div class="sbody" id="emirati-b">
   <div class="em">
     <div class="card"><h3>NAPO and full scholarships</h3><ul>
       <li>Emiratis and children of Emirati mothers apply through <a href="https://u.ae/en/information-and-services/education/higher-education/joining-higher-education-institutions-/admission-to-colleges">NAPO</a> and take the EmSAT (or its alternatives).</li>
@@ -292,20 +377,32 @@ footer a{color:var(--ink2)}
       <li>Study abroad at a top university, then join the UAE diplomatic corps. American system: <b>90%+</b>, IELTS 6.5, age 17–21.</li>
       <li><a href="https://www.mofa.gov.ae/es-cr/scholarship">Ministry of Foreign Affairs scholarship</a> · Emiratisation also drives hiring in banking, insurance, real estate and tech.</li></ul></div>
   </div>
+  </div>
 </div></section>
 
-<section><div class="wrap">
+<section id="golden" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">10</span><div class="sht"><span class="k">Golden Visa</span>
+  <h2 id="golden-t">A 95% average can earn a Golden Visa</h2>
+  <p class="sub">Top high school graduates can get long-term UAE residency for themselves and their family.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="golden-b">Hide</button></div>
+  <div class="sbody" id="golden-b">
   <div class="card callout"><h3>Golden Visa for top students</h3><p style="color:var(--ink2);margin:8px 0 0">Students who finish high school with an average of <b>95% or higher</b> (public or private school) can apply for a Golden residency, and their family can be included. In Dubai apply through <a href="https://gdrfad.gov.ae/en/node/13917">GDRFA</a>; in Abu Dhabi, ADEK nominates eligible students (<a href="https://www.added.gov.ae/en/live/long-term-residency/abu-dhabi-golden-visa/for-students/for-high-school-graduates">details</a>).</p></div>
+  </div>
 </div></section>
 
-<section id="sources"><div class="wrap">
-  <span class="k">Research sources</span>
-  <h2>Where these facts come from</h2>
+<section id="sources" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">11</span><div class="sht"><span class="k">Research sources</span>
+  <h2 id="sources-t">Where these facts come from</h2>
+  <p class="sub">Every number on this page comes from an official or news source. Tap to check them.</p></div>
+  <button class="tog" type="button" aria-expanded="true" aria-controls="sources-b">Hide</button></div>
+  <div class="sbody" id="sources-b">
   <ol class="src" id="srcl"></ol>
   <p class="note">Checked 7 December 2026. Scholarship rules and entry marks change every year. Always check the official university page, and speak to your school counsellor before you apply.</p>
+  </div>
 </div></section>
 </main>
 
+<a id="totop" href="#top" aria-label="Back to top">↑</a>
 <footer><div class="wrap">Careers on Omega · Made by Mr Aamer, Mathematics Department, American International School · <a href="index.html#home">Back to Omega home</a> · <a href="future.html">Future Ready</a></div></footer>
 
 <script>
@@ -397,6 +494,7 @@ function sides(T){const m=(W-1180)/2+20;if(m<90)return;const pw=Math.min(m-12,24
   side(false,T,top,bot,pw);side(true,T,top,bot,pw);}
 let last=0;
 function draw(ts){
+  if(innerWidth<=760){x.clearRect(0,0,W,H);if(!still)setTimeout(()=>requestAnimationFrame(draw),800);return;}
   const dt=Math.min(.05,(ts-last)/1000||0);last=ts;const T=ts/1000;
   x.clearRect(0,0,W,H);
   /* ethical hacking: faint falling code + a padlock watermark */
@@ -638,7 +736,7 @@ $("uf").innerHTML+=Object.entries(FL).map(([k,l])=>'<option value="'+k+'">'+l+'<
 function drawU(){
   const q=$("uq").value.trim().toLowerCase(),f=$("uf").value,c=$("uc").value;
   const rows=U.filter(u=>(!f||u.f.includes(f))&&(!c||u.c===c)&&(!q||(u.n+" "+u.c+" "+u.co.join(" ")+" "+u.sc).toLowerCase().replace(/<[^>]+>/g,"").includes(q)));
-  $("ut").innerHTML=rows.map(u=>'<tr id="u-'+u.id+'"><td><b>'+esc(u.n)+'</b><span class="city">'+u.c+' · '+u.f.map(k=>FL[k]).join(", ")+'</span><div class="lk"><a href="'+u.a+'">Admissions →</a><a href="'+u.s+'">Scholarships →</a></div></td><td>'+li(u.co)+'</td><td>'+li(u.en)+'</td><td class="sch">'+u.sc+'</td></tr>').join("");
+  $("ut").innerHTML=rows.map(u=>'<tr id="u-'+u.id+'"><td><b>'+esc(u.n)+'</b><span class="city">'+u.c+' · '+u.f.map(k=>FL[k]).join(", ")+'</span><div class="lk"><a href="'+u.a+'">Admissions →</a><a href="'+u.s+'">Scholarships →</a></div></td><td data-l="Courses">'+li(u.co)+'</td><td data-l="Entry with an American diploma">'+li(u.en)+'</td><td class="sch" data-l="Scholarships">'+u.sc+'</td></tr>').join("");
   $("ucount").textContent=rows.length+" of "+U.length+" universities shown.";
 }
 ["uq","uf","uc"].forEach(id=>$(id).addEventListener("input",drawU));drawU();
@@ -757,6 +855,17 @@ $("cf").innerHTML=[["all","All"],["mf","Maths + Finance"],["mc","Maths + Compute
 function drawC(){$("certl").innerHTML=CT.filter(c=>ck==="all"||(ck==="free"?c.free:c.k===ck)).map(c=>'<article class="card cert"><span class="who">'+esc(c.w)+'</span><h3>'+esc(c.t)+'</h3><div class="badges"><span class="'+c.k+'">'+(c.k==="mf"?"Maths + Finance":"Maths + CS")+'</span><span>'+c.lv+'</span>'+(c.free?'<span class="fr">Free</span>':'')+'</div><p>'+esc(c.d)+'</p><div class="ver">✔ '+esc(c.v)+'</div><a class="go" href="'+c.u+'">Official page →</a></article>').join("");}
 $("cf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;ck=b.dataset.k;$("cf").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));drawC();});
 drawC();
+
+/* ---------- phone: collapsible sections ---------- */
+const mq=matchMedia("(max-width:760px)");
+const secs=[...document.querySelectorAll("section.sec")];
+function setOpen(sec,open){sec.classList.toggle("closed",!open);const b=sec.querySelector(".tog");if(b){b.setAttribute("aria-expanded",open);b.textContent=open?"Hide":"Open";}}
+function layout(){secs.forEach(sec=>setOpen(sec,!mq.matches));}
+layout();mq.addEventListener?mq.addEventListener("change",layout):mq.addListener(layout);
+secs.forEach(sec=>sec.querySelector(".shd").addEventListener("click",e=>{if(!mq.matches||e.target.closest("a"))return;setOpen(sec,sec.classList.contains("closed"));}));
+function openFor(id){const t=document.getElementById(id);const sec=t&&t.closest("section.sec");if(sec&&sec.classList.contains("closed"))setOpen(sec,true);}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute("href").slice(1);if(id)openFor(id);},true);
+if(location.hash)openFor(location.hash.slice(1));
 
 /* ---------- sources ---------- */
 const S=[
