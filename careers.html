@@ -79,6 +79,9 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .box.wide{grid-column:1/-1}
 .unis{display:flex;flex-wrap:wrap;gap:6px}
 .unis a{font-size:.85rem;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(93,180,255,.10);border:1px solid rgba(93,180,255,.3);color:#BFE0FF}
+/* animated background: planes, ethical hacking, accountancy, flower meadow */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+header.top{z-index:20}main,footer{position:relative;z-index:1}
 /* mixed degrees + certificates */
 .mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .mixc{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px}
@@ -150,14 +153,15 @@ tr.hl td{background:rgba(63,230,193,.06)}
 .em ul{padding-left:18px;margin:8px 0}
 .src{columns:2;column-gap:30px;color:var(--ink2);font-size:.88rem;padding-left:18px}
 .src li{margin:4px 0;break-inside:avoid}
-footer{padding:40px 0 90px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:50px}
+footer{padding:40px 0 140px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:50px}
 footer a{color:var(--ink2)}
 @media (max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.fast{grid-template-columns:repeat(2,minmax(0,1fr))}.fields,.em{grid-template-columns:minmax(0,1fr)}.finder{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.steps,.fast,.grid2{grid-template-columns:minmax(0,1fr)}.tli{grid-template-columns:minmax(0,1fr);gap:4px}.src{columns:1}nav.jump{display:none}}
-@media print{header.top,.filters,.tools,.finder,#omt{display:none!important}body{background:#fff;color:#000}.card,.box{border-color:#ccc;background:#fff}}
+@media print{#bg,header.top,.filters,.tools,.finder,#omt{display:none!important}body{background:#fff;color:#000}.card,.box{border-color:#ccc;background:#fff}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html#home"><img src="favicon.svg" alt="">Omega</a>
   <nav class="jump" aria-label="Sections">
@@ -304,6 +308,74 @@ footer a{color:var(--ink2)}
 
 <footer><div class="wrap">Careers on Omega · Made by Mr Aamer, Mathematics Department, American International School · <a href="index.html#home">Back to Omega home</a> · <a href="future.html">Future Ready</a></div></footer>
 
+<script>
+/* ---------- background scene (decorative; pauses when hidden; still image if reduced motion) ---------- */
+(function(){
+const cv=document.getElementById("bg");if(!cv||!cv.getContext)return;
+const x=cv.getContext("2d");
+const still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,D=1,cols=[],syms=[],flowers=[],grass=[];
+const R=(a,b)=>a+Math.random()*(b-a);
+const CITY=[["Dubai",.50,.46],["London",.30,.22],["New York",.10,.32],["Mumbai",.66,.58],["Tokyo",.90,.30],["Paris",.36,.30],["Singapore",.80,.66],["Nairobi",.46,.70]];
+const ROUTES=[[0,1],[0,2],[0,4],[0,3],[0,6],[5,0],[7,0],[2,1]];
+let planes=[];
+const FC=["#FF6B9A","#FFD166","#B388FF","#FF5A5A","#FFFFFF","#FF9F43","#5DB4FF","#3FE6C1","#F78FB3"];
+const SY=["∑","%","AED","Dr","Cr","$","€","+","−","=","Σx","P&L","VAT","1,250.00","Assets = Liabilities + Equity","Balance ✓"];
+const HX="01ABCDEF{}<>/#$=;";
+function size(){
+  D=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*D;cv.height=H*D;x.setTransform(D,0,0,D,0,0);
+  const cw=18;cols=[];for(let i=0;i<Math.ceil(W/cw);i++)if(Math.random()<.45)cols.push({x:i*cw+4,y:R(-H,0),v:R(40,110),n:Math.floor(R(6,18))});
+  syms=[];const ns=Math.round(W/90);for(let i=0;i<ns;i++)syms.push({t:SY[i%SY.length],x:R(0,W),y:R(0,H),v:R(6,16),a:R(.06,.13),s:R(12,20)});
+  const mh=Math.min(110,Math.max(64,H*.12));flowers=[];grass=[];
+  for(let gx=0;gx<W;gx+=5)grass.push({x:gx+R(-2,2),h:R(mh*.35,mh*.75),p:R(0,6.28)});
+  const nf=Math.round(W/22);for(let i=0;i<nf;i++)flowers.push({x:R(0,W),h:R(mh*.35,mh*.95),r:R(3.5,7),c:FC[Math.floor(Math.random()*FC.length)],p:R(0,6.28),k:Math.random()<.5?5:6});
+  flowers.sort((a,b)=>b.h-a.h);
+  planes=(W<700?ROUTES.slice(0,4):ROUTES).map((r,i)=>({a:CITY[r[0]],b:CITY[r[1]],t:i/ROUTES.length,v:R(.025,.045)}));
+}
+function pos(pl,t){const ax=pl.a[1]*W,ay=pl.a[2]*H*.8,bx=pl.b[1]*W,by=pl.b[2]*H*.8,mx=(ax+bx)/2,my=Math.min(ay,by)-Math.abs(bx-ax)*.22-30,u=1-t;
+  return[u*u*ax+2*u*t*mx+t*t*bx,u*u*ay+2*u*t*my+t*t*by];}
+function plane(px,py,ang){x.save();x.translate(px,py);x.rotate(ang);x.fillStyle="rgba(235,242,255,.6)";x.beginPath();
+  x.moveTo(11,0);x.lineTo(5,-1.6);x.lineTo(-1,-1.6);x.lineTo(-6,-9);x.lineTo(-8.5,-9);x.lineTo(-5,-1.6);x.lineTo(-9,-1.6);x.lineTo(-11.5,-5);x.lineTo(-13,-5);x.lineTo(-11.5,0);
+  x.lineTo(-13,5);x.lineTo(-11.5,5);x.lineTo(-9,1.6);x.lineTo(-5,1.6);x.lineTo(-8.5,9);x.lineTo(-6,9);x.lineTo(-1,1.6);x.lineTo(5,1.6);x.closePath();x.fill();x.restore();}
+let last=0;
+function draw(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;const T=ts/1000;
+  x.clearRect(0,0,W,H);
+  /* ethical hacking: faint falling code + a padlock watermark */
+  x.font="13px ui-monospace,Menlo,Consolas,monospace";
+  for(const c of cols){c.y+=c.v*dt;if(c.y-c.n*16>H*.75){c.y=R(-200,0);c.n=Math.floor(R(6,18));}
+    for(let j=0;j<c.n;j++){const yy=c.y-j*16;if(yy<0||yy>H*.75)continue;x.fillStyle=j?"rgba(63,230,193,"+(.08*(1-j/c.n))+")":"rgba(150,255,220,.16)";
+      x.fillText(HX[(Math.floor(T*4)+j+c.x)%HX.length],c.x,yy);}}
+  x.save();x.globalAlpha=.06;x.strokeStyle="#3FE6C1";x.lineWidth=4;const lx=W*.86,ly=H*.16;
+  x.beginPath();x.arc(lx,ly,22,Math.PI,0);x.stroke();x.strokeRect(lx-32,ly,64,48);x.fillStyle="#3FE6C1";x.font="bold 13px ui-monospace,monospace";x.fillText("> secure_",lx-30,ly+30);x.restore();
+  /* accountancy: ledger lines + floating symbols */
+  x.save();x.strokeStyle="rgba(255,210,122,.035)";x.lineWidth=1;for(let ly2=H*.5;ly2<H*.85;ly2+=26){x.beginPath();x.moveTo(W*.04,ly2);x.lineTo(W*.32,ly2);x.stroke();}
+  x.strokeStyle="rgba(255,90,106,.06)";x.beginPath();x.moveTo(W*.26,H*.48);x.lineTo(W*.26,H*.86);x.stroke();x.restore();
+  for(const s2 of syms){s2.y-=s2.v*dt;if(s2.y<-30){s2.y=H+20;s2.x=R(0,W);}x.fillStyle="rgba(255,210,122,"+s2.a+")";x.font="600 "+s2.s+"px Inter,system-ui,sans-serif";x.fillText(s2.t,s2.x,s2.y);}
+  /* aeroplanes between cities */
+  x.font="600 11px Inter,system-ui,sans-serif";
+  for(const c of CITY){const cx=c[1]*W,cy=c[2]*H*.8;x.fillStyle="rgba(93,180,255,.35)";x.beginPath();x.arc(cx,cy,3,0,6.3);x.fill();
+    x.strokeStyle="rgba(93,180,255,"+(.12+.1*Math.sin(T*2+cx))+")";x.beginPath();x.arc(cx,cy,7+3*Math.sin(T*2+cx),0,6.3);x.stroke();x.fillStyle="rgba(185,195,221,.28)";x.fillText(c[0],cx+8,cy-6);}
+  for(const pl of planes){pl.t+=pl.v*dt;if(pl.t>1){pl.t=0;}
+    x.save();x.setLineDash([3,6]);x.strokeStyle="rgba(140,141,255,.16)";x.lineWidth=1.2;x.beginPath();
+    for(let k=0;k<=24;k++){const q=pos(pl,pl.t*k/24);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]);}x.stroke();x.restore();
+    const p1=pos(pl,pl.t),p2=pos(pl,Math.min(1,pl.t+.01));plane(p1[0],p1[1],Math.atan2(p2[1]-p1[1],p2[0]-p1[0]));}
+  /* meadow full of flowers */
+  const mh=Math.min(110,Math.max(64,H*.12)),base=H;
+  const g=x.createLinearGradient(0,base-mh*1.4,0,base);g.addColorStop(0,"rgba(5,6,11,0)");g.addColorStop(1,"rgba(20,60,35,.55)");x.fillStyle=g;x.fillRect(0,base-mh*1.4,W,mh*1.4);
+  x.lineWidth=1.4;for(const gr of grass){const sw=Math.sin(T*1.3+gr.p)*4;x.strokeStyle="rgba(90,190,110,.45)";x.beginPath();x.moveTo(gr.x,base);x.quadraticCurveTo(gr.x+sw*.4,base-gr.h*.6,gr.x+sw,base-gr.h);x.stroke();}
+  for(const f of flowers){const sw=Math.sin(T*1.1+f.p)*5,tx=f.x+sw,ty=base-f.h;
+    x.strokeStyle="rgba(70,160,90,.7)";x.lineWidth=1.6;x.beginPath();x.moveTo(f.x,base);x.quadraticCurveTo(f.x+sw*.3,base-f.h*.5,tx,ty);x.stroke();
+    x.fillStyle=f.c;x.globalAlpha=.85;for(let k=0;k<f.k;k++){const a=k/f.k*6.283+T*.2;x.beginPath();x.arc(tx+Math.cos(a)*f.r,ty+Math.sin(a)*f.r,f.r*.75,0,6.3);x.fill();}
+    x.globalAlpha=1;x.fillStyle="#FFE066";x.beginPath();x.arc(tx,ty,f.r*.55,0,6.3);x.fill();}
+  if(!still&&!document.hidden)requestAnimationFrame(draw);
+}
+size();addEventListener("resize",()=>{size();if(still)draw(0);});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!still){last=performance.now();requestAnimationFrame(draw);}});
+still?draw(0):requestAnimationFrame(draw);
+})();
+</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id);
