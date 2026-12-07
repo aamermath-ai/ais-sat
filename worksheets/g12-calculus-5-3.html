@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://translate.googleapis.com https://www.gstatic.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://www.google.com https://fonts.gstatic.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://translate.googleapis.com https://www.gstatic.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://translate.google.com https://translate.googleapis.com https://www.gstatic.com https://www.google.com https://fonts.gstatic.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com; frame-src 'self' https://translate.google.com https://translate.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>5.3 Determining Intervals on Which a Function Is Increasing or Decreasing – Calculus</title>
@@ -1063,10 +1063,14 @@ function load(){
   s.onerror=function(){loaded=false;fail();};document.head.appendChild(s);
 }
 /* once Google's (hidden) language box exists, point it at the chosen language */
-function apply(l,tries){
+var target=null,timer=null;
+function done(){var h=document.documentElement;var c=document.querySelector("select.goog-te-combo");return /translated-(ltr|rtl)/.test(h.className)&&(h.lang===target||(c&&c.value===target));}
+function apply(l){target=l;if(timer)clearTimeout(timer);tick(0);}
+function tick(n){
+  timer=null;if(!target||done())return;
   var c=document.querySelector("select.goog-te-combo");
-  if(c&&c.options.length>1){if(c.value!==l){c.value=l;c.dispatchEvent(new Event("change"));}return;}
-  if((tries||0)<60)setTimeout(function(){apply(l,(tries||0)+1);},250);
+  if(c&&c.options.length>1&&n%6===0){c.value=target;c.dispatchEvent(new Event("change"));}   /* ask again every 1.5 s until the page shows the language */
+  if(n<60)timer=setTimeout(function(){tick(n+1);},250);
 }
 function choose(l){
   menu.hidden=true;btn.setAttribute("aria-expanded","false");

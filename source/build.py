@@ -75,7 +75,7 @@ def csp(html, connect, frames, referrer, scripts="", styles="", fonts="", imgs="
                     for m in re.findall(r"<script>(.*?)</script>", html, re.S))
     pol=("default-src 'self'; script-src "+hashes+(" "+scripts if scripts else "")+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com"+(" "+styles if styles else "")+"; "
          "font-src https://fonts.gstatic.com"+(" "+fonts if fonts else "")+"; img-src 'self' data:"+(" "+imgs if imgs else "")+"; media-src 'self'; connect-src 'self' "+connect+"; "
-         "frame-src "+(frames or "'none'")+"; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
+         "frame-src "+(frames or ("'self' https://translate.google.com https://translate.googleapis.com" if inline else "'none'"))+"; worker-src "+("'self' blob:" if inline else "'none'")+"; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests")
     meta='<meta http-equiv="Content-Security-Policy" content="'+pol+'">\n<meta name="referrer" content="'+referrer+'">\n'
     return html.replace('<meta charset="utf-8">\n','<meta charset="utf-8">\n'+meta,1)
 GS="https://script.google.com https://script.googleusercontent.com"

@@ -65,10 +65,14 @@ function load(){
   s.onerror=function(){loaded=false;fail();};document.head.appendChild(s);
 }
 /* once Google's (hidden) language box exists, point it at the chosen language */
-function apply(l,tries){
+var target=null,timer=null;
+function done(){var h=document.documentElement;var c=document.querySelector("select.goog-te-combo");return /translated-(ltr|rtl)/.test(h.className)&&(h.lang===target||(c&&c.value===target));}
+function apply(l){target=l;if(timer)clearTimeout(timer);tick(0);}
+function tick(n){
+  timer=null;if(!target||done())return;
   var c=document.querySelector("select.goog-te-combo");
-  if(c&&c.options.length>1){if(c.value!==l){c.value=l;c.dispatchEvent(new Event("change"));}return;}
-  if((tries||0)<60)setTimeout(function(){apply(l,(tries||0)+1);},250);
+  if(c&&c.options.length>1&&n%6===0){c.value=target;c.dispatchEvent(new Event("change"));}   /* ask again every 1.5 s until the page shows the language */
+  if(n<60)timer=setTimeout(function(){tick(n+1);},250);
 }
 function choose(l){
   menu.hidden=true;btn.setAttribute("aria-expanded","false");
