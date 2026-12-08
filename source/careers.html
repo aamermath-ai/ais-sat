@@ -30,8 +30,8 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rg
 .brand img{width:48px;height:48px;border-radius:13px;box-shadow:0 0 18px rgba(93,180,255,.35)}
 .brand b{display:block;font:800 1.55rem/1.1 var(--f-d);letter-spacing:-.03em;background:linear-gradient(100deg,#fff,#BFE6FF 50%,#3FE6C1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:3px}
-nav.jump{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
-nav.jump a{color:var(--ink);text-decoration:none;font-size:.8rem;line-height:1.2;font-weight:700;padding:8px 6px;border-radius:14px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-bottom:3px solid var(--c);transition:transform .2s,background .2s,box-shadow .2s}
+nav.jump{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px}
+nav.jump a{color:var(--ink);text-decoration:none;font-size:.76rem;line-height:1.2;font-weight:700;padding:8px 6px;border-radius:14px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-bottom:3px solid var(--c);transition:transform .2s,background .2s,box-shadow .2s}
 nav.jump a .ic{font-size:1.45rem;line-height:1}
 nav.jump a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 30%,transparent)}
 nav.jump a.on{background:var(--c);color:#05060B;box-shadow:0 6px 22px color-mix(in srgb,var(--c) 45%,transparent)}
@@ -87,6 +87,14 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .box.wide{grid-column:1/-1}
 .unis{display:flex;flex-wrap:wrap;gap:6px}
 .unis a{font-size:.85rem;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(93,180,255,.10);border:1px solid rgba(93,180,255,.3);color:#BFE0FF}
+/* funded projects */
+.pjs .cert .row3{display:grid;gap:6px;margin:4px 0 2px}
+.pjs .cert .row3 div{font-size:.88rem;color:var(--ink2)}
+.pjs .cert .row3 div b{color:var(--ink)}
+.pjs .cert .win{font:700 1.05rem var(--f-d);color:var(--gold);letter-spacing:-.01em}
+.cert .badges span.ae{background:rgba(255,90,106,.16);color:#FFB0B8}
+.cert .badges span.gl{background:rgba(93,180,255,.16);color:#BFE0FF}
+.pst li{margin:7px 0;color:var(--ink2);font-size:.93rem}
 /* R&D topic */
 .rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:8px}
 .rstat b{display:block;font:700 1.55rem/1.1 var(--f-d);letter-spacing:-.02em;margin-bottom:6px;color:var(--c,var(--mint))}
@@ -278,7 +286,7 @@ footer a{color:var(--ink2)}
   <a class="brand" href="index.html#home"><img src="favicon.svg" alt=""><span><b>Omega</b><small>Careers after Grade 12 · UAE</small></span></a>
   <a class="hcta" href="#finder">💰 Find my scholarships</a>
 </div>
-<div class="wrap navwrap"><nav class="jump" aria-label="Sections"><a href="#topics" data-nav="topics" style="--c:#FFE680"><span class="ic" aria-hidden="true">🗂️</span>All topics</a><a href="#start" data-nav="start" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">🧭</span>Start here</a><a href="#careers" data-nav="careers" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">💼</span>Careers</a><a href="#rnd" data-nav="rnd" style="--c:#9EE6FF"><span class="ic" aria-hidden="true">🔬</span>R&amp;D jobs</a><a href="#mix" data-nav="mix" style="--c:#FFD27A"><span class="ic" aria-hidden="true">➗</span>Maths + Finance / CS</a><a href="#certs" data-nav="certs" style="--c:#8C8DFF"><span class="ic" aria-hidden="true">🎓</span>Certificates</a><a href="#fast" data-nav="fast" style="--c:#FF9F43"><span class="ic" aria-hidden="true">🎯</span>Job-ready routes</a><a href="#unis" data-nav="unis" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">🏛️</span>Universities</a><a href="#finder" data-nav="finder" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">💰</span>Scholarship finder</a><a href="#timeline" data-nav="timeline" style="--c:#FF8FB1"><span class="ic" aria-hidden="true">🗓️</span>Timeline</a><a href="#emirati" data-nav="emirati" style="--c:#FF5A6A"><span class="ic" aria-hidden="true">🇦🇪</span>Emirati students</a></nav></div>
+<div class="wrap navwrap"><nav class="jump" aria-label="Sections"><a href="#topics" data-nav="topics" style="--c:#FFE680"><span class="ic" aria-hidden="true">🗂️</span>All topics</a><a href="#start" data-nav="start" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">🧭</span>Start here</a><a href="#careers" data-nav="careers" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">💼</span>Careers</a><a href="#rnd" data-nav="rnd" style="--c:#9EE6FF"><span class="ic" aria-hidden="true">🔬</span>R&amp;D jobs</a><a href="#projects" data-nav="projects" style="--c:#F5C2FF"><span class="ic" aria-hidden="true">💡</span>Funded projects</a><a href="#mix" data-nav="mix" style="--c:#FFD27A"><span class="ic" aria-hidden="true">➗</span>Maths + Finance / CS</a><a href="#certs" data-nav="certs" style="--c:#8C8DFF"><span class="ic" aria-hidden="true">🎓</span>Certificates</a><a href="#fast" data-nav="fast" style="--c:#FF9F43"><span class="ic" aria-hidden="true">🎯</span>Job-ready routes</a><a href="#unis" data-nav="unis" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">🏛️</span>Universities</a><a href="#finder" data-nav="finder" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">💰</span>Scholarship finder</a><a href="#timeline" data-nav="timeline" style="--c:#FF8FB1"><span class="ic" aria-hidden="true">🗓️</span>Timeline</a><a href="#emirati" data-nav="emirati" style="--c:#FF5A6A"><span class="ic" aria-hidden="true">🇦🇪</span>Emirati students</a></nav></div>
 <div class="hline" aria-hidden="true"></div></header>
 
 <main>
@@ -293,7 +301,7 @@ footer a{color:var(--ink2)}
 <section id="topics" class="boardsec"><div class="wrap">
   <h2 class="bh">Choose a topic</h2>
   <p class="sub">Tap any note to open it. You can come back here with “All topics”.</p>
-  <div class="board"><a class="note" href="#start" style="--n:#FFE680;--r:-2deg"><span class="nn">1</span><span class="ic" aria-hidden="true">🧭</span><b>Start here</b><span class="d">6 steps every student must do</span><i>Open →</i></a><a class="note" href="#careers" style="--n:#A9D4FF;--r:1.5deg"><span class="nn">2</span><span class="ic" aria-hidden="true">💼</span><b>Careers in demand</b><span class="d">9 secure UAE careers and their majors</span><i>Open →</i></a><a class="note" href="#rnd" style="--n:#9EE6FF;--r:1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">🔬</span><b>Research &amp; Development</b><span class="d">Green energy, water, AI, space, health</span><i>Open →</i></a><a class="note" href="#mix" style="--n:#FFC98B;--r:-1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">➗</span><b>Maths + Finance / CS</b><span class="d">Mixed degrees taught in the UAE</span><i>Open →</i></a><a class="note" href="#certs" style="--n:#D3C2FF;--r:2deg"><span class="nn">4</span><span class="ic" aria-hidden="true">🎓</span><b>Online certificates</b><span class="d">Harvard, Stanford, CFA and more</span><i>Open →</i></a><a class="note" href="#fast" style="--n:#FFB3C7;--r:-1.5deg"><span class="nn">5</span><span class="ic" aria-hidden="true">🎯</span><b>Job-ready routes</b><span class="d">Faster ways into work</span><i>Open →</i></a><a class="note" href="#unis" style="--n:#A8F0D8;--r:1deg"><span class="nn">6</span><span class="ic" aria-hidden="true">🏛️</span><b>Universities</b><span class="d">16 UAE universities compared</span><i>Open →</i></a><a class="note" href="#finder" style="--n:#D6F28B;--r:-2deg"><span class="nn">7</span><span class="ic" aria-hidden="true">💰</span><b>Scholarship finder</b><span class="d">Type your marks, see your awards</span><i>Open →</i></a><a class="note" href="#timeline" style="--n:#FFD6A5;--r:1.5deg"><span class="nn">8</span><span class="ic" aria-hidden="true">🗓️</span><b>Timeline</b><span class="d">Grade 9 to university, step by step</span><i>Open →</i></a><a class="note" href="#emirati" style="--n:#FFCBCB;--r:-1deg"><span class="nn">9</span><span class="ic" aria-hidden="true">🇦🇪</span><b>Emirati students</b><span class="d">Full scholarships and programmes</span><i>Open →</i></a><a class="note" href="#golden" style="--n:#FFF1A8;--r:2deg"><span class="nn">10</span><span class="ic" aria-hidden="true">✨</span><b>Golden Visa</b><span class="d">95% average = long-term residency</span><i>Open →</i></a><a class="note" href="#sources" style="--n:#CFE8FF;--r:-1.5deg"><span class="nn">11</span><span class="ic" aria-hidden="true">📚</span><b>Sources</b><span class="d">Where every fact comes from</span><i>Open →</i></a></div>
+  <div class="board"><a class="note" href="#start" style="--n:#FFE680;--r:-2deg"><span class="nn">1</span><span class="ic" aria-hidden="true">🧭</span><b>Start here</b><span class="d">6 steps every student must do</span><i>Open →</i></a><a class="note" href="#careers" style="--n:#A9D4FF;--r:1.5deg"><span class="nn">2</span><span class="ic" aria-hidden="true">💼</span><b>Careers in demand</b><span class="d">9 secure UAE careers and their majors</span><i>Open →</i></a><a class="note" href="#rnd" style="--n:#9EE6FF;--r:1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">🔬</span><b>Research &amp; Development</b><span class="d">Green energy, water, AI, space, health</span><i>Open →</i></a><a class="note" href="#projects" style="--n:#F5C2FF;--r:-1deg"><span class="nn">4</span><span class="ic" aria-hidden="true">💡</span><b>Funded projects</b><span class="d">Win money and scholarships for your project</span><i>Open →</i></a><a class="note" href="#mix" style="--n:#FFC98B;--r:-1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">➗</span><b>Maths + Finance / CS</b><span class="d">Mixed degrees taught in the UAE</span><i>Open →</i></a><a class="note" href="#certs" style="--n:#D3C2FF;--r:2deg"><span class="nn">4</span><span class="ic" aria-hidden="true">🎓</span><b>Online certificates</b><span class="d">Harvard, Stanford, CFA and more</span><i>Open →</i></a><a class="note" href="#fast" style="--n:#FFB3C7;--r:-1.5deg"><span class="nn">5</span><span class="ic" aria-hidden="true">🎯</span><b>Job-ready routes</b><span class="d">Faster ways into work</span><i>Open →</i></a><a class="note" href="#unis" style="--n:#A8F0D8;--r:1deg"><span class="nn">6</span><span class="ic" aria-hidden="true">🏛️</span><b>Universities</b><span class="d">16 UAE universities compared</span><i>Open →</i></a><a class="note" href="#finder" style="--n:#D6F28B;--r:-2deg"><span class="nn">7</span><span class="ic" aria-hidden="true">💰</span><b>Scholarship finder</b><span class="d">Type your marks, see your awards</span><i>Open →</i></a><a class="note" href="#timeline" style="--n:#FFD6A5;--r:1.5deg"><span class="nn">8</span><span class="ic" aria-hidden="true">🗓️</span><b>Timeline</b><span class="d">Grade 9 to university, step by step</span><i>Open →</i></a><a class="note" href="#emirati" style="--n:#FFCBCB;--r:-1deg"><span class="nn">9</span><span class="ic" aria-hidden="true">🇦🇪</span><b>Emirati students</b><span class="d">Full scholarships and programmes</span><i>Open →</i></a><a class="note" href="#golden" style="--n:#FFF1A8;--r:2deg"><span class="nn">10</span><span class="ic" aria-hidden="true">✨</span><b>Golden Visa</b><span class="d">95% average = long-term residency</span><i>Open →</i></a><a class="note" href="#sources" style="--n:#CFE8FF;--r:-1.5deg"><span class="nn">11</span><span class="ic" aria-hidden="true">📚</span><b>Sources</b><span class="d">Where every fact comes from</span><i>Open →</i></a></div>
 </div></section>
 
 <section id="factsec" class="factsec"><div class="wrap">
@@ -348,6 +356,24 @@ footer a{color:var(--ink2)}
   <div class="em" style="margin-top:18px">
     <div class="card"><h3>Start research while you are in school</h3><ul id="rstart"></ul></div>
     <div class="card"><h3>Universities with strong research for undergraduates</h3><ul id="runi"></ul></div>
+  </div>
+  </div>
+</div></section>
+
+<section id="projects" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">4</span><div class="sht"><span class="k">Funded projects &amp; competitions</span>
+  <h2 id="projects-t">Win funding for your project</h2>
+  <p class="sub">These competitions give money, scholarships or startup funding when your project wins. Some are for school students, some for university students. Pick one, build a real project, and enter.</p></div>
+</div>
+  <div class="sbody" id="projects-b">
+  <div class="filters" role="group" aria-label="Filter funded projects" id="pf"></div>
+  <div class="certs pjs" id="pjl"></div>
+  <p class="note">Amounts and dates were checked in December 2026 from the official pages or news reports. Each programme changes its rules every year, so open the official page before you start.</p>
+  <h3 class="rh">When to apply: the yearly calendar</h3>
+  <div class="tl card" id="pcal"></div>
+  <div class="em" style="margin-top:18px">
+    <div class="card"><h3>How to build a winning project</h3><ol class="pst" id="psteps"></ol></div>
+    <div class="card"><h3>Project ideas linked to UAE priorities</h3><ul class="pst" id="pideas"></ul><p class="note" style="margin-top:8px">See the <a href="#rnd">R&amp;D topic</a> for why each area matters.</p></div>
   </div>
   </div>
 </div></section>
@@ -870,6 +896,82 @@ function find(){
 }
 ["fp","fp1011","fg","fs","fsm","fn"].forEach(id=>$(id).addEventListener("input",find));find();
 
+/* ---------- funded projects & competitions ---------- */
+const PJ=[
+ {t:"Zayed Sustainability Prize — Global High Schools",w:"Zayed Sustainability Prize (UAE)",lv:["school"],ae:1,
+  do:"A student-led project for your school in health, food, energy or water. The school applies, with support from school leaders.",
+  win:"Up to USD 150,000 per winning school",note:"Finalist schools receive USD 25,000. The money is used to build the project in your school.",
+  when:"Each cycle opens in January and closes in June; winners are named the next January.",u:"https://www.zayedsustainabilityprize.com/Apply/Categories/Global-High-Schools"},
+ {t:"Emirates Young Scientist Competition (EYSC)",w:"UAE Ministry of Education + ATRC",lv:["school"],ae:1,
+  do:"An original science or engineering research project by a team of students in Grades 5–12.",
+  win:"National awards at the NSTI Festival",note:"In 2026, 2,651 students registered, 100 projects reached the final and 24 won awards across four categories.",
+  when:"Apply May–July; progress report by October; finals in November.",u:"https://challengeon.atrc.ae/en/challenges/eysc2026"},
+ {t:"Breakthrough Junior Challenge",w:"Breakthrough Prize Foundation (global)",lv:["school"],
+  do:"A video of up to 2 minutes explaining a big idea in physics, life sciences or mathematics. Ages 13–18.",
+  win:"USD 250,000 university scholarship",note:"Your teacher also wins USD 50,000 and your school a USD 100,000 science lab. Great for strong maths students.",
+  when:"Opens in May; closes 15 September.",u:"https://breakthroughjuniorchallenge.org/"},
+ {t:"Regeneron International Science and Engineering Fair (ISEF)",w:"Society for Science (global)",lv:["school"],
+  do:"A research project in Grades 9–12. You qualify by winning a top prize at an ISEF-affiliated science fair.",
+  win:"Top awards of USD 75,000",note:"More than USD 7 million was awarded in 2026. Ask your school which UAE fair is affiliated with ISEF.",
+  when:"Local and national fairs run in the autumn and winter; the final is in May.",u:"https://www.societyforscience.org/isef/"},
+ {t:"Diamond Challenge",w:"University of Delaware (global)",lv:["school"],
+  do:"A business or social venture idea by a team of 2–4 high school students (ages 14–18) with an adult advisor.",
+  win:"USD 12,000 for first place in each track",note:"USD 100,000 prize pool in total; free to enter.",
+  when:"Opens in September; closes mid-January (14 January 2027).",u:"https://www.diamondchallenge.org/"},
+ {t:"Conrad Challenge",w:"Space Center Houston (global)",lv:["school"],
+  do:"A STEM invention with a business plan by a team of 2–5 students aged 13–18.",
+  win:"Scholarships, patent help and grant connections",note:"Top teams become Pete Conrad Scholars. There are no cash prizes, and a fee applies at a later stage, so check the guide.",
+  when:"Register August–October; submit by early January; finals in April.",u:"https://conrad.spacecenter.org/"},
+ {t:"Advanced Technology Pioneers",w:"ATRC + UAE Ministry of Education",lv:["uni","emirati"],ae:1,
+  do:"University teams of 3–4 (with at least one UAE national) build a prototype for a real problem set by DCT Abu Dhabi, ENEC or EDGE.",
+  win:"AED 50,000 per winning team",note:"Plus internships or placements with the sponsors.",
+  when:"Apply August–October; demo days at the NSTI Festival in November.",u:"https://challengeon.atrc.ae/en/challenges/atp2026"},
+ {t:"Hult Prize",w:"Hult Prize Foundation (global)",lv:["uni"],
+  do:"University teams of 2–4 build a for-profit startup that supports a UN Sustainable Development Goal.",
+  win:"USD 1 million seed funding",note:"The 2026 winner was Flow Guard, a team from KAUST in Saudi Arabia.",
+  when:"Campus rounds January–February; global final in September.",u:"https://www.hultprize.org/"},
+ {t:"MIT Solve Global Challenges",w:"MIT Solve (global)",lv:["uni"],
+  do:"A technology-based solution to a problem in health, climate, learning or economic opportunity; early-stage teams can apply.",
+  win:"Share of over USD 1 million",note:"Selected Solvers also get nine months of support and partners.",
+  when:"Opens in September; closes in early November.",u:"https://solve.mit.edu/"},
+ {t:"Sheraa Startup Dojo",w:"Sharjah Entrepreneurship Center (UAE)",lv:["uni"],ae:1,
+  do:"A summer incubator for university students and recent graduates across the UAE with a tech-driven business idea.",
+  win:"Cash prizes and grants for top teams",note:"Includes workshops, one-to-one mentors and co-working space at AUS.",
+  when:"Usually opens in spring for a summer programme.",u:"https://sheraa.ae/"},
+ {t:"Undergraduate Research and Innovation Competition (URIC)",w:"Abu Dhabi University",lv:["uni"],ae:1,
+  do:"Present your undergraduate research or an innovation idea; students from UAE, GCC and MENA universities can take part.",
+  win:"Prizes for research and innovation tracks",note:"A good first research competition before graduate school.",
+  when:"Apply by March; held in May.",u:"https://www.adu.ac.ae/uric"},
+ {t:"UAEU Chancellor’s Innovation Award",w:"United Arab Emirates University",lv:["uni"],ae:1,
+  do:"An innovation project by UAEU undergraduate or postgraduate students.",
+  win:"AED 10,000–30,000",note:"Winners are honoured by the University Chancellor.",
+  when:"Yearly cycle; check the guidelines for dates.",u:"https://www.uaeu.ac.ae/en/about/chancellor/innovation-award/pdf/chancellors-innovation-award-guidlines-2025.pdf"},
+ {t:"Undergraduate Student Research Initiative",w:"Sandooq Al Watan (UAE)",lv:["uni","emirati"],ae:1,
+  do:"A group graduation project on sustainability and national identity, nominated by your university; teams of up to 5 with at least one Emirati.",
+  win:"AED 10,000 for the winner",note:"AED 6,000 and AED 3,000 for the runners-up (2024 prizes).",
+  when:"Final year of university.",u:"https://sandooqalwatan.ae/?p=13214"},
+ {t:"Founders of Tomorrow",w:"Dubai SME + INJAZ UAE",lv:["uni","emirati"],ae:1,
+  do:"Emirati university students solve real challenges from government and company partners and turn the solution into a venture.",
+  win:"Support to build a real startup",note:"Links student ideas with Dubai’s startup support.",
+  when:"Check Dubai SME for the next intake.",u:"https://mediaoffice.ae/en/news/2026/february/11-02/dubai-sme-and-injaz-uae"},
+ {t:"Startup funding after you graduate",w:"Khalifa Fund, Dubai SME, Mohammed Bin Rashid Innovation Fund",lv:["emirati"],ae:1,
+  do:"Turn your project into a business. The Innovation Fund finances projects in technology, education, renewable energy, water, health, space and transport.",
+  win:"Loans, guarantees and funding for startups",note:"Khalifa Fund and Dubai SME support Emirati entrepreneurs with funding, training and incubation.",
+  when:"Apply once your startup is ready to register.",u:"https://www.moet.gov.ae/en/entrepreneurship-support-entities"}
+];
+const PL={school:"School students",uni:"University students",emirati:"Emirati students"};
+let pk="all";
+$("pf").innerHTML=[["all","All"],["school","School students"],["uni","University students"],["emirati","Emirati students"],["ae","In the UAE"],["gl","Global"]].map(([k,l])=>'<button class="chip" type="button" data-k="'+k+'" aria-pressed="'+(k==="all")+'">'+l+'</button>').join("");
+function drawP(){$("pjl").innerHTML=PJ.filter(x=>pk==="all"||(pk==="ae"?x.ae:pk==="gl"?!x.ae:x.lv.includes(pk))).map(x=>
+  '<article class="card cert"><span class="who">'+esc(x.w)+'</span><h3>'+esc(x.t)+'</h3><div class="badges">'+x.lv.map(l=>'<span>'+PL[l]+'</span>').join("")+(x.ae?'<span class="ae">UAE</span>':'<span class="gl">Global</span>')+'</div>'+
+  '<div class="win">🏆 '+esc(x.win)+'</div><div class="row3"><div><b>You do:</b> '+esc(x.do)+'</div><div><b>Good to know:</b> '+esc(x.note)+'</div><div><b>When:</b> '+esc(x.when)+'</div></div>'+
+  '<a class="go" href="'+x.u+'">Official page →</a></article>').join("");}
+$("pf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pk=b.dataset.k;$("pf").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));drawP();});
+drawP();
+$("pcal").innerHTML=[["January","Diamond Challenge and Conrad Challenge deadlines; Zayed Sustainability Prize opens; Hult Prize campus rounds"],["March","Abu Dhabi University URIC deadline"],["May – July","Breakthrough Junior Challenge opens; Emirates Young Scientist Competition applications; Zayed Prize closes in June"],["August – October","Advanced Technology Pioneers; Conrad Challenge registration; Breakthrough closes 15 September"],["September – November","Diamond Challenge and MIT Solve open; NSTI Festival finals in November"]].map(x=>'<div class="tli"><div class="when">'+x[0]+'</div><ul><li>'+x[1]+'</li></ul></div>').join("");
+$("psteps").innerHTML=["Choose a real problem in your school or the UAE (water, energy, health, money, transport).","Read what others have done and write one clear question.","Plan an experiment or build a simple prototype; keep a project notebook.","Collect real data and test it more than once.","Use maths and graphs to show your results.","Make a short video, a poster and a 2-minute pitch.","Ask a teacher to be your mentor and enter before the deadline."].map(x=>"<li>"+x+"</li>").join("");
+$("pideas").innerHTML=["<b>Water:</b> measure how much water a solar still makes in a day.","<b>Energy:</b> an energy audit of your classroom, with savings in AED.","<b>AI:</b> train a model to sort recycling from photos.","<b>Finance:</b> a budgeting app or spreadsheet for students.","<b>Health:</b> analyse step-count or sleep data from volunteers.","<b>Climate:</b> track mangrove or plant growth with photos and graphs.","<b>Maths:</b> model the traffic at the school gate and suggest a better timing."].map(x=>"<li>"+x+"</li>").join("");
+
 /* ---------- research & development ---------- */
 const RS=[
  ["AED 150–200 bn","invested in energy by 2030 under the UAE Energy Strategy 2050, creating 50,000 new green jobs.","var(--mint)","https://moei.gov.ae/en/about-ministry/energy-strategies-to-achieve-net-zero","Ministry of Energy and Infrastructure"],
@@ -1086,6 +1188,18 @@ const S=[
  ["UAE Ministry of Education: certificate equivalency guide","https://www.moe.gov.ae/en/guides/Documents/Equivalency%202025/Guide%20to%20Academic%20certificate%20equivalency-private%20schools-En%20(1).pdf"],
  ["u.ae: admission of UAE nationals (NAPO)","https://u.ae/en/information-and-services/education/higher-education/joining-higher-education-institutions-/admission-to-colleges"],
  ["GDRFA Dubai: Golden residency for top students","https://gdrfad.gov.ae/en/node/13917"],
+ ["Zayed Sustainability Prize: Global High Schools category","https://www.zayedsustainabilityprize.com/Apply/Categories/Global-High-Schools"],
+ ["Gulf News: Zayed Sustainability Prize 2027 finalist funding","https://gulfnews.com/uae/government/zayed-sustainability-prize-opens-2027-entries-with-72m-fund-and-global-call-for-solutions-1.500420800"],
+ ["ATRC ChallengeON: Emirates Young Scientist Competition 2026","https://challengeon.atrc.ae/en/challenges/eysc2026"],
+ ["ATRC ChallengeON: Advanced Technology Pioneers 2026","https://challengeon.atrc.ae/en/challenges/atp2026"],
+ ["Society for Science: Regeneron ISEF 2026 awards","https://www.societyforscience.org/press-release/regeneron-isef-2026-full-awards/"],
+ ["Breakthrough Junior Challenge: how to enter","https://breakthroughjuniorchallenge.org/enter"],
+ ["Diamond Challenge","https://www.diamondchallenge.org/"],
+ ["Conrad Challenge: awards and prizes","https://conrad.spacecenter.org/?p=86322"],
+ ["KAUST: Flow Guard wins the 2026 Hult Prize","https://www.kaust.edu.sa/news/flow-guard-wins-the-us-1-million-hult-prize"],
+ ["Sheraa Startup Dojo (WAM)","https://www.wam.ae/en/article/bj8o1vk-sheraa%E2%80%99s-startup-dojo-2025-expands-nationwide-with"],
+ ["Sandooq Al Watan: Undergraduate Student Research Initiative","https://sandooqalwatan.ae/?p=13214"],
+ ["UAE Ministry of Economy: entrepreneurship support entities","https://www.moet.gov.ae/en/entrepreneurship-support-entities"],
  ["Ministry of Energy and Infrastructure: Energy Strategies to Achieve Net Zero","https://moei.gov.ae/en/about-ministry/energy-strategies-to-achieve-net-zero"],
  ["IEA: UAE National Hydrogen Strategy","https://www.iea.org/policies/25916"],
  ["u.ae: UAE Water Security Strategy 2036","https://u.ae/en/information-and-services/environment-and-energy/water-and-energy/water-"],
