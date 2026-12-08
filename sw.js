@@ -1,7 +1,7 @@
 /* Omega service worker (written by source/perf.py): keeps the main pages on the device so they open instantly.
    Pages and files are shown from the device at once and refreshed in the background; a new build changes V, which
    downloads the new pages and clears the old ones. Private pages, other websites and videos always use the network. */
-const V="omega-6d10ad5b689d",PRE=["./", "index.html", "worksheets.html", "act.html", "careers.html", "future.html", "favicon.svg"],SKIP=/\/(admin|build)\.html$|\.mp4$/;
+const V="omega-1114f1011acb",PRE=["./", "index.html", "worksheets.html", "act.html", "careers.html", "future.html", "favicon.svg"],SKIP=/\/(admin|build)\.html$|\.mp4$/;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(PRE.map(u=>fetch(new Request(u,{cache:"reload"})).then(r=>{if(r.ok&&!r.redirected)return c.put(u,r);}).catch(()=>{})))).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith("omega-")).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{

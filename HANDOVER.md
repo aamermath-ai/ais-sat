@@ -279,6 +279,13 @@ The welcome screen offers three choices, with **Worksheets** first, then SAT and
 - **Teachers** open `teacher.html` (link on the Worksheets page) and press **Sign up** or **Log in**, which open Google's account window. Their Gmail address is their username. No passwords are stored by the site.
 - **Approval:** new teachers wait until an owner approves them on `teacher.html` (Teachers panel). Owners get an email for each new request, and teachers get an email when approved. Emails in a domain listed in `TEACHER_DOMAINS` are approved automatically.
 - **Dashboard:** students, average score, finished, right first time, score distribution, by part, by class, per-question analysis with "Re-teach" flags, a student table (sortable, searchable) and CSV download.
+- **Wayground-style views (tabs above the dashboard, Pro):**
+  - **Overview:** the tiles and charts above, plus a class-accuracy ring with *Needs attention* (below 50%), *Star performers* (all right first time) and *Re-teach* (questions below 60%).
+  - **Students × Questions:** a colour grid of every student and question (green right first time, amber right after more tries with the number of wrong tries, red tried but not yet right, dashed not answered), with student scores and per-question class accuracy. Sort by score or name; click a question to highlight it.
+  - **Questions:** one card per question (hardest first or worksheet order) with accuracy, a first-time / more tries / not yet / no answer bar and the names of students who still need it.
+  - **Observer report:** a one-page lesson report (teacher, class, date, learning objective, results, key findings, support / nearly there / extension groups, results by part, the grid, next steps). The dashed boxes are typed in by the teacher and saved in the browser; **Print / Save as PDF** prints only the report.
+  - **Live board:** a full-screen projector view that refreshes every 10 seconds: class accuracy, finished, right first time, accuracy per question and a ranked list with each student's coloured answer strip. **Hide names** shows "Student 1, 2…".
+  - All of this is in `source/teacher.html` (block "Wayground-style analysis"); it uses only the data the dashboard already loads.
 
 **Class codes, QR codes and Microsoft Teams:**
 - On `teacher.html` a teacher picks a worksheet and a class (e.g. 9B4), with an optional due date, and presses **Create class code**. This makes a 6-character code (no 0/O or 1/I/L, so it is easy to read aloud) and a QR code.

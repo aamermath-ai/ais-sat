@@ -158,6 +158,125 @@ body.signed-out .upm-in{background:var(--lp-bg,#fff);color:var(--lp-ink,#2f3640)
 .tip2.on{opacity:1}
 @media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.tfil{grid-template-columns:minmax(0,1fr)}.hb .r,.qa .r{grid-template-columns:minmax(0,110px) minmax(0,1fr) 42px}}
+
+/* ---------- Wayground-style analysis (tabs, students × questions, question cards, live board, observer report) ---------- */
+.wtabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:var(--surface);box-shadow:var(--shadow);border-radius:999px;padding:6px;position:sticky;top:8px;z-index:6}
+.wtabs button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--muted)}
+.wtabs button:hover{color:var(--ink);background:var(--fill)}
+.wtabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.wtabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wtabs .wlive{margin-left:auto;background:#E5484D;color:#fff}
+.wtabs .wlive:hover{background:#d13a40;color:#fff}
+.wtabs .wlive i{width:8px;height:8px;border-radius:50%;background:#fff;animation:wpulse 1.4s infinite}
+@keyframes wpulse{50%{opacity:.25}}
+.wpanel{display:flex;flex-direction:column;gap:22px}
+.whero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.wring{position:relative;width:170px;height:170px}
+.wring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 2.3rem/1 var(--f-display);letter-spacing:-.04em}
+.wring b small{display:block;font:600 .74rem/1.2 var(--f-ui,system-ui);color:var(--muted);letter-spacing:0;margin-top:4px}
+.whl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.whl>div{background:var(--fill);border-radius:var(--r);padding:14px 16px;min-width:0}
+.whl h3{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.whl .chips{display:flex;flex-wrap:wrap;gap:6px}
+.whl .chips span{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface)}
+.whl .none{font-size:.84rem;color:var(--muted)}
+.c-f{--c:#22A55B}.c-h{--c:#E9A23B}.c-x{--c:#E5484D}.c-na{--c:#8A94A6}
+.wleg{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.wleg span{display:inline-flex;align-items:center;gap:6px}.wleg i{width:14px;height:14px;border-radius:4px;background:var(--c)}
+.hm-wrap{overflow:auto;max-height:70vh;border-radius:var(--r);border:1px solid var(--line)}
+.hm{border-collapse:separate;border-spacing:0;font-size:.82rem;min-width:100%}
+.hm th,.hm td{padding:0;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.hm thead th{position:sticky;top:0;background:linear-gradient(var(--surface),var(--surface)) var(--bg);z-index:2;padding:8px 4px;font-weight:800;font-size:.76rem;color:var(--muted)}
+.hm thead th button{all:unset;cursor:pointer;padding:2px 4px;border-radius:6px}.hm thead th button:hover{color:var(--ink);background:var(--fill)}
+.hm .nm{position:sticky;left:0;background:linear-gradient(var(--surface),var(--surface)) var(--bg);z-index:1;text-align:left;padding:6px 12px;min-width:150px;max-width:220px;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.hm thead .nm{z-index:3}
+.hm .nm small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+.hm td.hc{min-width:34px;height:34px;padding:3px}
+.hm td.hc span{display:grid;place-items:center;width:100%;height:28px;border-radius:7px;background:var(--c);color:#fff;font-weight:800;font-size:.78rem}
+.hm td.hc.c-na span{background:transparent;color:var(--muted);border:1.5px dashed var(--line)}
+.hm .acc{padding:4px 10px}
+.pill{display:inline-block;min-width:44px;padding:3px 8px;border-radius:999px;font-weight:800;font-size:.78rem;color:#fff;background:var(--c)}
+.hm tfoot td{position:sticky;bottom:0;background:linear-gradient(var(--surface),var(--surface)) var(--bg);font-weight:800;font-size:.74rem;padding:7px 2px;border-top:2px solid var(--line)}
+.hm tfoot .nm{z-index:3}
+.hm tr.hl td{background:var(--fill)}
+.hm th.qsel,.hm td.qsel{box-shadow:inset 0 0 0 2px var(--accent)}
+.wtools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.qcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.qcard{background:var(--surface);box-shadow:var(--shadow);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;border-top:5px solid var(--c)}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.qcard .qh b{font:800 1.15rem/1.2 var(--f-display)}.qcard .qh small{display:block;color:var(--muted);font-weight:600;font-size:.8rem;margin-top:3px}
+.qcard .big{font:800 1.9rem/1 var(--f-display);color:var(--c);letter-spacing:-.03em;text-align:right}
+.qcard .big small{display:block;font:600 .72rem var(--f-ui,system-ui);color:var(--muted);letter-spacing:0}
+.sbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--fill)}
+.sbar i{background:var(--c);height:100%}
+.qcount{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:.74rem;color:var(--muted);text-align:center}
+.qcount b{display:block;font-size:1rem;color:var(--c)}
+.qmiss{font-size:.8rem;color:var(--muted)}.qmiss b{color:var(--ink)}
+/* live board */
+.wlv{position:fixed;inset:0;z-index:130;background:radial-gradient(1200px 600px at 20% -10%,#1b2a5a,transparent),#070b18;color:#EEF2FF;display:flex;flex-direction:column;padding:clamp(14px,2.5vw,34px);gap:18px;overflow:auto}
+.wlv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wlv-top h2{font:800 clamp(1.2rem,2.4vw,2rem)/1.1 var(--f-display);margin:0}
+.wlv-top p{margin:4px 0 0;color:#AFC0E8;font-weight:600}
+.wlv-badge{display:inline-flex;align-items:center;gap:8px;background:#E5484D;color:#fff;font-weight:800;padding:5px 12px;border-radius:999px;font-size:.8rem;letter-spacing:.08em}
+.wlv-badge i{width:8px;height:8px;border-radius:50%;background:#fff;animation:wpulse 1.4s infinite}
+.wlv-btns{display:flex;gap:8px;flex-wrap:wrap}
+.wlv-btns button{all:unset;cursor:pointer;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:700;font-size:.86rem}
+.wlv-btns button:hover{background:rgba(255,255,255,.2)}
+.wlv-main{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:clamp(16px,2.5vw,34px);flex:1;min-height:0}
+.wlv-side{display:flex;flex-direction:column;gap:14px}
+.wlv-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px}
+.wlv .wring{width:200px;height:200px;margin:0 auto}.wlv .wring b small{color:#AFC0E8}
+.wlv-k{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wlv-k div{background:rgba(255,255,255,.06);border-radius:14px;padding:12px;text-align:center}
+.wlv-k b{display:block;font:800 1.6rem/1 var(--f-display)}.wlv-k span{font-size:.76rem;color:#AFC0E8;font-weight:600}
+.wlv-list{display:flex;flex-direction:column;gap:8px;overflow:auto}
+.wlv-row{display:grid;grid-template-columns:44px minmax(110px,190px) minmax(0,1fr) 70px;gap:12px;align-items:center;background:rgba(255,255,255,.05);border-radius:14px;padding:9px 12px;transition:transform .4s}
+.wlv-row .wrk{font:800 1.1rem var(--f-display);text-align:center;color:#AFC0E8}
+.wlv-row:nth-child(1) .wrk{color:#FFD166}.wlv-row:nth-child(2) .wrk{color:#D9E2F2}.wlv-row:nth-child(3) .wrk{color:#F0A868}
+.wlv-row .wnm{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wlv-strip{display:flex;gap:3px;flex-wrap:wrap}
+.wlv-strip i{flex:1 1 14px;max-width:30px;min-width:9px;height:18px;border-radius:4px;background:var(--c)}
+.wlv-strip i.c-na{background:rgba(255,255,255,.12)}
+.wlv-row .wsc{font:800 1.15rem var(--f-display);text-align:right}
+.wlv-q{display:flex;gap:4px;align-items:flex-end;height:90px}
+.wlv-q div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.wlv-q i{width:100%;border-radius:5px 5px 2px 2px;background:var(--c);min-height:3px}
+.wlv-q span{font-size:.66rem;color:#AFC0E8;font-weight:700}
+@media (max-width:860px){.whero{grid-template-columns:1fr;justify-items:center}.whl{grid-template-columns:1fr}.wlv-main{grid-template-columns:1fr}.wlv-row{grid-template-columns:34px minmax(80px,120px) minmax(0,1fr) 54px}}
+/* observer report */
+.wrep{background:#fff;color:#15192b;border-radius:var(--r-lg);box-shadow:var(--shadow);padding:clamp(18px,4vw,44px);display:flex;flex-direction:column;gap:22px;--muted:#5b6478;--line:#dfe3ec;--fill:#f2f4f8;--surface:#fff;--ink:#15192b;--ink-2:#3a4256;--track:#eef1f6}
+.wrep .hb .l,.wrep .hb .v{color:#15192b;opacity:1}
+.wrep header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid #15192b;padding-bottom:14px}
+.wrep header h2{font:800 1.6rem/1.15 var(--f-display);margin:0}
+.wrep header p{margin:4px 0 0;color:#5b6478;font-weight:600}
+.wrep .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wrep .meta div{background:#f2f4f8;border-radius:12px;padding:10px 12px}.wrep .meta span{display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#5b6478}.wrep .meta b{font-size:.98rem}
+.wrep h3{font:800 1.05rem var(--f-display);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.wrep h3 em{font-style:normal;background:#15192b;color:#fff;border-radius:6px;padding:1px 8px;font-size:.8rem}
+.wrep .kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wrep .kpi div{border:1px solid #dfe3ec;border-radius:12px;padding:12px;text-align:center}.wrep .kpi b{display:block;font:800 1.6rem/1.1 var(--f-display)}.wrep .kpi span{font-size:.78rem;color:#5b6478;font-weight:600}
+.wrep ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.5}
+.wrep .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.wrep [contenteditable]{border:1.5px dashed #c5cbd8;border-radius:10px;padding:10px 12px;min-height:44px;line-height:1.5;outline:none}
+.wrep [contenteditable]:focus{border-color:#3b6cf6;background:#f7f9ff}
+.wrep [contenteditable]:empty::before{content:attr(data-ph);color:#98a0b3}
+.wrep .hm-wrap{max-height:none}.wrep .hm thead th,.wrep .hm .nm,.wrep .hm tfoot td{background:#fff}.wrep .hm{font-size:.74rem}.wrep .hm td.hc{min-width:26px;height:26px}.wrep .hm td.hc span{height:22px;font-size:.7rem}
+.wrep footer{font-size:.78rem;color:#5b6478;border-top:1px solid #dfe3ec;padding-top:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wrep-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:700px){.wrep .meta,.wrep .kpi{grid-template-columns:1fr 1fr}.wrep .two{grid-template-columns:1fr}}
+@media print{
+  @page{size:A4;margin:12mm}
+  html,body,:root[data-theme],[data-theme] body{background:#fff!important;background-image:none!important}
+  :root{color-scheme:light!important}body::before,body::after{display:none!important}
+  body *{visibility:hidden!important}
+  #w-report,#w-report *{visibility:visible!important}
+  #w-report{position:absolute;left:0;top:0;width:100%;box-shadow:none;padding:0;border-radius:0}
+  .wrep [contenteditable]{border:none;padding:0}.wrep [contenteditable]:empty{display:none}
+  .wrep .hm-wrap{overflow:visible;border:none}.wrep .hm thead th,.wrep .hm .nm,.wrep .hm tfoot td{position:static}
+  .wrep .hm td.hc span,.pill,.wrep .sbar i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrep section{break-inside:avoid}
+}
 </style>
 <!--@@SPRITE@@-->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -329,7 +448,16 @@ body.signed-out .upm-in{background:var(--lp-bg,#fff);color:var(--lp-ink,#2f3640)
         <div id="t-empty" class="list" hidden><div class="empty" id="t-empty-txt"></div></div>
 
         <div id="t-dash" style="display:flex;flex-direction:column;gap:22px">
+          <div class="wtabs" id="w-tabs" role="tablist" aria-label="Results views">
+            <button role="tab" data-t="ov" aria-selected="true">📊 Overview</button>
+            <button role="tab" data-t="grid" aria-selected="false">🟩 Students × Questions</button>
+            <button role="tab" data-t="qs" aria-selected="false">❓ Questions</button>
+            <button role="tab" data-t="rep" aria-selected="false">📝 Observer report</button>
+            <button class="wlive" id="w-live" type="button"><i aria-hidden="true"></i>Live board</button>
+          </div>
+          <div class="wpanel" data-p="ov">
           <div class="stats" id="t-stats"></div>
+          <article class="card" id="w-hero-card"><div class="card-h"><h2>Class accuracy</h2><span class="aside">How many answers were right, and who needs what</span></div><div class="whero" id="w-hero"></div></article>
           <div class="grid2">
             <article class="card"><div class="card-h"><h2>Score distribution</h2><span class="aside">Students per score</span></div><div id="c-dist"></div></article>
             <article class="card"><div class="card-h"><h2 id="c-grp-h">By part</h2><span class="aside">Average % correct</span></div><div class="hb" id="c-part"></div><div id="c-cls-wrap" hidden><h3 style="font-size:.95rem;margin:20px 0 10px">By class</h3><div class="hb" id="c-cls"></div></div></article>
@@ -344,6 +472,24 @@ body.signed-out .upm-in{background:var(--lp-bg,#fff);color:var(--lp-ink,#2f3640)
             <div class="ttools"><input id="t-search" type="search" placeholder="Search a name or class" aria-label="Search students"><button class="btn small plain" id="t-csv">Download CSV</button></div>
             <div class="twrap"><table class="stab" id="t-table"></table></div>
           </article>
+          </div>
+          <div class="wpanel" data-p="grid" hidden>
+            <article class="card"><div class="card-h"><h2>Students × Questions</h2><span class="aside" id="w-grid-n"></span></div>
+              <div class="wtools"><div class="wleg"><span class="c-f"><i></i>Right first time</span><span class="c-h"><i></i>Right after more tries</span><span class="c-x"><i></i>Tried, not yet right</span><span class="c-na"><i></i>Not answered</span></div>
+              <div class="segmented" id="w-gsort" role="group" aria-label="Sort students"><button data-v="score" aria-pressed="true">Highest score</button><button data-v="low" aria-pressed="false">Lowest score</button><button data-v="name" aria-pressed="false">A–Z</button></div></div>
+              <div class="hm-wrap"><table class="hm" id="w-grid"></table></div>
+              <p class="note" style="margin-top:10px">Click a question number to highlight that column. The bottom row is the class accuracy for each question.</p>
+            </article>
+          </div>
+          <div class="wpanel" data-p="qs" hidden>
+            <div class="wtools"><div class="wleg"><span class="c-f"><i></i>Right first time</span><span class="c-h"><i></i>After more tries</span><span class="c-x"><i></i>Not yet right</span><span class="c-na"><i></i>Not answered</span></div>
+            <div class="segmented" id="w-qsort" role="group" aria-label="Order questions"><button data-v="hard" aria-pressed="true">Hardest first</button><button data-v="order" aria-pressed="false">Worksheet order</button></div></div>
+            <div class="qcards" id="w-qcards"></div>
+          </div>
+          <div class="wpanel" data-p="rep" hidden>
+            <div class="wrep-tools"><button class="btn" id="w-print" type="button">🖨️ Print / Save as PDF</button><span class="note">The dashed boxes are yours to type in before printing (learning objective, notes). They are saved on this computer.</span></div>
+            <div class="wrep" id="w-report"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -357,6 +503,18 @@ body.signed-out .upm-in{background:var(--lp-bg,#fff);color:var(--lp-ink,#2f3640)
   </nav>
 </div>
 <div class="tip2" id="tip2" role="tooltip"></div>
+<div class="wlv" id="wlv" hidden role="dialog" aria-modal="true" aria-label="Live board">
+  <div class="wlv-top"><div><span class="wlv-badge"><i aria-hidden="true"></i>LIVE</span><h2 id="wlv-t" style="margin-top:8px"></h2><p id="wlv-s"></p></div>
+    <div class="wlv-btns"><button type="button" id="wlv-names">🙈 Hide names</button><button type="button" id="wlv-full">⛶ Full screen</button><button type="button" id="wlv-x">✕ Close</button></div></div>
+  <div class="wlv-main">
+    <div class="wlv-side">
+      <div class="wlv-card"><div class="wring" id="wlv-ring"></div></div>
+      <div class="wlv-k" id="wlv-k"></div>
+      <div class="wlv-card"><b style="font-size:.85rem;color:#AFC0E8">Accuracy by question</b><div class="wlv-q" id="wlv-q" style="margin-top:10px"></div></div>
+    </div>
+    <div class="wlv-list" id="wlv-list" aria-live="polite"></div>
+  </div>
+</div>
 <div class="upm" id="upm" hidden role="dialog" aria-modal="true" aria-labelledby="upm-t">
   <div class="upm-in">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><h2 id="upm-t" style="margin:0;font-size:1.4rem">Omega Pro for your school</h2><p class="note" id="upm-why" style="margin:4px 0 0">Everything teachers need to run worksheets with their classes.</p></div><button class="iconbtn" id="upm-x" type="button" aria-label="Close">✕</button></div>
@@ -728,7 +886,8 @@ function render(){
   $("c-dist").innerHTML='<div class="cdist">'+cnt.map((c,i)=>'<div class="c" data-tip="Score '+i+' / '+total+': '+c+(c===1?" student":" students")+'"><i style="height:'+(c/mx*100)+'%"></i>'+(c?'<em style="bottom:calc('+(c/mx*100)+'% + 3px)">'+c+'</em>':'')+'</div>').join("")+'</div>'+
     '<div class="cx">'+cnt.map((c,i)=>'<span>'+(total>16&&i%2?"":i)+'</span>').join("")+'</div><p class="cap">Score (questions right) · '+(help?help+(help===1?" student":" students")+" below 50%":"no one below 50%")+'</p>';
   planUI();
-  if(!isPro()){renderTable(rows,total);return;}   // Free: scores only (the server sends no question detail)
+  const ctx={cls,classes,A,title:(A&&A.title)||rows[0].title,grade:rows[0].grade};
+  if(!isPro()){renderTable(rows,total);renderW(rows,total,null,names,ctx);return;}   // Free: scores only (the server sends no question detail)
   // ---- by part
   const parts=[...new Set(its[0].map(x=>x.p))];
   const bar=(l,a,b,tip,cls2)=>'<div class="r'+(cls2||"")+'" data-tip="'+esc(tip)+'"><span class="l">'+l+'</span><span class="tr"><i style="width:'+a+'%"></i>'+(b?'<i class="soft" style="width:'+b+'%"></i>':'')+'</span><span class="v">'+(a+b)+'%</span></div>';
@@ -745,6 +904,7 @@ function render(){
     "Question "+(x.i+1)+": "+x.f+"% right first time, "+x.h+"% after hints, "+(100-x.f-x.h)+"% not yet")).join("");
   // ---- students table
   renderTable(rows,total);
+  renderW(rows,total,its,names,ctx);
 }
 function status(r){return r.score===r.total?["done","Finished","i-ok"]:r.score/r.total<.5?["help","Needs help","i-alert"]:["prog","In progress","i-clock"];}
 let lastRows=[],lastTotal=0;
@@ -779,6 +939,129 @@ $("t-csv").addEventListener("click",e=>{if(!isPro()){e.stopImmediatePropagation(
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv"}));
   a.download=(ws.replace(/[^\w.\- ]+/g,"").trim()||"results")+($("f-cls").value?" "+$("f-cls").value:"")+".csv";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);
 });
+
+
+/* ---------- Wayground-style analysis: tabs, students × questions, question cards, live board, observer report ---------- */
+let wTab=lsGet("ais-t-tab")||"ov",gSort="score",qSort="hard",wNames=true,wLast=null,wTimer=0,wQ=-1;
+const CELL=x=>!x?"na":x.done?(x.tries?"h":"f"):(x.tries?"x":"na");
+const band=v=>v>=80?"f":v>=50?"h":"x";
+function setTab(t){wTab=t;lsSet("ais-t-tab",t);document.querySelectorAll("#w-tabs [data-t]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.t===t)));
+  document.querySelectorAll(".wpanel").forEach(p=>p.hidden=p.dataset.p!==t);}
+$("w-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)setTab(b.dataset.t);});
+setTab(["ov","grid","qs","rep"].includes(wTab)?wTab:"ov");
+function ring(v,label){const r=52,c=2*Math.PI*r,col={f:"#22A55B",h:"#E9A23B",x:"#E5484D"}[band(v)];
+  return '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="12"/><circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*v/100).toFixed(1)+' '+c.toFixed(1)+'"/></svg><b>'+v+'%<small>'+esc(label)+'</small></b>';}
+function shortName(n){const w=String(n).trim().split(/\s+/);return w[0]+(w[1]?" "+w[1][0]+".":"");}
+// every number the views need, worked out once
+function analyse(rows,total,its,names){
+  const n=rows.length,acc=Math.round(rows.reduce((a,r)=>a+r.score/r.total,0)/n*100);
+  const fin=rows.filter(r=>r.score===r.total).length,right=rows.reduce((a,r)=>a+r.score,0),first=rows.reduce((a,r)=>a+r.first,0);
+  const Q=(its&&its[0]?its[0]:[]).map((x,i)=>{const o={i,p:x.p,f:0,h:0,x:0,na:0,miss:[],n};its.forEach((L,k)=>{const c=CELL(L[i]);o[c]++;if(c!=="f"&&c!=="h")o.miss.push(rows[k].name);});
+    o.acc=pct(o.f+o.h,n);o.ft=pct(o.f,n);return o;});
+  const hard=Q.slice().sort((a,b)=>a.acc-b.acc||a.ft-b.ft).filter(q=>q.acc<60).slice(0,3);
+  const easy=Q.slice().sort((a,b)=>b.ft-a.ft).slice(0,2);
+  const parts=[...new Set(Q.map(q=>q.p))].map(p=>{const qs=Q.filter(q=>q.p===p);return {p,name:names[p]||"",acc:Math.round(qs.reduce((a,q)=>a+q.acc,0)/qs.length)};});
+  const support=rows.filter(r=>r.score/r.total<.5).sort((a,b)=>a.score-b.score);
+  const stars=rows.filter(r=>r.score===r.total&&r.first>=r.total);
+  const nearly=rows.filter(r=>r.score/r.total>=.5&&r.score<r.total);
+  return {n,acc,fin,ft:pct(first,right),Q,hard,easy,parts,support,stars,nearly,total};
+}
+const qLabel=(q,names)=>"Q"+(q.i+1)+" · Part "+q.p+(names[q.p]?" "+names[q.p]:"");
+function renderW(rows,total,its,names,ctx){
+  const pro=!!its;
+  ["w-hero-card"].forEach(id=>{const el=$(id);if(!pro)lockCard(el,"Class accuracy and highlights","See who needs help, who is ready for more, and which questions to re-teach.");});
+  if(!pro){[".wpanel[data-p=grid] .card"].forEach(sel=>lockCard(document.querySelector(sel),"Students × Questions","A colour grid of every student and every question, like Wayground reports."));
+    $("w-qcards").innerHTML='<article class="card" style="min-height:220px" id="w-qlock"></article>';lockCard($("w-qlock"),"Question cards","Every question with its accuracy and the students who still need it.");
+    $("w-report").innerHTML='<div style="min-height:260px;position:relative" id="w-rlock"></div>';lockCard($("w-rlock"),"Observer report","A one-page lesson report to print or save as PDF for observers.");
+    wLast=null;return;}
+  const R=analyse(rows,total,its,names);wLast={rows,total,its,names,ctx,R};
+  // ---- overview hero
+  const chips=(L,f)=>L.length?'<div class="chips">'+L.slice(0,12).map(f).join("")+(L.length>12?'<span>+'+(L.length-12)+' more</span>':'')+'</div>':'';
+  $("w-hero").innerHTML='<div class="wring">'+ring(R.acc,"class accuracy")+'</div><div class="whl">'+
+    '<div><h3 style="color:#E5484D">⚠️ Needs attention</h3>'+(chips(R.support,r=>'<span title="'+esc(r.score+" / "+r.total)+'">'+esc(r.name)+' · '+pct(r.score,r.total)+'%</span>')||'<p class="none">No one is below 50%. 🎉</p>')+'</div>'+
+    '<div><h3 style="color:#22A55B">⭐ Star performers</h3>'+(chips(R.stars,r=>'<span>'+esc(r.name)+'</span>')||'<p class="none">No one has every answer right first time yet.</p>')+'</div>'+
+    '<div><h3 style="color:#E9A23B">🔁 Re-teach</h3>'+(R.hard.length?'<div class="chips">'+R.hard.map(q=>'<span>'+esc("Q"+(q.i+1))+' · '+q.acc+'%</span>').join("")+'</div>':'<p class="none">Every question is at 60% or more.</p>')+'</div></div>';
+  // ---- students × questions grid
+  const order=rows.map((r,k)=>k).sort((a,b)=>{const A1=rows[a],B1=rows[b];return gSort==="name"?A1.name.localeCompare(B1.name):gSort==="low"?(A1.score/A1.total-B1.score/B1.total)||A1.name.localeCompare(B1.name):(B1.score/B1.total-A1.score/A1.total)||(B1.first-A1.first)||A1.name.localeCompare(B1.name);});
+  $("w-grid-n").textContent=R.n+(R.n===1?" student":" students")+" · "+R.Q.length+" questions";
+  $("w-grid").innerHTML=heat(rows,its,R,names,order,true);
+  // ---- question cards
+  const QS=qSort==="hard"?R.Q.slice().sort((a,b)=>a.acc-b.acc||a.ft-b.ft):R.Q;
+  $("w-qcards").innerHTML=QS.map(q=>{const b=band(q.acc),seg=k=>q[k]?'<i class="c-'+k+'" style="width:'+(q[k]/q.n*100)+'%"></i>':'';
+    return '<article class="qcard c-'+b+'"><div class="qh"><div><b>Question '+(q.i+1)+(q.acc<60?' <span class="flag"><svg aria-hidden="true"><use href="#i-alert"/></svg>Re-teach</span>':'')+'</b><small>Part '+esc(q.p)+(names[q.p]?" · "+esc(names[q.p]):"")+'</small></div><div class="big">'+q.acc+'%<small>accuracy</small></div></div>'+
+      '<div class="sbar">'+seg("f")+seg("h")+seg("x")+seg("na")+'</div>'+
+      '<div class="qcount"><span class="c-f"><b>'+q.f+'</b>first time</span><span class="c-h"><b>'+q.h+'</b>more tries</span><span class="c-x"><b>'+q.x+'</b>not yet</span><span class="c-na"><b>'+q.na+'</b>no answer</span></div>'+
+      (q.miss.length?'<p class="qmiss"><b>Still to get it ('+q.miss.length+'):</b> '+esc(q.miss.slice(0,10).join(", "))+(q.miss.length>10?" and "+(q.miss.length-10)+" more":"")+'</p>':'<p class="qmiss"><b>Everyone got this one. ✅</b></p>')+'</article>';}).join("");
+  renderReport();
+  if(!$("wlv").hidden)renderLive();
+}
+function heat(rows,its,R,names,order,interactive){
+  const qh=R.Q.map(q=>'<th'+(wQ===q.i&&interactive?' class="qsel"':'')+' title="'+esc(qLabel(q,names))+'">'+(interactive?'<button data-q="'+q.i+'">Q'+(q.i+1)+'</button>':'Q'+(q.i+1))+'</th>').join("");
+  const body=order.map(k=>{const r=rows[k],v=pct(r.score,r.total);
+    return '<tr><td class="nm" title="'+esc(r.name)+'">'+esc(r.name)+'<small>'+esc(r.cls)+'</small></td>'+its[k].map((x,i)=>{const c=CELL(x);
+      return '<td class="hc c-'+c+(wQ===i&&interactive?' qsel':'')+'" title="'+esc(r.name+" · Q"+(i+1)+": "+(c==="f"?"right first time":c==="h"?"right after "+x.tries+(x.tries===1?" wrong try":" wrong tries"):c==="x"?x.tries+(x.tries===1?" wrong try":" wrong tries")+", not yet right":"not answered"))+'"><span>'+(c==="f"?"✓":c==="h"?"✓"+x.tries:c==="x"?"✗":"–")+'</span></td>';}).join("")+
+      '<td class="acc"><span class="pill c-'+band(v)+'">'+v+'%</span></td></tr>';}).join("");
+  const foot='<tr><td class="nm">Class accuracy</td>'+R.Q.map(q=>'<td'+(wQ===q.i&&interactive?' class="qsel"':'')+'><span class="pill c-'+band(q.acc)+'" style="min-width:0;padding:3px 5px">'+q.acc+'</span></td>').join("")+'<td class="acc"><span class="pill c-'+band(R.acc)+'">'+R.acc+'%</span></td></tr>';
+  return '<thead><tr><th class="nm">Student</th>'+qh+'<th>Score</th></tr></thead><tbody>'+body+'</tbody><tfoot>'+foot+'</tfoot>';
+}
+$("w-grid").addEventListener("click",e=>{const b=e.target.closest("button[data-q]");if(!b||!wLast)return;const q=+b.dataset.q;wQ=wQ===q?-1:q;renderW(wLast.rows,wLast.total,wLast.its,wLast.names,wLast.ctx);});
+function seg(id,cb){$(id).addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;$(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb(b.dataset.v);if(wLast)renderW(wLast.rows,wLast.total,wLast.its,wLast.names,wLast.ctx);});}
+seg("w-gsort",v=>gSort=v);seg("w-qsort",v=>qSort=v);
+
+/* ---- observer report (printable) */
+function repKey(){return "ais-t-rep:"+($("f-ws").value||"")+"|"+($("f-cls").value||"");}
+function renderReport(){
+  if(!wLast)return;const {rows,its,names,ctx,R}=wLast;
+  let saved={};try{saved=JSON.parse(lsGet(repKey())||"{}");}catch(e){}
+  const today=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const clsTxt=ctx.cls||(ctx.A?ctx.A.cls:ctx.classes.join(", "));
+  const order=rows.map((r,k)=>k).sort((a,b)=>(rows[b].score/rows[b].total-rows[a].score/rows[a].total)||rows[a].name.localeCompare(rows[b].name));
+  const strong=R.parts.slice().sort((a,b)=>b.acc-a.acc)[0],weak=R.parts.slice().sort((a,b)=>a.acc-b.acc)[0];
+  const find=[
+    "<b>"+R.acc+"%</b> of all answers were right; <b>"+R.ft+"%</b> of right answers were right first time.",
+    "<b>"+R.fin+" of "+R.n+"</b> students finished every question"+(R.fin===R.n?" — the whole class completed the task.":"."),
+    R.parts.length>1?"Strongest part: <b>Part "+esc(strong.p)+(strong.name?" ("+esc(strong.name)+")":"")+"</b> at "+strong.acc+"%. Hardest part: <b>Part "+esc(weak.p)+(weak.name?" ("+esc(weak.name)+")":"")+"</b> at "+weak.acc+"%.":"",
+    R.hard.length?"Questions to re-teach: <b>"+R.hard.map(q=>"Q"+(q.i+1)+" ("+q.acc+"%)").join(", ")+"</b>.":"Every question reached at least 60% accuracy.",
+    R.easy.length?"Most secure: <b>"+R.easy.map(q=>"Q"+(q.i+1)+" ("+q.ft+"% first time)").join(", ")+"</b>.":""].filter(Boolean);
+  const steps=[
+    ...R.hard.map(q=>"Re-teach <b>Q"+(q.i+1)+"</b> (Part "+esc(q.p)+(names[q.p]?", "+esc(names[q.p]):"")+") with a short worked example"+(q.miss.length&&q.miss.length<=8?" for "+esc(q.miss.join(", ")):", then a quick check for the whole class")+"."),
+    R.support.length?"Small-group support (below 50%): <b>"+esc(R.support.map(r=>r.name).join(", "))+"</b>.":"",
+    R.stars.length?"Extension / peer tutors (100% first time): <b>"+esc(R.stars.map(r=>r.name).join(", "))+"</b>.":"",
+    R.nearly.length?"Nearly there (50% or more, not finished): "+esc(R.nearly.map(r=>r.name).join(", "))+" — finish the remaining questions at home.":""].filter(Boolean);
+  $("w-report").innerHTML=
+   '<header><div><h2>Worksheet analysis report</h2><p>'+esc(ctx.title)+'</p></div><div style="text-align:right"><b>Omega · Mathematics</b><p>'+esc(today)+'</p></div></header>'+
+   '<div class="meta"><div><span>Teacher</span><b>'+esc((me&&me.name)||"Mr Aamer")+'</b></div><div><span>Class</span><b>'+esc(clsTxt||"–")+'</b></div><div><span>Grade</span><b>'+esc(ctx.grade||"–")+'</b></div><div><span>Students</span><b>'+R.n+'</b></div></div>'+
+   '<section><h3><em>1</em>Learning objective</h3><div contenteditable="true" data-k="lo" data-ph="Type the learning objective, e.g. I can use sine and cosine ratios to find side lengths in right triangles.">'+(saved.lo||"")+'</div></section>'+
+   '<section><h3><em>2</em>Results at a glance</h3><div class="kpi"><div><b>'+R.acc+'%</b><span>class accuracy</span></div><div><b>'+R.ft+'%</b><span>right first time</span></div><div><b>'+R.fin+' / '+R.n+'</b><span>finished</span></div><div><b>'+R.Q.length+'</b><span>questions</span></div></div></section>'+
+   '<section><h3><em>3</em>Key findings</h3><ul>'+find.map(x=>'<li>'+x+'</li>').join("")+'</ul></section>'+
+   '<section class="two"><div><h3><em>4</em>Groups for next lesson</h3><ul><li><b style="color:#E5484D">Support:</b> '+(R.support.length?esc(R.support.map(r=>r.name+" ("+pct(r.score,r.total)+"%)").join(", ")):"none")+'</li><li><b style="color:#E9A23B">Nearly there:</b> '+(R.nearly.length?esc(R.nearly.map(r=>r.name).join(", ")):"none")+'</li><li><b style="color:#22A55B">Extension:</b> '+(R.stars.length?esc(R.stars.map(r=>r.name).join(", ")):"none")+'</li></ul></div>'+
+   '<div><h3><em>5</em>By part</h3><div class="hb">'+R.parts.map(p=>'<div class="r"><span class="l">Part '+esc(p.p)+(p.name?" · "+esc(p.name):"")+'</span><span class="tr"><i style="width:'+p.acc+'%"></i></span><span class="v">'+p.acc+'%</span></div>').join("")+'</div></div></section>'+
+   '<section><h3><em>6</em>Students × Questions</h3><div class="wleg"><span class="c-f"><i></i>Right first time</span><span class="c-h"><i></i>After more tries (number of wrong tries)</span><span class="c-x"><i></i>Not yet right</span><span class="c-na"><i></i>Not answered</span></div><div class="hm-wrap"><table class="hm">'+heat(rows,its,R,names,order,false)+'</table></div></section>'+
+   '<section><h3><em>7</em>Next steps (AFL)</h3><ul>'+steps.map(x=>'<li>'+x+'</li>').join("")+'</ul><div contenteditable="true" data-k="notes" data-ph="Add your own notes for the observer (optional)." style="margin-top:10px">'+(saved.notes||"")+'</div></section>'+
+   '<footer><span>Data: students’ live answers on Omega worksheets (each question checked instantly; wrong tries counted).</span><span>Generated '+esc(new Date().toLocaleString("en-GB"))+'</span></footer>';
+}
+$("w-report").addEventListener("input",e=>{const el=e.target.closest("[data-k]");if(!el)return;let o={};try{o=JSON.parse(lsGet(repKey())||"{}");}catch(x){}o[el.dataset.k]=el.innerHTML;lsSet(repKey(),JSON.stringify(o));});
+$("w-report").addEventListener("paste",e=>{if(!e.target.closest("[contenteditable]"))return;e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||window.clipboardData).getData("text"));});
+$("w-print").addEventListener("click",()=>window.print());
+
+/* ---- live board (projector) */
+function renderLive(){
+  if(!wLast)return;const {rows,its,names,ctx,R}=wLast;
+  $("wlv-t").textContent=ctx.title;
+  $("wlv-s").textContent=(ctx.cls||(ctx.A?ctx.A.cls:ctx.classes.join(", ")))+" · updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  $("wlv-ring").innerHTML=ring(R.acc,"class accuracy");
+  const answered=its.reduce((a,L)=>a+L.filter(x=>x.done||x.tries).length,0);
+  $("wlv-k").innerHTML='<div><b>'+R.n+'</b><span>students</span></div><div><b>'+R.fin+'</b><span>finished</span></div><div><b>'+R.ft+'%</b><span>right first time</span></div><div><b>'+answered+'</b><span>answers given</span></div>';
+  $("wlv-q").innerHTML=R.Q.map(q=>'<div title="Q'+(q.i+1)+': '+q.acc+'%"><i class="c-'+band(q.acc)+'" style="height:'+Math.max(3,q.acc)+'%"></i><span>'+(q.i+1)+'</span></div>').join("");
+  const order=rows.map((r,k)=>k).sort((a,b)=>(rows[b].score-rows[a].score)||(rows[b].first-rows[a].first)||(rows[a].at<rows[b].at?-1:1));
+  $("wlv-list").innerHTML=order.map((k,i)=>{const r=rows[k];return '<div class="wlv-row"><span class="wrk">'+(i+1)+'</span><span class="wnm">'+esc(wNames?shortName(r.name):"Student "+(k+1))+'</span><span class="wlv-strip">'+its[k].map(x=>'<i class="c-'+CELL(x)+'"></i>').join("")+'</span><span class="wsc">'+r.score+'<small style="font-size:.7em;color:#AFC0E8"> / '+r.total+'</small></span></div>';}).join("")||'<p>Waiting for students…</p>';
+}
+$("w-live").addEventListener("click",()=>{if(!isPro()){upgrade("The live board");return;}if(!wLast)return;$("wlv").hidden=false;document.body.style.overflow="hidden";renderLive();clearInterval(wTimer);wTimer=setInterval(load,10000);});
+function closeLive(){$("wlv").hidden=true;document.body.style.overflow="";clearInterval(wTimer);try{document.fullscreenElement&&document.exitFullscreen();}catch(e){}}
+$("wlv-x").addEventListener("click",closeLive);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("wlv").hidden)closeLive();});
+$("wlv-names").addEventListener("click",()=>{wNames=!wNames;$("wlv-names").textContent=wNames?"🙈 Hide names":"👀 Show names";renderLive();});
+$("wlv-full").addEventListener("click",()=>{try{document.fullscreenElement?document.exitFullscreen():$("wlv").requestFullscreen();}catch(e){}});
 
 /* ---------- teachers (owners approve new teachers) ---------- */
 function renderTeachers(){
