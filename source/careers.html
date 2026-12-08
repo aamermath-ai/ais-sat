@@ -30,8 +30,8 @@ header.top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rg
 .brand img{width:48px;height:48px;border-radius:13px;box-shadow:0 0 18px rgba(93,180,255,.35)}
 .brand b{display:block;font:800 1.55rem/1.1 var(--f-d);letter-spacing:-.03em;background:linear-gradient(100deg,#fff,#BFE6FF 50%,#3FE6C1);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{display:block;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:3px}
-nav.jump{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
-nav.jump a{color:var(--ink);text-decoration:none;font-size:.86rem;line-height:1.2;font-weight:700;padding:8px 6px;border-radius:14px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-bottom:3px solid var(--c);transition:transform .2s,background .2s,box-shadow .2s}
+nav.jump{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+nav.jump a{color:var(--ink);text-decoration:none;font-size:.8rem;line-height:1.2;font-weight:700;padding:8px 6px;border-radius:14px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-bottom:3px solid var(--c);transition:transform .2s,background .2s,box-shadow .2s}
 nav.jump a .ic{font-size:1.45rem;line-height:1}
 nav.jump a:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 30%,transparent)}
 nav.jump a.on{background:var(--c);color:#05060B;box-shadow:0 6px 22px color-mix(in srgb,var(--c) 45%,transparent)}
@@ -65,7 +65,7 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--ink2);font:600 .9rem var(--f-u);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:#05060B;border-color:var(--ink)}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
 .field{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px}
 .field::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c,var(--mint))}
 .field .tag{display:flex;gap:6px;flex-wrap:wrap}
@@ -87,6 +87,20 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .box.wide{grid-column:1/-1}
 .unis{display:flex;flex-wrap:wrap;gap:6px}
 .unis a{font-size:.85rem;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:999px;background:rgba(93,180,255,.10);border:1px solid rgba(93,180,255,.3);color:#BFE0FF}
+/* R&D topic */
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:8px}
+.rstat b{display:block;font:700 1.55rem/1.1 var(--f-d);letter-spacing:-.02em;margin-bottom:6px;color:var(--c,var(--mint))}
+.rstat span{display:block;color:var(--ink2);font-size:.9rem}
+.rstat small{display:block;margin-top:8px;color:var(--muted);font-size:.74rem}.rstat small a{color:var(--muted)}
+.rh{font-size:1.3rem;margin:30px 0 6px}
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:l}
+.ladder .card{position:relative;padding:16px 14px 14px}
+.ladder .card b{display:block;font-size:.98rem;margin-bottom:4px}
+.ladder .card span{color:var(--ink2);font-size:.86rem}
+.ladder .card::before{counter-increment:l;content:"Step " counter(l);display:block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+#rstart li,#runi li{margin:6px 0;color:var(--ink2);font-size:.93rem}
+@media (max-width:980px){.rstats{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.rstats{grid-template-columns:1fr}.ladder{grid-template-columns:1fr}.rh{font-size:1.15rem}}
 /* sticky-note board + one-topic view */
 .boardsec{padding:24px 0 10px}.factsec{padding:30px 0 10px}
 .bh{font-size:clamp(1.4rem,3vw,2rem);margin:0 0 6px}
@@ -264,7 +278,7 @@ footer a{color:var(--ink2)}
   <a class="brand" href="index.html#home"><img src="favicon.svg" alt=""><span><b>Omega</b><small>Careers after Grade 12 · UAE</small></span></a>
   <a class="hcta" href="#finder">💰 Find my scholarships</a>
 </div>
-<div class="wrap navwrap"><nav class="jump" aria-label="Sections"><a href="#topics" data-nav="topics" style="--c:#FFE680"><span class="ic" aria-hidden="true">🗂️</span>All topics</a><a href="#start" data-nav="start" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">🧭</span>Start here</a><a href="#careers" data-nav="careers" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">💼</span>Careers</a><a href="#mix" data-nav="mix" style="--c:#FFD27A"><span class="ic" aria-hidden="true">➗</span>Maths + Finance / CS</a><a href="#certs" data-nav="certs" style="--c:#8C8DFF"><span class="ic" aria-hidden="true">🎓</span>Certificates</a><a href="#fast" data-nav="fast" style="--c:#FF9F43"><span class="ic" aria-hidden="true">🎯</span>Job-ready routes</a><a href="#unis" data-nav="unis" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">🏛️</span>Universities</a><a href="#finder" data-nav="finder" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">💰</span>Scholarship finder</a><a href="#timeline" data-nav="timeline" style="--c:#FF8FB1"><span class="ic" aria-hidden="true">🗓️</span>Timeline</a><a href="#emirati" data-nav="emirati" style="--c:#FF5A6A"><span class="ic" aria-hidden="true">🇦🇪</span>Emirati students</a></nav></div>
+<div class="wrap navwrap"><nav class="jump" aria-label="Sections"><a href="#topics" data-nav="topics" style="--c:#FFE680"><span class="ic" aria-hidden="true">🗂️</span>All topics</a><a href="#start" data-nav="start" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">🧭</span>Start here</a><a href="#careers" data-nav="careers" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">💼</span>Careers</a><a href="#rnd" data-nav="rnd" style="--c:#9EE6FF"><span class="ic" aria-hidden="true">🔬</span>R&amp;D jobs</a><a href="#mix" data-nav="mix" style="--c:#FFD27A"><span class="ic" aria-hidden="true">➗</span>Maths + Finance / CS</a><a href="#certs" data-nav="certs" style="--c:#8C8DFF"><span class="ic" aria-hidden="true">🎓</span>Certificates</a><a href="#fast" data-nav="fast" style="--c:#FF9F43"><span class="ic" aria-hidden="true">🎯</span>Job-ready routes</a><a href="#unis" data-nav="unis" style="--c:#5DB4FF"><span class="ic" aria-hidden="true">🏛️</span>Universities</a><a href="#finder" data-nav="finder" style="--c:#3FE6C1"><span class="ic" aria-hidden="true">💰</span>Scholarship finder</a><a href="#timeline" data-nav="timeline" style="--c:#FF8FB1"><span class="ic" aria-hidden="true">🗓️</span>Timeline</a><a href="#emirati" data-nav="emirati" style="--c:#FF5A6A"><span class="ic" aria-hidden="true">🇦🇪</span>Emirati students</a></nav></div>
 <div class="hline" aria-hidden="true"></div></header>
 
 <main>
@@ -279,7 +293,7 @@ footer a{color:var(--ink2)}
 <section id="topics" class="boardsec"><div class="wrap">
   <h2 class="bh">Choose a topic</h2>
   <p class="sub">Tap any note to open it. You can come back here with “All topics”.</p>
-  <div class="board"><a class="note" href="#start" style="--n:#FFE680;--r:-2deg"><span class="nn">1</span><span class="ic" aria-hidden="true">🧭</span><b>Start here</b><span class="d">6 steps every student must do</span><i>Open →</i></a><a class="note" href="#careers" style="--n:#A9D4FF;--r:1.5deg"><span class="nn">2</span><span class="ic" aria-hidden="true">💼</span><b>Careers in demand</b><span class="d">9 secure UAE careers and their majors</span><i>Open →</i></a><a class="note" href="#mix" style="--n:#FFC98B;--r:-1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">➗</span><b>Maths + Finance / CS</b><span class="d">Mixed degrees taught in the UAE</span><i>Open →</i></a><a class="note" href="#certs" style="--n:#D3C2FF;--r:2deg"><span class="nn">4</span><span class="ic" aria-hidden="true">🎓</span><b>Online certificates</b><span class="d">Harvard, Stanford, CFA and more</span><i>Open →</i></a><a class="note" href="#fast" style="--n:#FFB3C7;--r:-1.5deg"><span class="nn">5</span><span class="ic" aria-hidden="true">🎯</span><b>Job-ready routes</b><span class="d">Faster ways into work</span><i>Open →</i></a><a class="note" href="#unis" style="--n:#A8F0D8;--r:1deg"><span class="nn">6</span><span class="ic" aria-hidden="true">🏛️</span><b>Universities</b><span class="d">16 UAE universities compared</span><i>Open →</i></a><a class="note" href="#finder" style="--n:#D6F28B;--r:-2deg"><span class="nn">7</span><span class="ic" aria-hidden="true">💰</span><b>Scholarship finder</b><span class="d">Type your marks, see your awards</span><i>Open →</i></a><a class="note" href="#timeline" style="--n:#FFD6A5;--r:1.5deg"><span class="nn">8</span><span class="ic" aria-hidden="true">🗓️</span><b>Timeline</b><span class="d">Grade 9 to university, step by step</span><i>Open →</i></a><a class="note" href="#emirati" style="--n:#FFCBCB;--r:-1deg"><span class="nn">9</span><span class="ic" aria-hidden="true">🇦🇪</span><b>Emirati students</b><span class="d">Full scholarships and programmes</span><i>Open →</i></a><a class="note" href="#golden" style="--n:#FFF1A8;--r:2deg"><span class="nn">10</span><span class="ic" aria-hidden="true">✨</span><b>Golden Visa</b><span class="d">95% average = long-term residency</span><i>Open →</i></a><a class="note" href="#sources" style="--n:#CFE8FF;--r:-1.5deg"><span class="nn">11</span><span class="ic" aria-hidden="true">📚</span><b>Sources</b><span class="d">Where every fact comes from</span><i>Open →</i></a></div>
+  <div class="board"><a class="note" href="#start" style="--n:#FFE680;--r:-2deg"><span class="nn">1</span><span class="ic" aria-hidden="true">🧭</span><b>Start here</b><span class="d">6 steps every student must do</span><i>Open →</i></a><a class="note" href="#careers" style="--n:#A9D4FF;--r:1.5deg"><span class="nn">2</span><span class="ic" aria-hidden="true">💼</span><b>Careers in demand</b><span class="d">9 secure UAE careers and their majors</span><i>Open →</i></a><a class="note" href="#rnd" style="--n:#9EE6FF;--r:1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">🔬</span><b>Research &amp; Development</b><span class="d">Green energy, water, AI, space, health</span><i>Open →</i></a><a class="note" href="#mix" style="--n:#FFC98B;--r:-1deg"><span class="nn">3</span><span class="ic" aria-hidden="true">➗</span><b>Maths + Finance / CS</b><span class="d">Mixed degrees taught in the UAE</span><i>Open →</i></a><a class="note" href="#certs" style="--n:#D3C2FF;--r:2deg"><span class="nn">4</span><span class="ic" aria-hidden="true">🎓</span><b>Online certificates</b><span class="d">Harvard, Stanford, CFA and more</span><i>Open →</i></a><a class="note" href="#fast" style="--n:#FFB3C7;--r:-1.5deg"><span class="nn">5</span><span class="ic" aria-hidden="true">🎯</span><b>Job-ready routes</b><span class="d">Faster ways into work</span><i>Open →</i></a><a class="note" href="#unis" style="--n:#A8F0D8;--r:1deg"><span class="nn">6</span><span class="ic" aria-hidden="true">🏛️</span><b>Universities</b><span class="d">16 UAE universities compared</span><i>Open →</i></a><a class="note" href="#finder" style="--n:#D6F28B;--r:-2deg"><span class="nn">7</span><span class="ic" aria-hidden="true">💰</span><b>Scholarship finder</b><span class="d">Type your marks, see your awards</span><i>Open →</i></a><a class="note" href="#timeline" style="--n:#FFD6A5;--r:1.5deg"><span class="nn">8</span><span class="ic" aria-hidden="true">🗓️</span><b>Timeline</b><span class="d">Grade 9 to university, step by step</span><i>Open →</i></a><a class="note" href="#emirati" style="--n:#FFCBCB;--r:-1deg"><span class="nn">9</span><span class="ic" aria-hidden="true">🇦🇪</span><b>Emirati students</b><span class="d">Full scholarships and programmes</span><i>Open →</i></a><a class="note" href="#golden" style="--n:#FFF1A8;--r:2deg"><span class="nn">10</span><span class="ic" aria-hidden="true">✨</span><b>Golden Visa</b><span class="d">95% average = long-term residency</span><i>Open →</i></a><a class="note" href="#sources" style="--n:#CFE8FF;--r:-1.5deg"><span class="nn">11</span><span class="ic" aria-hidden="true">📚</span><b>Sources</b><span class="d">Where every fact comes from</span><i>Open →</i></a></div>
 </div></section>
 
 <section id="factsec" class="factsec"><div class="wrap">
@@ -315,6 +329,26 @@ footer a{color:var(--ink2)}
   <div class="sbody" id="careers-b">
   <div class="filters" role="group" aria-label="Filter careers" id="ff"></div>
   <div class="fields" id="fields"></div>
+  </div>
+</div></section>
+
+<section id="rnd" class="sec"><div class="wrap">
+  <div class="shd"><span class="num" aria-hidden="true">3</span><div class="sht"><span class="k">Research &amp; Development</span>
+  <h2 id="rnd-t">R&amp;D careers: where the UAE is investing</h2>
+  <p class="sub">The UAE is spending billions on clean energy, water, AI, space, health and food. Research teams need scientists, engineers and data experts. Here is every area, the jobs, what to study and where to work.</p></div>
+</div>
+  <div class="sbody" id="rnd-b">
+  <div class="rstats" id="rstats"></div>
+  <h3 class="rh">The R&amp;D areas the UAE is funding</h3>
+  <p class="sub">Tap “Show the full path” on any area.</p>
+  <div class="filters" role="group" aria-label="Filter research areas" id="rf"></div>
+  <div class="fields" id="rfields"></div>
+  <h3 class="rh">The research career ladder</h3>
+  <div class="ladder" id="ladder"></div>
+  <div class="em" style="margin-top:18px">
+    <div class="card"><h3>Start research while you are in school</h3><ul id="rstart"></ul></div>
+    <div class="card"><h3>Universities with strong research for undergraduates</h3><ul id="runi"></ul></div>
+  </div>
   </div>
 </div></section>
 
@@ -581,12 +615,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 
 /* ---------- universities (checked Dec 2026; every claim links to an official page) ---------- */
 const U=[
- {id:"ku",n:"Khalifa University",c:"Abu Dhabi",f:["eng","tech","energy","math"],
+ {id:"ku",n:"Khalifa University",c:"Abu Dhabi",f:["eng","tech","energy","math","rnd"],
   co:["Engineering (16 bachelor’s programmes incl. petroleum, aerospace, electrical)","<b>BSc Applied Mathematics, Statistics and Data Science</b> (Financial Mathematics concentration)","Computer Science"],
   en:["Grade 12 + MoE equivalency (attested)","CGPA 75%+ with 2 AP subjects (2024–25 catalogue)","SAT Math 700+ considered","May sit KU Math and Physics tests"],
   sc:"Emiratis admitted directly: <strong>full scholarship</strong>. International and resident students are placed in a scholarship tier by merit (partial to full). Tuition is AED 2,500 per credit hour without a scholarship.",
   a:"https://www.ku.ac.ae/undergraduate-admissions",s:"https://www.ku.ac.ae/scholarships-undergraduate"},
- {id:"nyuad",n:"NYU Abu Dhabi",c:"Abu Dhabi",f:["math","fin","tech","eng"],
+ {id:"nyuad",n:"NYU Abu Dhabi",c:"Abu Dhabi",f:["math","fin","tech","eng","rnd"],
   co:["Mathematics, Economics, Computer Science","Engineering and liberal arts"],
   en:["Highly selective, holistic review","Same application as NYU (Common App)"],
   sc:"Aid for non-Emiratis is <strong>need-based</strong>, up to the full cost of attendance. File the CSS Profile (opens 1 October, school code 2785) before the deadline. All admitted students are also considered for limited merit aid. All admitted Emiratis receive a government fellowship.",
@@ -606,7 +640,7 @@ const U=[
   en:["American diploma after 12 years of school","Priority to high grades; medicine needs a very high average"],
   sc:"<strong>50% off the first semester</strong> for admitted students with <strong>90%+</strong> (not medicine or dentistry). Keep CGPA 3.0 (non-nationals). Full scholarships for the top 5 UAE graduates in each stream.",
   a:"https://sharjah.ac.ae/oa",s:"https://www.sharjah.ac.ae/Admissions/Scholarship-and-Discounts/Guidelines-for-Discounts"},
- {id:"uaeu",n:"UAE University",c:"Al Ain",f:["eng","health","tech","bus","edu","math","fin"],
+ {id:"uaeu",n:"UAE University",c:"Al Ain",f:["eng","health","tech","bus","edu","math","fin","rnd"],
   co:["<b>BSc Mathematics of Data Science</b>; BSc Statistics and Data Analytics","BSc Mathematics (Financial Mathematics, Cryptography electives)","Finance and Banking (FinTech concentration); engineering, IT, medicine"],
   en:["Federal university; check the international admission page"],
   sc:"Undergraduate scholarship for international students: <strong>95% high school score</strong> plus an English test; covers tuition only; at least 15 credit hours each semester.",
@@ -616,6 +650,11 @@ const U=[
   en:["Attested high school certificate","Required average varies by major"],
   sc:"University Scholarship <strong>15–50%</strong> for UAE residents and GCC students with an <strong>80–100%</strong> average (depends on major and campus); keep CGPA 3.60. H.H. Sheikh Hamdan bin Zayed Scholarship: <strong>100%</strong> for the top 20 UAE school graduates.",
   a:"https://www.adu.ac.ae/",s:"https://www.adu.ac.ae/study/financials/scholarships"},
+ {id:"mbzuai",n:"MBZUAI (Mohamed bin Zayed University of AI)",c:"Abu Dhabi",f:["tech","math","rnd"],
+  co:["<b>BSc Artificial Intelligence</b>: AI Engineering or AI Business stream","3 years of study + a co-op (work) year with industry"],
+  en:["Successful applicants usually have a 90%+ high school average","Strong maths and science in the last two years of school; a short video is recommended"],
+  sc:"Undergraduate scholarships <strong>cover tuition and living costs</strong>, including accommodation and meals. The Tahnoon bin Zayed Scholarship in AI Excellence is open to students from the UAE and around the world. About 85% of graduates stay in the UAE.",
+  a:"https://mbzuai.ac.ae/study/mbzuai-undergraduate",s:"https://mbzuai.ac.ae/study/undergraduate-admission-process"},
  {id:"rit",n:"RIT Dubai",c:"Dubai",f:["tech","eng","fin","bus"],
   co:["Computing, cybersecurity, AI","Engineering","Business and finance, psychology"],
   en:["American diploma (US degree from RIT, New York)"],
@@ -641,7 +680,7 @@ const U=[
   en:["UAE high school certificate or equivalent; check programme rules"],
   sc:"Academic Excellence Scholarship: <strong>99%+ → 50%</strong>, <strong>95–98.9% → 40%</strong>, <strong>90–94.9% → 30%</strong>, <strong>85–89.9% → 20%</strong>. Open to all nationalities; apply with the form.",
   a:"https://www.cud.ac.ae/",s:"https://www.cud.ac.ae/node/6109"},
- {id:"suad",n:"Sorbonne University Abu Dhabi",c:"Abu Dhabi",f:["math","fin","tech"],
+ {id:"suad",n:"Sorbonne University Abu Dhabi",c:"Abu Dhabi",f:["math","fin","tech","rnd"],
   co:["<b>Bachelor in Mathematics</b> (Data Science for AI), 3 years, in English","Economics and management (French)"],
   en:["Maths: Sorbonne admission test, or <b>SAT Math 750+</b>"],
   sc:"Mathematics programme: <strong>up to 100% scholarship</strong> available (full fee about AED 215,100 for 3 years). Emiratis: tuition covered by the H.H. Sheikh Mohamed bin Zayed grant. Academic Excellence awards of 25–75% each semester for top students.",
@@ -730,6 +769,14 @@ const F=[
   jobs:["Solar / energy engineer","Sustainability analyst","Energy data analyst","Water and desalination engineer"],
   cert:["LEED Green Associate (buildings)","UN CC:Learn climate courses (free)"],
   u:["ku","aus","hw","uaeu"]},
+ {k:"rnd",c:"#9EE6FF",t:"Research and development (R&D)",tags:["Research","National priority"],
+  why:"<b>Why it is secure:</b> the UAE has rebuilt its national R&D council to set research priorities and funding, gives companies an R&D tax credit, and is investing heavily in clean energy, water, AI, space, genomics and food security. See the full <a href='#rnd'>R&D topic</a>.",
+  ev:"Sources: Emirates Research and Development Council (2025); UAE Cabinet Resolution 215 of 2025.",
+  maj:["Physics, Chemistry, Biology, Mathematics","Engineering (energy, chemical, aerospace, electrical)","Computer science, AI, data science","Environmental and marine science"],
+  ap:["AP Calculus BC","AP Physics C or AP Chemistry or AP Biology","AP Statistics","AP Research and AP Seminar (AP Capstone)"],
+  jobs:["Research assistant (first job)","Lab or test engineer","Data scientist in a research team","Research scientist (after a master’s or PhD)"],
+  cert:["Python and statistics (free courses above)","Lab safety and research ethics training at university"],
+  u:["mbzuai","ku","nyuad","uaeu","suad","aus"]},
  {k:"edu",c:"#C7A6FF",t:"Teaching and education",tags:["Education","+31% growth"],
   why:"<b>Why it is secure:</b> education is the second-fastest-growing sector in the UAE forecast (31%). Maths and science teachers with a strong degree are always needed, in schools and universities.",
   ev:"Source: ServiceNow forecast via Gulf News.",
@@ -740,7 +787,7 @@ const F=[
   u:["uaeu","suad","uob","nyuad"]}
 ];
 const FK={};F.forEach(f=>FK[f.k]=f);
-const FL={math:"Maths",fin:"Finance",tech:"AI & tech",eng:"Engineering",health:"Health",avi:"Aviation",bus:"Business",energy:"Energy",edu:"Education"};
+const FL={math:"Maths",fin:"Finance",tech:"AI & tech",eng:"Engineering",health:"Health",avi:"Aviation",bus:"Business",energy:"Energy",edu:"Education",rnd:"Research (R&D)"};
 
 /* ---------- explorer ---------- */
 let cur="all";
@@ -799,6 +846,7 @@ function find(){
     add("uos",p>=90?"50%":"—",p>=90?"Off your first semester (not medicine or dentistry).":"Needs 90%+.",p>=90);
     add("adu",p>=80?"15–50%":"—",p>=80?"University Scholarship; the exact % depends on your major.":"Needs 80%+.",p>=80);
     add("aud",p>=90?"Apply":"—",p>=90?"Eligible to apply for AUD undergraduate scholarships (merit + need).":"Needs 90%+.",p>=90,"need");
+    add("mbzuai",p>=90?"Tuition + living":"—",p>=90?"Typical admitted average is 90%+; undergraduate scholarships cover tuition, accommodation and meals.":"Admitted students usually have 90%+.",p>=90);
     if(!em)add("uaeu",p>=95?"Tuition":"—",p>=95?"International student scholarship (also needs an English test).":"Needs 95%+.",p>=95);
   }
   const uw=Math.max(p===null?0:band(p,[[98,50],[90,25],[85,15]]),s===null?0:band(s,[[1300,50],[1200,25],[1150,15]]));
@@ -821,6 +869,107 @@ function find(){
   $("fres").innerHTML='<p class="note" style="margin:0 0 4px">You may qualify for <b style="color:var(--mint)">'+yes+'</b> award'+(yes===1?"":"s")+'. Grey rows show what you need.</p>'+out.map(o=>{const link=ext[o.u.n]||o.u.s;return '<div class="r '+(o.ok?(o.cls||""):"no")+'"><div class="amt">'+o.amt+'</div><div><h4>'+esc(o.u.n)+'</h4><p>'+o.txt+'</p><a href="'+link+'">Check the official criteria →</a></div></div>';}).join("");
 }
 ["fp","fp1011","fg","fs","fsm","fn"].forEach(id=>$(id).addEventListener("input",find));find();
+
+/* ---------- research & development ---------- */
+const RS=[
+ ["AED 150–200 bn","invested in energy by 2030 under the UAE Energy Strategy 2050, creating 50,000 new green jobs.","var(--mint)","https://moei.gov.ae/en/about-ministry/energy-strategies-to-achieve-net-zero","Ministry of Energy and Infrastructure"],
+ ["5 GW","AI campus being built in Abu Dhabi with G42 and US tech companies; the first 200 MW is due in 2026.","var(--vio)","https://www.uae-embassy.org/uae-us-cooperation/economic/artificial-intelligence","UAE Embassy, Washington"],
+ ["USD 119 m","XPRIZE on Water Scarcity, run by the Mohamed bin Zayed Water Initiative to find new water technology.","#5DB4FF","https://smartwatermagazine.com/news/uae-ministry-of-foreign-affairs/the-uaes-experience-has-demonstrated-how-water-scarcity-can-catalyse-innovation-resilience-and-long-term-strategic-thinking","Smart Water Magazine"],
+ ["Top 10","space economy in the world by 2031 is the target; the UAE has developed 30 satellites and 170+ space entities.","var(--gold)","https://www.gulftoday.ae/news/2026/04/11/uae-drives-space-ambitions-with-sustained-achievements-future-vision","Gulf Today"],
+ ["1 million","people in the Emirati Genome Programme — the base for precision medicine research.","var(--pink)","https://gulfnews.com/uae/health/one-million-participants-uae-genome-programme-ushers-in-a-new-era-of-precision-medicine-1.500764440","Gulf News"],
+ ["100 million","mangrove trees to be planted by 2030 to capture carbon and protect the coast.","#9EF07A","https://www.ead.gov.ae/en/Media-Centre/News/Ghars-Al-Emarat","Environment Agency – Abu Dhabi"]
+];
+$("rstats").innerHTML=RS.map(r=>'<div class="card rstat" style="--c:'+r[2]+'"><b>'+r[0]+'</b><span>'+r[1]+'</span><small>Source: <a href="'+r[3]+'">'+esc(r[4])+'</a></small></div>').join("");
+const L=(t,u)=>"<a href='"+u+"'>"+t+"</a>";
+const RD=[
+ {k:"energy",c:"#9EF07A",t:"Clean energy, hydrogen and nuclear",tags:["Green energy","Net Zero 2050"],
+  why:"The UAE plans to triple renewable energy by 2030 and reach net zero by 2050. Its hydrogen strategy targets 1.4 million tonnes of low-carbon hydrogen a year by 2031, and the Barakah nuclear plant supplies up to a quarter of the country’s electricity.",
+  ev:"Sources: UAE Energy Strategy 2050; National Hydrogen Strategy (IEA); UAE Embassy.",
+  jobs:["Solar and wind energy engineer","Hydrogen process engineer","Nuclear engineer or reactor physicist","Battery and energy-storage scientist","Energy data analyst"],
+  maj:["Electrical, mechanical or chemical engineering","Nuclear engineering, physics","Materials science"],
+  ap:["AP Physics C","AP Chemistry","AP Calculus BC","AP Environmental Science"],
+  where:[L("Masdar","https://masdar.ae/"),L("ENEC (Barakah)","https://www.enec.gov.ae/"),L("TII Renewable and Sustainable Energy centre","https://www.tii.ae/"),L("Khalifa University","https://www.ku.ac.ae/")],
+  start:["Build a small solar-powered model or measure your home’s energy use","Science fair project on batteries or solar panels"]},
+ {k:"water",c:"#5DB4FF",t:"Water security, desalination and rain enhancement",tags:["Water","Strategy 2036"],
+  why:"The UAE Water Security Strategy 2036 aims to cut total water demand by 21%. The Mohamed bin Zayed Water Initiative funds new ideas such as pulling water from the air, and the rain-enhancement programme opened a USD 3 million research cycle that includes drones and new seeding materials.",
+  ev:"Sources: u.ae Water Security Strategy 2036; Gulf News; Khaleej Times (Nov 2026).",
+  jobs:["Desalination engineer","Hydrologist / groundwater scientist","Atmospheric scientist (cloud seeding)","Water-quality chemist","Membrane and materials researcher"],
+  maj:["Civil or chemical engineering","Environmental science, chemistry","Atmospheric science, physics"],
+  ap:["AP Chemistry","AP Environmental Science","AP Calculus","AP Physics"],
+  where:[L("UAE Rain Enhancement Programme (NCM)","https://www.uaerep.ae/"),L("Mohamed bin Zayed Water Initiative","https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/environment-and-energy/the-mohamed-bin-zayed-water-initiative"),L("UAE University","https://www.uaeu.ac.ae/en/"),L("Khalifa University","https://www.ku.ac.ae/")],
+  start:["Test water samples (pH, salt) at school","Design a simple solar still that turns salt water into fresh water"]},
+ {k:"climate",c:"#3FE6C1",t:"Climate, environment and biodiversity",tags:["Green","Blue carbon"],
+  why:"The UAE aims to plant 100 million mangroves by 2030 to store carbon, using drone seeding. ADNOC plans to capture 10 million tonnes of CO₂ a year by 2030 and has raised its low-carbon budget to USD 23 billion.",
+  ev:"Sources: Environment Agency – Abu Dhabi; ADNOC Sustainability Report; The Business Year.",
+  jobs:["Environmental scientist","Marine biologist","Carbon-capture engineer","GIS and remote-sensing analyst","Sustainability analyst"],
+  maj:["Environmental science, biology, marine science","Chemical or petroleum engineering","Geography / GIS, data science"],
+  ap:["AP Environmental Science","AP Biology","AP Chemistry","AP Statistics"],
+  where:[L("Environment Agency – Abu Dhabi","https://www.ead.gov.ae/"),L("Ministry of Climate Change and Environment","https://www.moccae.gov.ae/"),L("ADNOC","https://www.adnoc.ae/"),L("NYU Abu Dhabi","https://nyuad.nyu.edu/")],
+  start:["Join a mangrove planting or beach clean-up and record data","Map trees or plants at school with a free GIS app"]},
+ {k:"ai",c:"#8C8DFF",t:"Artificial intelligence and data",tags:["AI","Strategy 2031"],
+  why:"The National AI Strategy 2031 puts AI into government, health, energy and finance. a 5 GW AI campus is being built in Abu Dhabi, and MBZUAI is among the world’s top 10 AI universities and now teaches undergraduates.",
+  ev:"Sources: UAE Embassy; Khaleej Times; MBZUAI.",
+  jobs:["Machine-learning engineer","AI research scientist","Data scientist","Arabic language-model (NLP) engineer","AI safety and ethics researcher"],
+  maj:["Artificial intelligence, computer science","Mathematics, statistics","Data science"],
+  ap:["AP Calculus BC","AP Statistics","AP Computer Science A","AP Physics"],
+  where:[L("MBZUAI","https://mbzuai.ac.ae/"),L("G42","https://www.g42.ai/"),L("TII AI and Digital Science centre","https://www.tii.ae/"),L("Khalifa University","https://www.ku.ac.ae/")],
+  start:["Take CS50 or a machine-learning course (see Certificates)","Train a small model on school data and show it at a fair"]},
+ {k:"quantum",c:"#C7A6FF",t:"Quantum, cryptography and secure systems",tags:["Maths heavy","Cyber"],
+  why:"Abu Dhabi’s Technology Innovation Institute runs research centres in quantum, cryptography and secure systems, including post-quantum cryptography that stays safe even against future quantum computers.",
+  ev:"Sources: Technology Innovation Institute (tii.ae).",
+  jobs:["Cryptographer","Quantum engineer or physicist","Security researcher","Post-quantum software engineer"],
+  maj:["Mathematics (number theory, algebra)","Physics","Computer science, cybersecurity"],
+  ap:["AP Calculus BC","AP Computer Science A","AP Physics C","AP Statistics"],
+  where:[L("Technology Innovation Institute (TII)","https://www.tii.ae/"),L("Khalifa University","https://www.ku.ac.ae/"),L("NYU Abu Dhabi","https://nyuad.nyu.edu/")],
+  start:["Learn ciphers and modular arithmetic (great maths practice)","Play picoCTF security puzzles"]},
+ {k:"space",c:"#FFD27A",t:"Space science and aerospace",tags:["Space","Strategy 2031"],
+  why:"The National Space Strategy 2031 aims to double space-economy revenue and make the UAE a top 10 space economy. MBRSC built MBZ-SAT with Emirati engineers and is preparing Rashid Rover 2 for the far side of the Moon.",
+  ev:"Sources: WAM; Gulf Today; Arab News.",
+  jobs:["Satellite and systems engineer","Space scientist or astronomer","Remote-sensing analyst","Propulsion engineer","Mission software engineer"],
+  maj:["Aerospace, mechanical or electrical engineering","Physics, astronomy","Computer science"],
+  ap:["AP Physics C","AP Calculus BC","AP Computer Science A","AP Chemistry"],
+  where:[L("Mohammed Bin Rashid Space Centre","https://www.mbrsc.ae/"),L("UAE Space Agency","https://space.gov.ae/"),L("TII Propulsion and Space centre","https://www.tii.ae/"),L("Khalifa University","https://www.ku.ac.ae/")],
+  start:["Join the school Aviation Club or a rocketry or CubeSat club","Use free NASA or satellite images for a project"]},
+ {k:"health",c:"#FF8FB1",t:"Health, genomics and biotechnology",tags:["Health","Genomics"],
+  why:"The Emirati Genome Programme has one million participants, and a national genomics plan for 2026–2031 moves its data into research and care. M42 has started the UAE’s first genomics trial to prevent Alzheimer’s disease.",
+  ev:"Sources: Gulf News; The National; Khaleej Times.",
+  jobs:["Genomic scientist","Bioinformatician (biology + coding)","Clinical research associate","Biomedical engineer","Lab scientist"],
+  maj:["Biology, biochemistry, genetics","Bioinformatics, data science","Medicine, pharmacy, biomedical engineering"],
+  ap:["AP Biology","AP Chemistry","AP Statistics","AP Computer Science A"],
+  where:[L("M42","https://m42.ae/"),L("Department of Health – Abu Dhabi","https://www.doh.gov.ae/"),L("University of Sharjah","https://www.sharjah.ac.ae/"),L("UAE University","https://www.uaeu.ac.ae/en/")],
+  start:["Extract DNA from fruit in the school lab","Learn basic Python to read biology data"]},
+ {k:"food",c:"#D6F28B",t:"Food security and agritech",tags:["Food","Strategy 2051"],
+  why:"The National Food Security Strategy 2051 aims to make the UAE the world’s best in the Global Food Security Index. Farms now use vertical farming, hydroponics, AI climate control and sensors to grow food in the desert with less water.",
+  ev:"Sources: Ministry of Industry and Advanced Technology; Khaleej Times (Jun 2026).",
+  jobs:["Agri-tech engineer","Plant scientist","Food scientist","Farm automation and IoT technician","Supply-chain analyst"],
+  maj:["Agricultural or plant science, biology","Food science, chemistry","Mechanical or computer engineering (automation)"],
+  ap:["AP Biology","AP Environmental Science","AP Chemistry","AP Computer Science Principles"],
+  where:[L("Ministry of Climate Change and Environment","https://www.moccae.gov.ae/"),L("Abu Dhabi Agriculture and Food Safety Authority","https://www.adafsa.gov.ae/"),L("ICBA (biosaline agriculture)","https://www.biosaline.org/"),L("UAE University","https://www.uaeu.ac.ae/en/")],
+  start:["Grow plants hydroponically in a bottle and track growth","Build a soil-moisture sensor with a micro:bit or Arduino"]},
+ {k:"mfg",c:"#FF9F43",t:"Advanced manufacturing, materials and robotics",tags:["Industry","Operation 300bn"],
+  why:"Operation 300bn aims to raise industry’s share of the economy from AED 133 billion to AED 300 billion by 2031 using Fourth Industrial Revolution technology. TII also researches advanced materials and autonomous robotics.",
+  ev:"Sources: u.ae UAE Industrial Strategy; Technology Innovation Institute.",
+  jobs:["Robotics engineer","Materials scientist","Automation and controls engineer","Electronics or chip engineer","3D-printing specialist"],
+  maj:["Mechanical, electrical or mechatronics engineering","Materials science, chemistry","Computer engineering"],
+  ap:["AP Physics C","AP Calculus BC","AP Chemistry","AP Computer Science A"],
+  where:[L("Ministry of Industry and Advanced Technology","https://moiat.gov.ae/"),L("TII Advanced Materials and Robotics centres","https://www.tii.ae/"),L("Khalifa University","https://www.ku.ac.ae/")],
+  start:["Join robotics (VEX or FIRST) at school","Learn CAD and 3D-print a part"]}
+];
+let rk="all";
+$("rf").innerHTML='<button class="chip" type="button" data-k="all" aria-pressed="true">All areas</button>'+RD.map(r=>'<button class="chip" type="button" data-k="'+r.k+'" aria-pressed="false">'+r.tags[0]+'</button>').join("");
+function drawR(){$("rfields").innerHTML=RD.filter(r=>rk==="all"||r.k===rk).map(f=>
+  '<article class="card field" style="--c:'+f.c+'"><div class="tag">'+f.tags.map((t,i)=>'<span'+(i?' class="hot"':'')+'>'+t+'</span>').join("")+'</div>'+
+  '<h3>'+f.t+'</h3><p class="why"><b>Why the UAE is investing:</b> '+f.why+'</p><p class="ev">'+f.ev+'</p>'+
+  '<details><summary>Show the full path</summary><div class="grid2">'+
+  '<div class="box"><h4>Research jobs</h4>'+li(f.jobs)+'</div><div class="box"><h4>What to study</h4>'+li(f.maj)+'</div>'+
+  '<div class="box"><h4>AP courses to take now</h4>'+li(f.ap)+'</div><div class="box"><h4>Start now, in school</h4>'+li(f.start)+'</div>'+
+  '<div class="box wide"><h4>Where you could work in the UAE</h4><div class="unis">'+f.where.join("")+'</div></div>'+
+  '</div></details></article>').join("");}
+$("rf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;rk=b.dataset.k;$("rf").querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));drawR();});
+drawR();
+$("ladder").innerHTML=[["Strong school maths and science","APs in calculus, physics, chemistry or biology; a science project"],["Bachelor’s degree (3–4 years)","Join a professor’s lab or do a summer research internship"],["Research assistant or engineer","Your first job in a research team"],["Master’s degree (1–2 years)","Specialise; many UAE programmes are funded"],["PhD and research scientist","Lead your own research projects"]].map(x=>'<div class="card"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+$("rstart").innerHTML=["Take AP Research and AP Seminar if your school offers AP Capstone, or do an independent research project.","Enter a science fair with a real question, data and a conclusion.","Learn Python and statistics — every research team uses them.","Email a university lab and ask about summer programmes for school students.","Keep a research notebook: question, method, data, result."].map(x=>"<li>"+x+"</li>").join("");
+$("runi").innerHTML=[["MBZUAI","AI research; undergraduate scholarships cover tuition and living costs","#u-mbzuai"],["Khalifa University","Engineering, energy, space and science research","#u-ku"],["NYU Abu Dhabi","Undergraduate research across sciences and engineering","#u-nyuad"],["UAE University","Water, food, health and data science research","#u-uaeu"],["Sorbonne University Abu Dhabi","Mathematics and data science for AI","#u-suad"]].map(x=>'<li><a href="'+x[2]+'"><b>'+x[0]+'</b></a> — '+x[1]+'</li>').join("");
 
 /* ---------- mixed degrees ---------- */
 const MX=[
@@ -899,6 +1048,8 @@ $("cf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)ret
 drawC();
 
 /* ---------- sticky-note board: show one topic at a time ---------- */
+document.querySelectorAll("section.sec").forEach((x,i)=>{const n=x.querySelector(".shd .num");if(n)n.textContent=i+1;});
+document.querySelectorAll(".note .nn").forEach((x,i)=>x.textContent=i+1);
 const mq=matchMedia("(max-width:760px)");
 const secs=[...document.querySelectorAll("section.sec")];
 const navA=[...document.querySelectorAll("nav.jump a[data-nav]")];
@@ -915,7 +1066,7 @@ function route(){
     const i=secs.indexOf(sec);$("dpos").textContent="Topic "+(i+1)+" of "+secs.length;
     const pv=secs[i-1],nx=secs[i+1];
     $("dpager").innerHTML=(pv?'<a class="pv" href="#'+pv.id+'"><small>← Previous</small><b>'+esc(ttl(pv))+'</b></a>':'')+(nx?'<a class="nx" href="#'+nx.id+'"><small>Next →</small><b>'+esc(ttl(nx))+'</b></a>':'');
-    if(t===sec)toTop();else requestAnimationFrame(()=>t.scrollIntoView({block:"center"}));
+    if(t===sec){toTop();requestAnimationFrame(toTop);setTimeout(toTop,60);}else requestAnimationFrame(()=>t.scrollIntoView({block:"center"}));
   }else if(h==="topics"){requestAnimationFrame(()=>$("topics").scrollIntoView({block:"start"}));}
   else toTop();
 }
@@ -935,6 +1086,21 @@ const S=[
  ["UAE Ministry of Education: certificate equivalency guide","https://www.moe.gov.ae/en/guides/Documents/Equivalency%202025/Guide%20to%20Academic%20certificate%20equivalency-private%20schools-En%20(1).pdf"],
  ["u.ae: admission of UAE nationals (NAPO)","https://u.ae/en/information-and-services/education/higher-education/joining-higher-education-institutions-/admission-to-colleges"],
  ["GDRFA Dubai: Golden residency for top students","https://gdrfad.gov.ae/en/node/13917"],
+ ["Ministry of Energy and Infrastructure: Energy Strategies to Achieve Net Zero","https://moei.gov.ae/en/about-ministry/energy-strategies-to-achieve-net-zero"],
+ ["IEA: UAE National Hydrogen Strategy","https://www.iea.org/policies/25916"],
+ ["u.ae: UAE Water Security Strategy 2036","https://u.ae/en/information-and-services/environment-and-energy/water-and-energy/water-"],
+ ["Khaleej Times: rain enhancement programme seventh cycle (Nov 2026)","https://www.khaleejtimes.com/uae/drones-for-rain-new-cloud-seeding-methods"],
+ ["Gulf News: Mohamed bin Zayed Water Initiative water-from-air grant","https://gulfnews.com/uae/abu-dhabi/mohamed-bin-zayed-water-initiative-funds-project-to-extract-water-from-air-1.500751460"],
+ ["UAE Embassy: UAE–US AI partnership and AI campus","https://www.uae-embassy.org/uae-us-cooperation/economic/artificial-intelligence"],
+ ["Technology Innovation Institute: research centres","https://www.tii.ae/"],
+ ["WAM: National Space Strategy 2031","https://www.wam.ae/article/17gempb-uae-space-sector-expands-economic-footprint"],
+ ["Gulf News: Emirati Genome Programme reaches one million","https://gulfnews.com/uae/health/one-million-participants-uae-genome-programme-ushers-in-a-new-era-of-precision-medicine-1.500764440"],
+ ["MoIAT: food and agricultural technology (Food Security Strategy 2051)","https://moiat.gov.ae/en/make-it-in-the-emirates/sectors/food-beverage-and-agricultural-technology"],
+ ["u.ae: Operation 300bn, the UAE Industrial Strategy","https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/industry-science-and-technology/the-uae-industrial-strategy"],
+ ["Environment Agency – Abu Dhabi: 100 million mangroves","https://www.ead.gov.ae/en/Media-Centre/News/Ghars-Al-Emarat"],
+ ["ADNOC Sustainability Report: carbon capture target","https://reports.adnoc.ae/e/sustainability-report-2023/ROex2y2E24"],
+ ["WAM: Emirates Research and Development Council reconstituted (2025)","https://www.urdupoint.com/en/middle-east/uae-cabinet-reestablishes-emiratesre-2042279.html"],
+ ["MBZUAI: undergraduate programme","https://mbzuai.ac.ae/study/mbzuai-undergraduate"],
  ["Khalifa University: Department of Mathematics (Financial Mathematics concentration)","https://www.ku.ac.ae/department-of-mathematics/"],
  ["AUS: Department of Mathematics and Statistics","https://www.aus.edu/node/99041"],
  ["UAEU: BSc in the Mathematics of Data Science","https://uaeu.ac.ae/en/catalog/undergraduate/programs/bachelor-of-science-in--the-mathematics-of-data-science.shtml"],
