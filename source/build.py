@@ -189,3 +189,6 @@ open(OUT+'/admin.html','w').write(csp(adm, GS, None, "no-referrer"))   # private
 r=open(OUT+'/README.md').read()
 open(OUT+'/README.md','w').write(r)
 print('built',len(qs))
+
+# ---- Speed pass over every page: local fonts, minified code, service worker (source/perf.py)
+import perf; perf.optimise(OUT,S)

@@ -94,6 +94,16 @@ A free Digital SAT practice website for students of the American International S
 - **Requests:** schools ask for Pro with the form on `teacher.html`. Requests appear on `admin.html` → **Pro requests**, and owners get an email.
 - **Payment:** there is none on the site. Agree the price with the school, then switch Pro on.
 
+## Speed (every page)
+
+`source/perf.py` runs at the end of `build.py` and makes every page open fast:
+- **Fonts come from this site** (`fonts/`, copied from `source/vendor/fonts/`, Open Font Licence in `OFL.txt`) instead of Google Fonts: no extra connections and nothing blocks the first paint. Text shows at once and the font swaps in. To use a new Google font, add its woff2 files and a `fonts.json` entry (the files come from the `@fontsource-variable/<name>` npm package).
+- **Inline code is minified** with esbuild (`tools/minify.mjs`; the build installs esbuild into `tools/node_modules` the first time, and skips this step if npm is not available). The CSP script hashes are recomputed afterwards, so edit `source/`, never the built pages.
+- **Service worker** (`sw.js`, rewritten each build with a new version): the main pages (home, Worksheets, ACT, Careers, Future Ready) are kept on the device, so repeat visits open instantly. Pages are shown from the device and refreshed in the background; after a new build, an open page reloads itself once if the student has not touched it yet. `admin.html`, `build.html`, videos and other websites always use the network.
+- **Future Ready** shows 1200-px WebP pictures (the full PNGs are still the download links) and the video loads only when played.
+
+Measured on a slow phone connection (1.6 Mbps, 150 ms latency, 4× slower CPU): first paint went from about 0.8–1.1 s to 0.3–0.5 s; repeat visits come from the device in about 0.1 s.
+
 ## Hosting
 
 - **Now:** GitHub Pages (`aamermath-ai.github.io/ais-sat`). GitHub does not allow Pages to be used to run a business or SaaS, so move before charging schools.
