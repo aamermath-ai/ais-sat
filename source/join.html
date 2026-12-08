@@ -102,7 +102,7 @@ async function look(code){
   finally{$("j-go").disabled=false;}
 }
 $("j-retry").addEventListener("click",()=>look(lastCode||clean($("j-code").value)));
-$("j-form").addEventListener("submit",e=>{e.preventDefault();look(clean($("j-code").value));});
+$("j-form").addEventListener("submit",e=>{e.preventDefault();const c=clean($("j-code").value);if(/^\d{6}$/.test(c)&&/[01]/.test(c)){location.href="play.html#"+c;return;}look(c);});   // 6 numbers with a 0 or 1: an Omega Live quiz PIN
 $("j-back").addEventListener("click",()=>{$("j-found").hidden=true;$("j-help").hidden=true;msg("");$("j-form").hidden=false;$("j-h1").textContent="Join your class";$("j-lead").textContent="Type the code your teacher shows on the board, or scan their QR code.";$("j-code").value="";$("j-code").focus();history.replaceState(null,"","join.html");});
 const c=clean(Q.get("c"));
 if(c){$("j-code").value=c;look(c);}else $("j-code").focus();

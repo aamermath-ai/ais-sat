@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>Omega Live · Join the quiz</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+/*@@LIVECSS@@*/
+body{display:flex;flex-direction:column;min-height:100dvh}
+main{flex:1;display:flex;flex-direction:column;padding:12px clamp(12px,4vw,28px) calc(20px + env(safe-area-inset-bottom,0px));max-width:760px;width:100%;margin:0 auto;gap:16px}
+.center{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px}
+.center h1{font-size:clamp(1.5rem,6vw,2.2rem)}
+.pinin{font:800 2rem Unbounded,sans-serif!important;text-align:center;letter-spacing:.2em;max-width:300px}
+.namein{font-size:1.2rem!important;text-align:center;max-width:340px}
+.msg{min-height:1.4em;color:#FF8A8E;font-weight:700;margin:0}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
+.who .pts{font-family:Unbounded,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;color:var(--mut)}
+.tbar{height:8px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#3BF0A0,#3DBBFF);transition:width .25s linear}
+.qtext{font-size:clamp(1.1rem,4.6vw,1.5rem)}
+.qpic svg{max-height:30vh}
+.opts{grid-template-columns:1fr}
+button.opt{cursor:pointer;min-height:64px;font-size:clamp(1rem,4.4vw,1.3rem);transition:transform .08s}
+button.opt:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+button.opt[disabled]{cursor:default}
+button.opt.chosen{outline:4px solid #fff;outline-offset:3px}
+.big{font-size:4rem;line-height:1}
+.res{padding:18px;border-radius:22px;font-weight:800;font-size:1.3rem}
+.res.ok{background:linear-gradient(135deg,#22A55B,#3BF0A0);color:#03220f}.res.no{background:linear-gradient(135deg,#E5484D,#ff8a6b);color:#fff}
+.res small{display:block;font-weight:600;font-size:.95rem;margin-top:6px}
+.wait{animation:breathe 2.2s ease-in-out infinite}@keyframes breathe{50%{opacity:.55}}
+.sumg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.sumg div{background:rgba(255,255,255,.07);border-radius:16px;padding:14px}.sumg b{display:block;font:800 1.5rem Unbounded,sans-serif}.sumg span{font-size:.8rem;color:var(--mut);font-weight:600}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.dots i{width:16px;height:16px;border-radius:4px;background:#5B6480}.dots i.f{background:#22A55B}.dots i.x{background:#E5484D}
+</style>
+</head>
+<body>
+<header class="top"><span class="brand"><span class="om">Ω</span><span>Omega Live<small id="h-sub">Join the quiz</small></span></span><span class="dot" id="net"><i></i><span>Connecting…</span></span></header>
+<main>
+  <section class="center" id="v-cfg" hidden><h1>Live quizzes are not switched on yet</h1><p class="mut">Ask your teacher.</p></section>
+  <form class="center" id="v-pin" hidden autocomplete="off">
+    <h1>Join the live quiz</h1><p class="mut" style="margin:0">Type the PIN on your teacher's screen.</p>
+    <input class="pinin" id="pin" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Quiz PIN">
+    <p class="msg" id="pin-msg" aria-live="polite"></p>
+    <button class="btn big" type="submit">Next</button>
+  </form>
+  <form class="center" id="v-name" hidden autocomplete="off">
+    <h1 id="n-title"></h1><p class="mut" id="n-sub" style="margin:0"></p>
+    <input class="namein" id="name" maxlength="40" placeholder="First and last name" aria-label="Your name" autocomplete="name">
+    <p class="msg" id="name-msg" aria-live="polite"></p>
+    <button class="btn big" type="submit">Join ▶</button>
+  </form>
+  <section class="center" id="v-wait" hidden><div class="big">🙌</div><h1 id="w-h">You're in!</h1><p class="mut wait" id="w-p" style="font-size:1.1rem;margin:0">Look at the board. The quiz starts soon.</p></section>
+  <section id="v-q" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="who"><span id="q-who"></span><span class="pts" id="q-pts">0</span></div>
+    <div class="qhead"><span id="q-n"></span><span id="q-t"></span></div>
+    <div class="tbar" id="q-tbar" hidden><i id="q-tb"></i></div>
+    <div class="qtext" id="q-text"></div>
+    <div class="qpic" id="q-pic" hidden></div>
+    <div class="opts" id="q-opts"></div>
+    <div id="q-after"></div>
+  </section>
+  <section class="center" id="v-end" hidden></section>
+</main>
+<script>
+/*@@FBJS@@*/
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const lsGet=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const V=["cfg","pin","name","wait","q","end"],view=v=>V.forEach(x=>{$("v-"+x).hidden=x!==v;});
+if(!FB_ON){view("cfg");return;}
+const net=s=>{$("net").className="dot"+(s==="on"?" on":"");$("net").lastElementChild.textContent=s==="on"?"Connected":"Reconnecting…";};
+let PIN="",me=null,meta=null,QS=null,S={},L=null,mine={},shown="",t0=0,tick=0,cur=-1,selfI=0;
+$("pin").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,6);$("pin-msg").textContent="";});
+$("v-pin").addEventListener("submit",e=>{e.preventDefault();open($("pin").value);});
+async function open(pin){
+  if(!/^\d{6}$/.test(pin)){$("pin-msg").textContent="The PIN has 6 numbers.";view("pin");return;}
+  $("pin-msg").textContent="Looking…";
+  try{me=await fbAuth();net("on");meta=await fb("GET","live/"+pin+"/meta");}
+  catch(e){$("pin-msg").textContent="Could not connect. Check the Wi-Fi and try again.";view("pin");return;}
+  if(!meta){$("pin-msg").textContent="No quiz has this PIN. Check the number on the board.";view("pin");return;}
+  PIN=pin;history.replaceState(null,"","#"+pin);
+  $("h-sub").textContent=(meta.cls?meta.cls+" · ":"")+"PIN "+pin;
+  const p=await fb("GET","live/"+pin+"/players/"+me.uid).catch(()=>null);
+  if(p&&p.name)return join(p.name,true);
+  $("n-title").textContent=meta.title;$("n-sub").textContent=(meta.cls?"Class "+meta.cls+" · ":"")+meta.n+" questions · "+(meta.teacher||"Omega");
+  $("name").value=lsGet("omega-live-name")||lsGet("ais-ws-name")||"";view("name");setTimeout(()=>$("name").focus(),50);
+}
+$("v-name").addEventListener("submit",e=>{e.preventDefault();const n=$("name").value.trim().replace(/\s+/g," ");
+  if(n.length<2||!/\s/.test(n)){$("name-msg").textContent="Write your first and last name.";return;}join(n,false);});
+async function join(name,again){
+  try{if(!again)await fb("PUT","live/"+PIN+"/players/"+me.uid,{name:name.slice(0,40),cls:meta.cls||"",at:Date.now()});}
+  catch(e){$("name-msg").textContent=e.denied?"This quiz has finished.":"Could not join. Try again.";return;}
+  lsSet("omega-live-name",name);$("q-who").textContent=name;
+  QS=await fb("GET","live/"+PIN+"/qs").catch(()=>null)||[];
+  mine=await fb("GET","live/"+PIN+"/ans/"+me.uid).catch(()=>null)||{};
+  L=fbListen("live/"+PIN+"/state",s=>{S=s||{};render();},net);
+  view("wait");
+}
+const total=()=>Object.keys(mine).reduce((a,k)=>a+(mine[k].pt||0),0);
+function render(){
+  const s=S;
+  if(s&&s.phase==="rev"){const a=mine["q"+s.i];if(a&&a.pt==null)a.pt=points(a.o===s.rev,a.ms,(meta&&meta.timer)||0);}   // teacher-paced: points are known once the answer is shown$("q-pts").textContent=total().toLocaleString();
+  if(!s||s.phase==="lobby"){view("wait");$("w-h").textContent="You're in!";$("w-p").textContent="Look at the board. The quiz starts soon.";return;}
+  if(s.phase==="end")return end();
+  if(s.phase==="go"){if(!QS.length)return;let i=0;while(i<QS.length&&mine["q"+i])i++;if(i>=QS.length)return finished();return showQ(i,false);}
+  if(s.phase==="q")return showQ(s.i,false);
+  if(s.phase==="rev")return showQ(s.i,true);
+  if(s.phase==="lead"){view("wait");$("w-h").textContent="🏆 "+total().toLocaleString()+" points";$("w-p").textContent="Look at the leaderboard on the board!";}
+}
+function showQ(i,rev){
+  const q=QS[i];if(!q)return;view("q");
+  const key=i+"|"+rev+"|"+(S.t0||0);
+  if(shown===key)return;shown=key;
+  if(cur!==i){cur=i;t0=performance.now();}
+  $("q-n").textContent="Question "+(i+1)+" of "+QS.length;
+  $("q-text").innerHTML=q.t;$("q-pic").hidden=!q.svg;$("q-pic").innerHTML=q.svg||"";
+  const a=mine["q"+i];
+  $("q-opts").innerHTML=q.o.map((o,k)=>'<button type="button" class="opt o'+(k%6)+(a&&a.o===k?" chosen":"")+'" data-k="'+k+'"'+(a||rev||!S.open?" disabled":"")+'><b>'+LETTERS[k]+'</b><span>'+o+'</span></button>').join("");
+  texify($("q-text"));texify($("q-opts"));
+  after(i,rev);timer(i,rev);
+}
+function after(i,rev){
+  const a=mine["q"+i],q=QS[i],right=rev?S.rev:(S.phase==="go"?q.a:null);
+  if(right!=null){[...$("q-opts").children].forEach((b,k)=>{b.classList.toggle("right",k===right);b.classList.toggle("dim",k!==right&&!(a&&a.o===k));});}
+  let h="";
+  if(right!=null&&a)h=a.o===right?'<div class="res ok">✅ Correct! +'+(a.pt||0)+'<small>Total: '+total().toLocaleString()+' points</small></div>':'<div class="res no">❌ Not this time<small>The answer is '+LETTERS[right]+'.</small></div>';
+  else if(right!=null&&!a)h='<div class="res no">⏰ No answer<small>The answer is '+LETTERS[right]+'.</small></div>';
+  else if(a)h='<p class="mut wait" style="text-align:center;font-weight:700;font-size:1.1rem">Answer sent ✓ Look at the board.</p>';
+  if(S.phase==="go"&&a)h+='<div style="display:flex;justify-content:center;margin-top:12px"><button class="btn big" id="q-nx">'+(i+1<QS.length?"Next question ▶":"Finish ▶")+'</button></div>';
+  $("q-after").innerHTML=h;
+  const nx=$("q-nx");if(nx)nx.onclick=()=>{shown="";cur=-1;render();window.scrollTo(0,0);};
+}
+function timer(i,rev){
+  clearInterval(tick);const dur=(meta&&meta.timer)||0;
+  $("q-tbar").hidden=!dur||rev||!!mine["q"+i];$("q-t").textContent="";
+  if(!dur||rev||mine["q"+i])return;
+  const start=S.phase==="q"?Math.max(t0,performance.now()-Math.max(0,Date.now()-(S.t0||Date.now()))):t0;
+  const draw=()=>{const left=Math.max(0,dur-(performance.now()-start)/1000);$("q-tb").style.width=(left/dur*100)+"%";$("q-t").textContent=Math.ceil(left)+" s";
+    if(left<=0){clearInterval(tick);[...$("q-opts").children].forEach(b=>b.disabled=true);if(S.phase==="go")send(i,-1);}};
+  draw();tick=setInterval(draw,200);
+}
+$("q-opts").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b||b.disabled)return;
+  const i=cur;if(mine["q"+i])return;b.classList.add("chosen");[...$("q-opts").children].forEach(x=>x.disabled=true);send(i,+b.dataset.k);});
+async function send(i,k){
+  const ms=Math.round(performance.now()-t0),q=QS[i],dur=(meta&&meta.timer)||0;
+  const right=S.phase==="go"?q.a:null;
+  const x={o:k,ms,at:Date.now()};mine["q"+i]=Object.assign({},x,right!=null?{pt:points(k===right,ms,dur)}:{});
+  clearInterval(tick);$("q-tbar").hidden=true;$("q-t").textContent="";
+  if(navigator.vibrate)try{navigator.vibrate(30);}catch(e){}
+  after(i,false);
+  try{await fb("PUT","live/"+PIN+"/ans/"+me.uid+"/q"+i,x);}
+  catch(e){delete mine["q"+i];shown="";$("q-after").innerHTML='<p class="msg">'+(e.denied?"Time is up for this question.":"Not sent – check the Wi-Fi and tap again.")+'</p>';[...$("q-opts").children].forEach(b=>{b.disabled=!!e.denied;b.classList.remove("chosen");});}
+}
+function finished(){view("end");summary("All done! 🎉","Wait for your teacher to end the quiz.");}
+function end(){clearInterval(tick);L&&L.stop();summary("Quiz over! 🎉","Thank you for playing.");}
+function summary(h,p){
+  view("end");
+  const n=QS.length,R=[];for(let i=0;i<n;i++){const a=mine["q"+i];R.push(!a||a.pt==null?"":a.pt>0?"f":"x");}
+  const right=R.filter(x=>x==="f").length;
+  $("v-end").innerHTML='<div class="big">🏁</div><h1>'+h+'</h1><div class="sumg"><div><b>'+total().toLocaleString()+'</b><span>points</span></div><div><b>'+right+' / '+n+'</b><span>right</span></div><div><b>'+(n?Math.round(right/n*100):0)+'%</b><span>score</span></div></div>'+
+    '<div class="dots">'+R.map(x=>'<i class="'+x+'"></i>').join("")+'</div><p class="mut" style="margin:0">'+p+'</p>';
+}
+const hashPin=location.hash.replace(/\D/g,"").slice(0,6);
+if(hashPin)open(hashPin);else view("pin");
+fbAuth().then(()=>net("on")).catch(()=>net("off"));
+})();
+</script>
+</body>
+</html>

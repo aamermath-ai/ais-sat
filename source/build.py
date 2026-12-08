@@ -184,6 +184,19 @@ for f in os.listdir(S+'/media/future'): shutil.copyfile(S+'/media/future/'+f, OU
 open(OUT+'/future.html','w').write(csp(open(S+'/future.html').read(), "", None, "strict-origin-when-cross-origin"))
 # ---- Careers after Grade 12 (UAE careers, majors, universities, scholarship finder): careers.html, with the Translate button for ELLs
 open(OUT+'/careers.html','w').write(csp(add_translate(open(S+'/careers.html').read()), GT_NET, None, "strict-origin-when-cross-origin", scripts=GT_JS, styles=GT_CSS, imgs=GT_IMG, inline=True))
+# ---- Omega Live: live quizzes on the board (live.html, teachers) and on phones (play.html, students), in real time through Firebase.
+#      Questions: source/live/bank.json (multiple-choice questions of every worksheet; rebuild it with: python3 tools/live_bank.py)
+#      Firebase project: source/live/firebase.json (apiKey + databaseURL). Set-up steps: HANDOVER.md → Omega Live.
+LV=S+'/live'; fbc=json.load(open(LV+'/firebase.json'))
+fbjs=open(LV+'/fb.js').read().replace('@@FBCONF@@',json.dumps({k:v for k,v in fbc.items() if v},separators=(',',':')))
+livecss=open(LV+'/live.css').read()
+shutil.copyfile(LV+'/bank.json',OUT+'/live-bank.json')
+from urllib.parse import urlsplit
+def origin(u): x=urlsplit(u); return x.scheme+'://'+x.netloc if x.netloc else ''
+FBNET=j(origin(fbc.get('databaseURL','')), fbc.get('authURL') and origin(fbc['authURL']) or "https://identitytoolkit.googleapis.com", fbc.get('tokenURL') and origin(fbc['tokenURL']) or "https://securetoken.googleapis.com")
+for name in ('live','play'):
+    h=open(LV+'/'+name+'.html').read().replace('/*@@LIVECSS@@*/',livecss,1).replace('/*@@FBJS@@*/',fbjs,1).replace('/*@@QRLIB@@*/',qrlib,1)
+    open(OUT+'/'+name+'.html','w').write(csp(h, FBNET, None, "strict-origin-when-cross-origin", scripts=KXS+"katex.min.js "+KXS+"contrib/auto-render.min.js", styles=KXS+"katex.min.css", fonts=KXS+"fonts/"))
 adm=open(S+'/admin.html').read()
 open(OUT+'/admin.html','w').write(csp(adm, GS, None, "no-referrer"))   # private usage dashboard (needs the admin key)
 r=open(OUT+'/README.md').read()

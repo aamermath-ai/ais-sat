@@ -104,6 +104,27 @@ A free Digital SAT practice website for students of the American International S
 
 Measured on a slow phone connection (1.6 Mbps, 150 ms latency, 4× slower CPU): first paint went from about 0.8–1.1 s to 0.3–0.5 s; repeat visits come from the device in about 0.1 s.
 
+## Omega Live (live quizzes on the board, like Wayground)
+
+- **Teachers:** `teacher.html` → **Host a live quiz** (or open `live.html`; the teacher must be logged in on the teacher page). Pick one or more worksheets (their multiple-choice questions only), untick any questions, type the class, then choose:
+  - **I control it:** everyone sees the same question. The board shows the question, its picture and the options, plus how many students have answered. **Show answers as they come in** shows the live count on each option. The answer is shown automatically when time runs out or everyone has answered (or press **Show answer**). Then come the leaderboard and **Next**.
+  - **Students' own pace:** each student moves on alone; the board is a live leaderboard with every student's answer strip, class accuracy and accuracy by question.
+  - Timer (none, 20, 30, 60 or 90 s), shuffled questions and options, leaderboard on or off.
+- **Students** scan the QR code (opens `play.html#PIN`), or type the 6-number PIN on `join.html`, write their name and play on their phones. A PIN always contains a 0 or 1, so it never looks like a class code.
+- **Results** (at the end): podium, Summary (class accuracy, needs attention, all correct, re-teach), Students × Questions (the letter each student chose), Questions (every option's count, the most common wrong answer, who still needs it), **Observer report** (print / PDF) and CSV. Earlier quizzes are listed on the set-up screen to open again.
+- **Speed:** answers travel through Google Firebase (Realtime Database) as pushes, so the board updates within a fraction of a second. No Firebase SDK is loaded (`source/live/fb.js` uses Firebase's REST and streaming API).
+- **Files:** `source/live/live.html` (host), `source/live/play.html` (students), `source/live/fb.js`, `source/live/live.css`, `source/live/bank.json` (questions), `source/live/firebase.json` (project keys), `source/live/database.rules.json` (security rules).
+- **New worksheets:** run `python3 tools/live_bank.py` (needs Playwright + Chromium) to add their multiple-choice questions (with pictures drawn by each worksheet's own `draw()`), then rebuild.
+
+**One-time Firebase set-up (owner, about 5 minutes, free Spark plan):**
+1. Open https://console.firebase.google.com → **Create a project** (e.g. *omega-live*). Google Analytics is not needed.
+2. **Build → Authentication → Get started → Sign-in method → Anonymous → Enable → Save.**
+3. **Build → Realtime Database → Create database.** Location: **Singapore (asia-southeast1)** (closest to the UAE). Start in **locked mode**.
+4. In the database, open the **Rules** tab, replace everything with the contents of `source/live/database.rules.json`, and press **Publish**.
+5. **Project settings (gear) → General → Your apps → Web (`</>`)**, register an app called *Omega*. Copy `apiKey`, and copy the database address shown at the top of the Realtime Database page (e.g. `https://omega-live-default-rtdb.asia-southeast1.firebasedatabase.app`).
+6. Put both in `source/live/firebase.json` as `{"apiKey": "…", "databaseURL": "https://…"}` and rebuild (`python3 source/build.py`). The web API key is not a secret; the security rules protect the data (students can only write their own name and one answer per question while it is open; only the teacher who made a quiz can read its answers).
+- Free-plan limits (100 students connected at once, 1 GB stored) are far more than a class needs. Old quizzes can be deleted in the Firebase console (Realtime Database → `live`).
+
 ## Hosting
 
 - **Now:** GitHub Pages (`aamermath-ai.github.io/ais-sat`). GitHub does not allow Pages to be used to run a business or SaaS, so move before charging schools.

@@ -1,0 +1,37 @@
+{
+  "rules": {
+    "live": {
+      "$pin": {
+        ".read": "auth != null && data.child('meta/host').val() === auth.uid",
+        ".write": "auth != null && data.child('meta/host').val() === auth.uid",
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && newData.child('host').val() === auth.uid"
+        },
+        "qs": { ".read": "auth != null" },
+        "state": { ".read": "auth != null" },
+        "players": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            ".write": "auth != null && auth.uid === $uid && root.child('live').child($pin).child('meta').exists()",
+            ".validate": "newData.child('name').isString() && newData.child('name').val().length <= 40"
+          }
+        },
+        "ans": {
+          "$uid": {
+            ".read": "auth != null && auth.uid === $uid",
+            "$q": {
+              ".write": "auth != null && auth.uid === $uid && !data.exists() && root.child('live').child($pin).child('state/open').val() === true"
+            }
+          }
+        }
+      }
+    },
+    "hosts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}
