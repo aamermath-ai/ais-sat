@@ -808,15 +808,24 @@ html:not([data-theme="night"]) .gate{background:radial-gradient(70% 60% at 50% 0
 .gc-k{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .gc-d{color:var(--ink-2);font-size:.95rem;line-height:1.5}
 .gate-card i{font-style:normal;font-weight:800;margin-top:auto;padding-top:6px;color:var(--ink)}
-.gate-prefs{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:105;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 12px;border-radius:16px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gate-prefs{position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:105;display:flex;align-items:center;gap:6px;padding:5px 8px 5px 5px;border-radius:16px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .gate[hidden]+.gate-prefs{display:none}
-.gate-prefs .pl{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.gate-prefs .segmented{background:var(--fill-2)}
-.gate-prefs .segmented button{font-size:.8rem;padding:6px 9px}
-.gate-prefs .prefrow{gap:8px;font-size:.8rem;padding-left:10px;border-left:1px solid var(--line)}
-[data-theme="night"] .gate-prefs,[data-theme="omega"] .gate-prefs,[data-theme="dark"] .gate-prefs{background:rgba(20,24,40,.72);border-color:rgba(255,255,255,.12)}
-@media (max-width:900px){.gate{padding-top:72px}}
-@media (max-width:560px){.gate-prefs{left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));top:max(10px,env(safe-area-inset-top,0px));gap:8px;padding:5px 8px}.gate-prefs .pl{display:none}.gate-prefs .segmented{flex:1}.gate-prefs .segmented button{padding:6px 2px;font-size:.76rem}.gate-prefs .prefrow>span:first-child{display:none}.gate-prefs .prefrow{padding-left:8px}}
+.gp-app{position:relative}
+.gp-btn{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.84rem;font-weight:600;padding:7px 10px;border-radius:11px;cursor:pointer}
+.gp-btn svg{width:12px;height:12px;transition:transform .2s}
+.gp-btn:hover,.gp-app:hover .gp-btn,.gp-app.open .gp-btn{background:var(--fill-2)}
+.gp-app.open .gp-btn svg{transform:rotate(180deg)}
+.gp-menu{position:absolute;top:100%;right:0;margin-top:8px;display:flex;flex-direction:column;gap:2px;min-width:150px;padding:6px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 36px rgba(0,0,0,.2);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+.gp-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+@media (hover:hover){.gp-app:hover .gp-menu{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s}.gp-app:hover .gp-btn svg{transform:rotate(180deg)}}
+.gp-app:has(:focus-visible) .gp-menu,.gp-app.open .gp-menu{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s}
+.gp-menu button{text-align:left;padding:8px 12px;font-size:.86rem}
+.gate-prefs .prefrow{gap:8px;font-size:.84rem;font-weight:600;padding-left:10px;border-left:1px solid var(--line)}
+[data-theme="night"] .gate-prefs,[data-theme="omega"] .gate-prefs,[data-theme="dark"] .gate-prefs,[data-theme="night"] .gp-menu,[data-theme="omega"] .gp-menu,[data-theme="dark"] .gp-menu{background:rgba(20,24,40,.88);border-color:rgba(255,255,255,.12)}
+[data-theme="night"] .gp-btn,[data-theme="omega"] .gp-btn,[data-theme="dark"] .gp-btn{color:#fff}
+[data-theme="night"] .gp-app:hover .gp-btn,[data-theme="omega"] .gp-app:hover .gp-btn,[data-theme="dark"] .gp-app:hover .gp-btn,[data-theme="night"] .gp-app.open .gp-btn,[data-theme="omega"] .gp-app.open .gp-btn,[data-theme="dark"] .gp-app.open .gp-btn{background:rgba(255,255,255,.1)}
+@media (max-width:900px){.gate{padding-top:68px}}
+@media (max-width:560px){.gate-prefs{top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px))}}
 .gate-foot{font-size:.84rem;color:var(--muted)}
 [data-theme="night"] .gate-card{backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);background-color:rgba(10,15,30,.7)}
 @media (prefers-reduced-motion:no-preference){.gate-in>*{animation:gateUp .7s cubic-bezier(.2,.8,.2,1) both}.gate-in>*:nth-child(2){animation-delay:.05s}.gate-in>*:nth-child(3){animation-delay:.1s}.gate-in>*:nth-child(4){animation-delay:.18s}.gate-in>*:nth-child(5){animation-delay:.26s}.gate-in>*:nth-child(6){animation-delay:.34s}.gate-in>*:nth-child(7){animation-delay:.42s}}
@@ -1706,9 +1715,11 @@ a.brand-row:hover{opacity:.85}
   </div>
 </div>
 <div class="gate-prefs" role="group" aria-label="Appearance and sounds">
-  <span class="pl">Appearance</span>
-  <div class="segmented sm" id="gate-theme" role="group" aria-label="Appearance">
-    <button data-v="omega" aria-pressed="true">Omega</button><button data-v="night" aria-pressed="false">Night</button><button data-v="system" aria-pressed="false">Auto</button><button data-v="light" aria-pressed="false">Light</button><button data-v="dark" aria-pressed="false">Dark</button>
+  <div class="gp-app" id="gate-app">
+    <button type="button" class="gp-btn" id="gate-app-btn" aria-expanded="false" aria-controls="gate-theme">Appearance<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="gp-menu segmented" id="gate-theme" role="group" aria-label="Appearance">
+      <button data-v="omega" aria-pressed="true">Omega</button><button data-v="night" aria-pressed="false">Night</button><button data-v="system" aria-pressed="false">Auto</button><button data-v="light" aria-pressed="false">Light</button><button data-v="dark" aria-pressed="false">Dark</button>
+    </div>
   </div>
   <label class="prefrow" for="gate-snd"><span>Sounds</span><span class="switch sm"><input type="checkbox" id="gate-snd" checked><span></span></span></label>
 </div>
@@ -3075,7 +3086,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelect
 $("theme-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;applyTheme(b.dataset.v);play("select");});
 $("m-theme").addEventListener("click",()=>{const order=["omega","night","system","light","dark"];applyTheme(order[(order.indexOf(themePref)+1)%5],true);play("select");});
 $("snd").addEventListener("change",e=>{applySound(e.target.checked);if(soundOn)play("select");});
-$("gate-theme").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;applyTheme(b.dataset.v);play("select");});
+$("gate-theme").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;applyTheme(b.dataset.v);play("select");b.blur();$("gate-app").classList.remove("open");$("gate-app-btn").setAttribute("aria-expanded","false");});
+$("gate-app-btn").addEventListener("click",e=>{e.stopPropagation();const o=$("gate-app").classList.toggle("open");$("gate-app-btn").setAttribute("aria-expanded",o);});
+document.addEventListener("click",e=>{const a=$("gate-app");if(a.classList.contains("open")&&!a.contains(e.target)){a.classList.remove("open");$("gate-app-btn").setAttribute("aria-expanded","false");}});
 $("gate-snd").addEventListener("change",e=>{applySound(e.target.checked);if(soundOn)play("select");});
 $("m-snd").addEventListener("click",()=>{applySound(!soundOn,true);if(soundOn)play("select");});
 applyTheme(themePref); applySound(soundOn);
