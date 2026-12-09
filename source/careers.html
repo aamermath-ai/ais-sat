@@ -76,7 +76,7 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 .fart .ae-blink{transform-box:view-box;animation:aeBlink 5s infinite}
 @keyframes aeBlink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
 .fart .ae-fl{animation:aeFl 4s ease-in-out infinite}
-@keyframes aeFl{50%{transform:translateY(-6px)}}
+@keyframes aeFl{50%{translate:0 -6px}}
 .fart .ae-bob{animation:aeFl 3s ease-in-out infinite}
 .fart .ae-tw{transform-box:fill-box;transform-origin:center;animation:aeTw 2.4s ease-in-out infinite}
 @keyframes aeTw{50%{opacity:.3;transform:scale(.6)}}
@@ -103,7 +103,28 @@ p.lead{font-size:clamp(1.05rem,1.8vw,1.25rem);color:var(--ink2);max-width:64ch;m
 @keyframes aeGrow{0%{transform:scaleY(.2)}40%,100%{transform:scaleY(1)}}
 .fart .ae-glow{animation:aeGlow 2.5s ease-in-out infinite}
 @keyframes aeGlow{50%{opacity:.55}}
-@media (prefers-reduced-motion:reduce){.fart *{animation:none!important}}
+.fart .ae-rain{animation:aeRain 1.2s linear infinite}
+@keyframes aeRain{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.fart .ae-wave,.nart .ae-wave{animation:aeDrift 3s ease-in-out infinite}
+.fart .ae-belt{animation:aeBelt 1s linear infinite}
+@keyframes aeBelt{to{stroke-dashoffset:-14}}
+.fart .ae-slide{animation:aeSlide 4s linear infinite}
+@keyframes aeSlide{0%{transform:translateX(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateX(70px);opacity:0}}
+.fart .ae-fly2{animation:aeFly2 6s ease-in-out infinite}
+@keyframes aeFly2{50%{transform:translate(-40px,8px)}}
+.nart{display:block;margin:-6px -4px 2px;aspect-ratio:200/96;border-radius:10px;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.18);transform:rotate(calc(var(--r)*-1))}
+.nart svg{display:block;width:100%;height:100%}
+.nart .ae-blink{transform-box:view-box;animation:aeBlink 5s infinite}
+.nart .ae-fl{animation:aeFl 4s ease-in-out infinite}
+.nart .ae-tw{transform-box:fill-box;transform-origin:center;animation:aeTw 2.4s ease-in-out infinite}
+.nart .ae-sway{transform-box:view-box;animation:aeSway 4s ease-in-out infinite}
+.nart .ae-rise{animation:aeRise 2s ease-in infinite}
+.nart .ae-glow{animation:aeGlow 2.5s ease-in-out infinite}
+.nart .ae-hit{animation:aeHit 2.6s ease-out infinite}
+@keyframes aeHit{0%{transform:translate(40px,-26px);opacity:0}25%,85%{transform:none;opacity:1}100%{opacity:0}}
+.nart .ae-scan{animation:aeScan 3s ease-in-out infinite}
+@keyframes aeScan{50%{transform:translate(-14px,6px)}}
+@media (prefers-reduced-motion:reduce){.fart *,.nart *{animation:none!important}}
 .field .tag{display:flex;gap:6px;flex-wrap:wrap}
 .field .tag span{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink2)}
 .field .tag span.hot{background:rgba(63,230,193,.14);color:var(--mint)}
@@ -999,11 +1020,85 @@ const ART=(()=>{
    '<g transform="translate(234 132)"><rect x="0" y="22" width="60" height="10" rx="2" fill="#FF8FB1"/><rect x="6" y="12" width="56" height="10" rx="2" fill="#5DB4FF"/><rect x="-2" y="2" width="58" height="10" rx="2" fill="#9EF07A"/></g>'+
    '<g class="ae-glow" transform="translate(196 138)"><circle r="14" fill="#FFE07A"/><rect x="-6" y="12" width="12" height="9" rx="2" fill="#B9C3DD"/><path d="M-5 0L0 6L5 0" stroke="#C88A1E" stroke-width="2" fill="none"/></g>'+
    star(150,20,5,"#C7A6FF",.2)+
-   who({sk:1,hair:"spiky",hc:"#1C1A2E",eye:"#4A2E14",out:"suit",oc:"#5A3FA0",acc:"glasses",smile:1},92,96,1.2,id)
+   who({sk:1,hair:"spiky",hc:"#1C1A2E",eye:"#4A2E14",out:"suit",oc:"#5A3FA0",acc:"glasses",smile:1},92,96,1.2,id),
+  r_energy:id=>sky(id,"#123A2A","#06140E")+
+   '<g transform="translate(250 70)"><g class="ae-spin" style="transform-origin:0 0;animation-duration:10s"><ellipse rx="52" ry="16" fill="none" stroke="#9EF07A" stroke-width="2"/><ellipse rx="52" ry="16" fill="none" stroke="#3FE6C1" stroke-width="2" transform="rotate(60)"/><ellipse rx="52" ry="16" fill="none" stroke="#FFD27A" stroke-width="2" transform="rotate(-60)"/></g><circle r="11" fill="#9EF07A"/><circle r="5" fill="#E9FFE0"/></g>'+
+   [[176,150,0],[196,160,-.8],[290,150,-1.4],[310,160,-.4]].map(b=>'<g class="ae-rise" style="animation-delay:'+b[2]+'s;animation-duration:3s"><circle cx="'+b[0]+'" cy="'+b[1]+'" r="9" fill="rgba(158,240,122,.18)" stroke="#9EF07A" stroke-width="1.5"/><text x="'+b[0]+'" y="'+(b[1]+3)+'" text-anchor="middle" font-size="8" font-weight="800" fill="#E9FFE0" font-family="Arial">H&#8322;</text></g>').join("")+
+   star(170,24,6,"#9EF07A",0)+star(310,20,4,"#fff",.9)+
+   who({sk:3,hair:"spiky",hc:"#151018",eye:"#3A2412",out:"coat",acc:"goggles",smile:1},92,96,1.2,id),
+  r_water:id=>sky(id,"#0F3A5C","#061826")+
+   '<g class="ae-drift"><ellipse cx="236" cy="34" rx="40" ry="14" fill="#CFE8FF"/><ellipse cx="216" cy="28" rx="20" ry="14" fill="#E8F4FF"/><ellipse cx="256" cy="26" rx="18" ry="13" fill="#E8F4FF"/></g>'+
+   [[214,52,0],[232,56,-.5],[250,52,-1],[268,56,-.3],[224,60,-1.3],[260,62,-.8]].map(d=>'<path class="ae-rain" style="animation-delay:'+d[2]+'s" d="M'+d[0]+' '+d[1]+'q-3 6 0 8q3-2 0-8Z" fill="#5DB4FF"/>').join("")+
+   '<path d="M150 136Q180 128 210 136T270 136T330 136V180H150Z" fill="#1E6FA8"/><path class="ae-wave" d="M150 146Q180 138 210 146T270 146T330 146V180H150Z" fill="#2E8FD0" opacity=".8"/>'+
+   '<g transform="translate(262 104)"><rect width="46" height="32" rx="3" fill="#E8F2FF"/><rect x="6" y="-14" width="8" height="14" fill="#B9C3DD"/><path d="M6 10H40M6 18H40" stroke="#5DB4FF" stroke-width="3"/><circle cx="23" cy="26" r="3" fill="#3FE6C1"/></g>'+
+   who({sk:1,hair:"long",hc:"#10304F",eye:"#1E6FA8",out:"hood",oc:"#1E6FA8",smile:1},92,96,1.2,id),
+  r_climate:id=>sky(id,"#0F3A34","#05140F")+
+   '<g class="ae-spin" style="transform-origin:262px 66px;animation-duration:30s"><circle cx="262" cy="66" r="40" fill="#2E8FD0"/><path d="M236 46Q248 36 262 44T282 46Q290 62 276 70T258 86Q246 80 248 68T236 46Z" fill="#3FE6C1"/><path d="M270 90Q282 86 290 94Q282 104 270 100Z" fill="#3FE6C1"/></g>'+
+   '<circle cx="262" cy="66" r="44" fill="none" stroke="rgba(63,230,193,.35)" stroke-width="3" stroke-dasharray="4 6"/>'+
+   '<path d="M150 160Q190 150 230 158T320 154V180H150Z" fill="#0E4A3A"/>'+
+   [[176,160],[200,156],[300,156]].map(m=>'<g class="ae-sway" style="transform-origin:'+m[0]+'px '+m[1]+'px;animation-duration:5s"><path d="M'+m[0]+' '+m[1]+'V'+(m[1]-26)+'" stroke="#6B4A2E" stroke-width="3"/><circle cx="'+m[0]+'" cy="'+(m[1]-30)+'" r="11" fill="#3FE6C1"/><circle cx="'+(m[0]-7)+'" cy="'+(m[1]-24)+'" r="7" fill="#2FB894"/></g>').join("")+
+   '<g class="ae-fl"><path d="M222 132Q232 122 242 132Q232 136 222 132Z" fill="#FF8FB1"/><path d="M232 132V146" stroke="#FF8FB1" stroke-width="2"/></g>'+
+   who({sk:2,hair:"pony",hc:"#2B1A10",eye:"#2E6B4A",out:"vest",oc:"#3FE6C1",acc:"",smile:1},92,96,1.2,id),
+  r_ai:id=>sky(id,"#16164A","#06061A")+
+   '<g transform="translate(250 74)" class="ae-bob"><rect x="-38" y="-34" width="76" height="62" rx="18" fill="#C9CAFF"/><rect x="-28" y="-22" width="56" height="34" rx="12" fill="#1A1A48"/><circle class="ae-pulse" cx="-12" cy="-5" r="6" fill="#3FE6C1"/><circle class="ae-pulse" style="animation-delay:.4s" cx="12" cy="-5" r="6" fill="#3FE6C1"/><path d="M-8 6Q0 11 8 6" stroke="#3FE6C1" stroke-width="2" fill="none"/><path d="M0 -34V-46" stroke="#C9CAFF" stroke-width="3"/><circle class="ae-glow" cx="0" cy="-50" r="5" fill="#FF8FB1"/><rect x="-46" y="-14" width="8" height="20" rx="4" fill="#8C8DFF"/><rect x="38" y="-14" width="8" height="20" rx="4" fill="#8C8DFF"/><path d="M-26 28H26L32 60H-32Z" fill="#8C8DFF"/></g>'+
+   '<g font-family="monospace" font-size="10" fill="#8C8DFF" opacity=".75"><text class="ae-fl" x="164" y="40">0101</text><text class="ae-fl" style="animation-delay:-2s" x="294" y="150">1001</text><text class="ae-fl" style="animation-delay:-1s" x="170" y="150">AI</text></g>'+
+   star(306,24,6,"#8C8DFF",0)+
+   who({sk:0,hair:"spiky",hc:"#3A6BD6",eye:"#3A6BD6",out:"hood",oc:"#2A2A7A",acc:"glasses",smile:1},92,96,1.2,id),
+  r_quantum:id=>sky(id,"#2A1648","#0C0618")+
+   '<circle cx="250" cy="76" r="46" fill="rgba(199,166,255,.08)" stroke="#C7A6FF" stroke-width="2"/><ellipse cx="250" cy="76" rx="46" ry="14" fill="none" stroke="#C7A6FF" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M250 26V126" stroke="rgba(199,166,255,.5)"/>'+
+   '<g class="ae-spin" style="transform-origin:250px 76px;animation-duration:6s"><path d="M250 76L280 46" stroke="#FFD27A" stroke-width="3"/><circle cx="280" cy="46" r="6" fill="#FFD27A"/></g>'+
+   '<text x="244" y="22" font-family="Georgia,serif" font-size="12" fill="#E8DCFF">|0&#10217;</text><text x="244" y="140" font-family="Georgia,serif" font-size="12" fill="#E8DCFF">|1&#10217;</text>'+
+   '<g class="ae-fl" transform="translate(166 120)"><rect x="0" y="12" width="28" height="22" rx="4" fill="#FFD27A"/><path d="M5 12V6Q14 -6 23 6V12" stroke="#FFD27A" stroke-width="4" fill="none"/><circle cx="14" cy="22" r="3" fill="#5A3FA0"/></g>'+
+   star(306,150,5,"#C7A6FF",.4)+star(172,30,5,"#fff",1)+
+   who({sk:1,hair:"long",hc:"#5A2E8C",eye:"#8C4CFF",out:"hood",oc:"#5A3FA0",acc:"",smile:0},92,96,1.2,id),
+  r_space:id=>sky(id,"#0B0F2E","#02030C")+
+   [...Array(14)].map((_,i)=>star(150+(i*53)%170,8+(i*37)%160,1.5+(i%3),"#fff",i*.3)).join("")+
+   '<circle cx="282" cy="140" r="30" fill="#D9653B"/><circle cx="272" cy="132" r="6" fill="#B54A28"/><circle cx="292" cy="150" r="4" fill="#B54A28"/>'+
+   '<g class="ae-fl"><g transform="translate(210 70) rotate(35)"><path d="M0 -34Q12 -20 12 10H-12Q-12 -20 0 -34Z" fill="#F4F7FF"/><circle cy="-12" r="5" fill="#5DB4FF" stroke="#3B4A66" stroke-width="2"/><path d="M-12 0L-20 14H-12ZM12 0L20 14H12Z" fill="#FF5A6A"/><path class="ae-glow" d="M-8 12L0 32L8 12Z" fill="#FFB36B"/></g></g>'+
+   '<g class="ae-spin" style="transform-origin:290px 40px;animation-duration:12s"><g transform="translate(290 40)"><rect x="-5" y="-5" width="10" height="10" fill="#FFD27A"/><rect x="-22" y="-3" width="14" height="6" fill="#5DB4FF"/><rect x="8" y="-3" width="14" height="6" fill="#5DB4FF"/></g></g>'+
+   who({sk:2,hair:"ghutra",eye:"#3A2412",out:"kandura",acc:"",smile:1},92,96,1.2,id),
+  r_health:id=>sky(id,"#3A1530","#12060F")+
+   '<g transform="translate(176 40)"><path d="M30 0H44V40H30Z" fill="#E8F2FF"/><circle cx="37" cy="0" r="9" fill="#B9C3DD"/><path d="M20 60H64M42 40V60" stroke="#E8F2FF" stroke-width="6"/><path d="M10 84H74" stroke="#E8F2FF" stroke-width="8" stroke-linecap="round"/><path d="M44 60Q70 60 64 84" stroke="#E8F2FF" stroke-width="6" fill="none"/></g>'+
+   '<g transform="translate(276 20)">'+[...Array(10)].map((_,i)=>{const y=i*14,a=Math.sin(i*.8)*16;return '<circle class="ae-pulse" style="animation-delay:'+(i*.15)+'s" cx="'+a+'" cy="'+y+'" r="3.5" fill="#FF8FB1"/><circle cx="'+(-a)+'" cy="'+y+'" r="3.5" fill="#9EE6FF"/><path d="M'+a+' '+y+'H'+(-a)+'" stroke="rgba(255,255,255,.3)"/>';}).join("")+'</g>'+
+   '<g class="ae-fl"><ellipse cx="232" cy="150" rx="22" ry="7" fill="rgba(255,143,177,.25)" stroke="#FF8FB1" stroke-width="2"/><circle cx="226" cy="149" r="2" fill="#3FE6C1"/><circle cx="238" cy="151" r="2.5" fill="#FFD27A"/></g>'+
+   who({sk:0,hair:"pony",hc:"#1C1A2E",eye:"#4A2E14",out:"coat",acc:"glasses",smile:1},92,96,1.2,id),
+  r_food:id=>sky(id,"#2E3A10","#0E1406")+
+   '<g transform="translate(178 30)"><rect width="88" height="124" rx="4" fill="rgba(214,242,139,.08)" stroke="#D6F28B" stroke-width="2"/>'+[0,1,2].map(r=>'<path d="M4 '+(36+r*40)+'H84" stroke="#D6F28B" stroke-width="3"/><rect x="6" y="'+(8+r*40)+'" width="76" height="3" fill="#FF8FB1" opacity=".7" class="ae-glow"/>'+[0,1,2,3].map(c=>'<g class="ae-sway" style="transform-origin:'+(14+c*20)+'px '+(34+r*40)+'px;animation-duration:'+(3+c*.4)+'s"><path d="M'+(14+c*20)+' '+(34+r*40)+'Q'+(6+c*20)+' '+(20+r*40)+' '+(14+c*20)+' '+(16+r*40)+'Q'+(22+c*20)+' '+(22+r*40)+' '+(14+c*20)+' '+(34+r*40)+'Z" fill="'+(r===1?"#3FE6C1":"#9EF07A")+'"/></g>').join("")).join("")+'</g>'+
+   '<g class="ae-fly2"><g transform="translate(290 40)"><rect x="-10" y="-3" width="20" height="6" rx="3" fill="#E8F2FF"/><path d="M-18 -6H-6M6 -6H18" stroke="#B9C3DD" stroke-width="2"/><path d="M-12 -3V-6M12 -3V-6" stroke="#B9C3DD" stroke-width="2"/><circle cy="5" r="2" fill="#3FE6C1"/></g></g>'+
+   '<g transform="translate(292 102)"><path d="M0 70Q2 30 0 0" stroke="#8A5A2E" stroke-width="5" fill="none"/>'+[-60,-20,20,60,-100,100].map(a=>'<path d="M0 0Q'+(Math.sin(a*Math.PI/180)*30)+' '+(-Math.cos(a*Math.PI/180)*18)+' '+(Math.sin(a*Math.PI/180)*34)+' '+(10-Math.cos(a*Math.PI/180)*8)+'" stroke="#6FBF3A" stroke-width="4" fill="none" stroke-linecap="round"/>').join("")+'<circle cx="-4" cy="8" r="3" fill="#C8721E"/><circle cx="3" cy="9" r="3" fill="#C8721E"/></g>'+
+   who({sk:3,hair:"hijab",hc:"#C8721E",eye:"#3A2412",out:"hood",oc:"#6FBF3A",smile:1},92,96,1.2,id),
+  r_mfg:id=>sky(id,"#3A2210","#120A04")+
+   '<path d="M150 158H320V180H150Z" fill="#2A1C10"/><path class="ae-belt" d="M156 152H316" stroke="#FF9F43" stroke-width="3" stroke-dasharray="8 6"/>'+
+   '<rect class="ae-slide" x="164" y="138" width="16" height="14" rx="2" fill="#5DB4FF"/>'+
+   '<g transform="translate(262 150)"><rect x="-20" y="-6" width="40" height="10" rx="3" fill="#41506E"/><g class="ae-sway" style="transform-origin:0 -4px;animation-duration:3s"><path d="M0 -4L-22 -62" stroke="#FF9F43" stroke-width="10" stroke-linecap="round"/><circle cy="-4" r="8" fill="#41506E"/><g class="ae-sway" style="transform-origin:-22px -62px;animation-duration:2s"><path d="M-22 -62L18 -86" stroke="#FFB36B" stroke-width="8" stroke-linecap="round"/><circle cx="-22" cy="-62" r="7" fill="#41506E"/><path d="M18 -86L28 -76M18 -86L26 -96" stroke="#E8F2FF" stroke-width="3" stroke-linecap="round"/></g></g></g>'+
+   '<g class="ae-spin" style="transform-origin:180px 46px"><circle cx="180" cy="46" r="13" fill="none" stroke="#FF9F43" stroke-width="6" stroke-dasharray="6 4.2"/><circle cx="180" cy="46" r="4" fill="#FF9F43"/></g>'+
+   star(306,20,5,"#FFD27A",.3)+
+   who({sk:1,hair:"spiky",hc:"#3A2410",eye:"#4A2E14",out:"vest",oc:"#FF9F43",acc:"hardhat",hat:"#FF9F43",smile:1},92,96,1.2,id)
  };
- const L={math:"Anime picture: a student with glasses and floating maths symbols over a graph",fin:"Anime picture: a young finance analyst with gold coins and a rising chart",tech:"Anime picture: a coder with a headset beside a glowing AI screen",eng:"Anime picture: an engineer in a hard hat with a crane and turning gear",health:"Anime picture: a doctor in a white coat with a heartbeat monitor",avi:"Anime picture: a pilot with a plane flying over the Dubai skyline",bus:"Anime picture: a business student with a cargo ship of containers",energy:"Anime picture: an energy engineer with a wind turbine, solar panels and sun",rnd:"Anime picture: a scientist with goggles, a DNA helix and a bubbling flask",edu:"Anime picture: a teacher with a chalkboard, books and a light bulb"};
- return (k,uid)=>S[k]?'<figure class="fart"><svg viewBox="0 0 320 180" role="img" aria-label="'+L[k]+'" preserveAspectRatio="xMidYMid slice">'+S[k](uid)+'</svg></figure>':"";
+ const L={math:"Anime picture: a student with glasses and floating maths symbols over a graph",fin:"Anime picture: a young finance analyst with gold coins and a rising chart",tech:"Anime picture: a coder with a headset beside a glowing AI screen",eng:"Anime picture: an engineer in a hard hat with a crane and turning gear",health:"Anime picture: a doctor in a white coat with a heartbeat monitor",avi:"Anime picture: a pilot with a plane flying over the Dubai skyline",bus:"Anime picture: a business student with a cargo ship of containers",energy:"Anime picture: an energy engineer with a wind turbine, solar panels and sun",rnd:"Anime picture: a scientist with goggles, a DNA helix and a bubbling flask",edu:"Anime picture: a teacher with a chalkboard, books and a light bulb",r_energy:"Anime picture: a scientist with a spinning atom and rising hydrogen bubbles",r_water:"Anime picture: a student under a rain cloud beside the sea and a desalination plant",r_climate:"Anime picture: a researcher with a turning Earth, mangrove trees and a flamingo",r_ai:"Anime picture: a student with a friendly glowing robot",r_quantum:"Anime picture: a student with a quantum qubit sphere and a padlock",r_space:"Anime picture: an Emirati student with a rocket, satellite and Mars",r_health:"Anime picture: a scientist with a microscope and a glowing DNA helix",r_food:"Anime picture: a farmer with a vertical farm, a drone and a date palm",r_mfg:"Anime picture: an engineer with a moving robot arm on a factory line"};
+ const f=(k,uid)=>S[k]?'<figure class="fart"><svg viewBox="0 0 320 180" role="img" aria-label="'+L[k]+'" preserveAspectRatio="xMidYMid slice">'+S[k](uid)+'</svg></figure>':"";
+ f.who=who;f.star=star;return f;
 })();
+/* sticky-note mini pictures: one anime helper + the topic's object */
+const NOTEART=(()=>{
+ const P={
+  start:['#1E2A5A',{sk:0,hair:"long",hc:"#7A2E1E",eye:"#2E6B8C",out:"hood",oc:"#E0703A",smile:1},'<g transform="translate(150 50)"><circle r="30" fill="#F4F7FF" stroke="#C9A35A" stroke-width="5"/><g class="ae-sway" style="transform-origin:0 0;animation-duration:2.6s"><path d="M0 -22L7 0L0 22L-7 0Z" fill="#FF5A6A"/><path d="M0 0L7 0L0 22L-7 0Z" fill="#41506E"/></g><circle r="4" fill="#C9A35A"/><text y="-12" text-anchor="middle" font-size="8" font-weight="800" fill="#41506E" font-family="Arial">N</text></g>'],
+  careers:['#13304F',{sk:2,hair:"spiky",hc:"#151018",eye:"#3A2412",out:"suit",oc:"#26304F",smile:1},'<g class="ae-fl" transform="translate(150 54)"><rect x="-32" y="-20" width="64" height="44" rx="7" fill="#8A5A2E"/><path d="M-12 -20V-28H12V-20" stroke="#5A3A1A" stroke-width="5" fill="none"/><rect x="-32" y="-6" width="64" height="5" fill="#5A3A1A"/><rect x="-6" y="-8" width="12" height="10" rx="2" fill="#FFD27A"/></g>'+ART.star(182,20,6,"#FFD27A",0)],
+  rnd:['#0E3446',{sk:1,hair:"pony",hc:"#1C1A2E",eye:"#2E6B8C",out:"coat",acc:"goggles",smile:1},'<g transform="translate(150 50)"><path d="M-8 -34H8V-12L26 26Q28 34 20 34H-20Q-28 34 -26 26L-8 -12Z" fill="rgba(158,230,255,.2)" stroke="#9EE6FF" stroke-width="3"/><path d="M-17 10H17L23 26Q25 31 20 31H-20Q-25 31 -23 26Z" fill="#3FE6C1"/>'+[[-6,24,0],[4,26,-.6],[8,18,-1.2]].map(b=>'<circle class="ae-rise" style="animation-delay:'+b[2]+'s" cx="'+b[0]+'" cy="'+b[1]+'" r="2.5" fill="#E6FFFA"/>').join("")+'</g>'],
+  projects:['#3A1648',{sk:3,hair:"spiky",hc:"#151018",eye:"#3A2412",out:"hood",oc:"#B04CC9",smile:1},'<g class="ae-glow" transform="translate(150 46)"><circle r="34" fill="rgba(255,224,122,.25)"/><circle r="22" fill="#FFE07A"/><path d="M-7 4L0 12L7 4" stroke="#C88A1E" stroke-width="2.5" fill="none"/><rect x="-9" y="20" width="18" height="12" rx="3" fill="#B9C3DD"/></g>'+ART.star(118,18,6,"#FFE07A",0)+ART.star(186,76,5,"#fff",.7)],
+  mix:['#3A2A10',{sk:0,hair:"long",hc:"#253A7A",eye:"#1E8C7A",out:"hood",oc:"#E08A2E",acc:"glasses",smile:1},'<g font-family="Georgia,serif" font-weight="700"><text class="ae-fl" x="118" y="48" font-size="34" fill="#3FE6C1" font-style="italic">&#960;</text><text x="146" y="58" font-size="26" fill="#fff">+</text><g class="ae-fl" style="animation-delay:-1.5s"><circle cx="180" cy="48" r="17" fill="#FFD27A" stroke="#C88A1E" stroke-width="3"/><text x="180" y="56" text-anchor="middle" font-size="22" fill="#8A5A10" font-family="Arial">$</text></g></g>'],
+  certs:['#24164A',{sk:1,hair:"hijab",hc:"#7A5AD6",eye:"#4A2E14",out:"suit",oc:"#3A2A7A",smile:1},'<g transform="translate(150 54)"><rect x="-30" y="-6" width="56" height="38" rx="3" fill="#FFF8E6" stroke="#C9A35A" stroke-width="2"/><path d="M-22 4H16M-22 12H8" stroke="#C9A35A" stroke-width="2"/><circle cx="14" cy="24" r="6" fill="#FF5A6A"/></g><g class="ae-fl" transform="translate(162 26)"><path d="M-26 0L0 -12L26 0L0 12Z" fill="#20222C"/><path d="M-14 6V16Q0 24 14 16V6" fill="#20222C"/><path d="M22 2V18" stroke="#FFD27A" stroke-width="2"/><circle cx="22" cy="19" r="3" fill="#FFD27A"/></g>'],
+  fast:['#3A1424',{sk:2,hair:"pony",hc:"#2B1A10",eye:"#3A2412",out:"hood",oc:"#D6456A",smile:1},'<g transform="translate(152 50)"><circle r="32" fill="#fff"/><circle r="24" fill="#FF5A6A"/><circle r="16" fill="#fff"/><circle r="8" fill="#FF5A6A"/></g><g class="ae-hit"><path d="M152 50L196 20" stroke="#41506E" stroke-width="4"/><path d="M190 16L204 14L198 28Z" fill="#3FE6C1"/></g>'],
+  unis:['#0F3A30',{sk:3,hair:"ghutra",eye:"#3A2412",out:"kandura",smile:1},'<g transform="translate(150 56)"><path d="M-36 -12L0 -32L36 -12Z" fill="#E8F2FF"/><path d="M-14 -24Q0 -44 14 -24" fill="#FFD27A"/><rect x="-34" y="-12" width="68" height="6" fill="#CFD8EA"/>'+[-26,-12,2,16].map(x=>'<rect x="'+x+'" y="-4" width="8" height="30" fill="#F4F7FF"/>').join("")+'<rect x="-38" y="26" width="76" height="6" fill="#CFD8EA"/></g>'+ART.star(186,18,5,"#FFD27A",.2)],
+  finder:['#2A3A10',{sk:0,hair:"spiky",hc:"#6B3A1A",eye:"#2E6B4A",out:"hood",oc:"#6FA82E",smile:1},[[132,74],[148,74],[140,62]].map(c=>'<ellipse cx="'+c[0]+'" cy="'+c[1]+'" rx="12" ry="5" fill="#FFD27A" stroke="#C88A1E" stroke-width="2"/>').join("")+'<g class="ae-scan"><circle cx="170" cy="40" r="20" fill="rgba(200,240,255,.3)" stroke="#E8F2FF" stroke-width="5"/><path d="M156 54L140 70" stroke="#8A5A2E" stroke-width="7" stroke-linecap="round"/></g>'],
+  timeline:['#3A2410',{sk:1,hair:"long",hc:"#1C1A2E",eye:"#4A2E14",out:"hood",oc:"#E0903A",smile:1},'<g transform="translate(150 52)"><rect x="-32" y="-30" width="64" height="62" rx="7" fill="#F4F7FF"/><rect x="-32" y="-30" width="64" height="16" rx="7" fill="#FF5A6A"/><path d="M-18 -36V-24M18 -36V-24" stroke="#41506E" stroke-width="4" stroke-linecap="round"/>'+[0,1,2,3].map(c=>[0,1,2].map(r=>'<rect x="'+(-26+c*14)+'" y="'+(-8+r*12)+'" width="9" height="8" rx="2" fill="'+(c+r*4<6?"#3FE6C1":"#DDE3F0")+'"/>').join("")).join("")+'</g>'],
+  emirati:['#3A1418',{sk:2,hair:"ghutra",eye:"#3A2412",out:"kandura",smile:1},'<path d="M118 14V88" stroke="#B9C3DD" stroke-width="3"/><g class="ae-wave"><path d="M120 16H136V62H120Z" fill="#E4322B"/><path d="M136 16Q160 10 196 18V33Q160 25 136 31Z" fill="#00843D"/><path d="M136 31Q160 25 196 33V48Q160 40 136 46Z" fill="#FFFFFF"/><path d="M136 46Q160 40 196 48V63Q160 55 136 61Z" fill="#000000"/></g>'],
+  golden:['#3A2E08',{sk:0,hair:"hijab",hc:"#C9A35A",eye:"#4A2E14",out:"suit",oc:"#5A4A1A",smile:1},'<g class="ae-fl" transform="translate(152 52)"><rect x="-36" y="-24" width="72" height="46" rx="7" fill="url(#ngold)"/><circle cx="-18" cy="-2" r="10" fill="rgba(255,255,255,.4)"/><path d="M0 -10H26M0 0H20M0 10H24" stroke="rgba(90,60,10,.5)" stroke-width="3" stroke-linecap="round"/></g>'+ART.star(186,16,8,"#FFE07A",0)+ART.star(120,82,5,"#FFE07A",.8)],
+  sources:['#13304F',{sk:3,hair:"spiky",hc:"#20160F",eye:"#3A2412",out:"suit",oc:"#2A5A8C",acc:"glasses",smile:1},'<g transform="translate(150 50)"><rect x="-30" y="16" width="62" height="14" rx="2" fill="#FF8FB1"/><rect x="-26" y="2" width="58" height="14" rx="2" fill="#5DB4FF"/><rect x="-32" y="-12" width="60" height="14" rx="2" fill="#9EF07A"/><g class="ae-fl"><path d="M-18 -26Q-4 -32 0 -22Q4 -32 18 -26V-14Q4 -20 0 -12Q-4 -20 -18 -14Z" fill="#F4F7FF" stroke="#C9A35A" stroke-width="1.5"/></g></g>']};
+ return (k,i)=>{const p=P[k];if(!p)return "";const id="nt"+i;
+  return '<span class="nart" aria-hidden="true"><svg viewBox="0 0 200 96" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="'+id+'bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset="1" stop-color="#05060B"/></linearGradient>'+(k==="golden"?'<linearGradient id="ngold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".5" stop-color="#E8B04A"/><stop offset="1" stop-color="#B8801E"/></linearGradient>':'')+'</defs><rect width="200" height="96" fill="url(#'+id+'bg)"/>'+p[2]+ART.who(p[1],54,62,.64,id)+'</svg></span>';};
+})();
+document.querySelectorAll(".board .note").forEach((n,i)=>{const ic=n.querySelector(".ic"),h=NOTEART(n.getAttribute("href").slice(1),i);if(ic&&h)ic.outerHTML=h;});
 /* ---------- explorer ---------- */
 let cur="all";
 const ff=$("ff");
@@ -1249,7 +1344,7 @@ const RD=[
 let rk="all";
 $("rf").innerHTML='<button class="chip" type="button" data-k="all" aria-pressed="true">All areas</button>'+RD.map(r=>'<button class="chip" type="button" data-k="'+r.k+'" aria-pressed="false">'+r.tags[0]+'</button>').join("");
 function drawR(){$("rfields").innerHTML=RD.filter(r=>rk==="all"||r.k===rk).map(f=>
-  '<article class="card field" style="--c:'+f.c+'"><div class="tag">'+f.tags.map((t,i)=>'<span'+(i?' class="hot"':'')+'>'+t+'</span>').join("")+'</div>'+
+  '<article class="card field" style="--c:'+f.c+'">'+ART("r_"+f.k,"ra"+f.k)+'<div class="tag">'+f.tags.map((t,i)=>'<span'+(i?' class="hot"':'')+'>'+t+'</span>').join("")+'</div>'+
   '<h3>'+f.t+'</h3><p class="why"><b>Why the UAE is investing:</b> '+f.why+'</p><p class="ev">'+f.ev+'</p>'+
   '<details><summary>Show the full path</summary><div class="grid2">'+
   '<div class="box"><h4>Research jobs</h4>'+li(f.jobs)+'</div><div class="box"><h4>What to study</h4>'+li(f.maj)+'</div>'+
