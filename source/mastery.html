@@ -1,0 +1,149 @@
+<title>Omega Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@300;400;500;600&family=Unbounded:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+/*@@SHARED_CSS@@*/
+/* ================= Omega Mastery (adaptive practice, diagnostic, MAP dashboard) ================= */
+.word.mx span{color:var(--gold)}
+.switchx b{font-family:var(--f-display);color:var(--accent)}
+#mapp{display:flex;flex-direction:column;gap:22px;min-width:0}
+.mx-lang{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;color:var(--ink-2)}
+.mx-lang select,.mx-txt,.sel{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-height:44px}
+.tr{display:block;font-size:.9em;color:var(--accent);margin-top:3px;font-weight:500}
+.tr[dir=rtl]{text-align:right}
+.panel{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:24px;min-width:0}
+[data-theme="omega"] .panel,[data-theme="omega"] .skill,[data-theme="omega"] .plan{background-color:rgba(10,12,26,.62);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border:1px solid var(--line)}
+.feat{display:flex;flex-wrap:wrap;gap:8px}.feat div{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.82rem;font-weight:600;background:var(--fill);color:var(--ink-2)}
+.mx-h2{margin:6px 0 0;font-size:1.35rem;font-weight:700;letter-spacing:-.025em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
+.skill:hover{transform:translateY(-3px);border-color:var(--accent)}
+.skill .mx-t{font-weight:700;margin-bottom:10px}
+.bar{height:10px;background:var(--track,var(--fill));border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .5s}
+.meta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:6px}
+.mx-small{font-size:.84rem;color:var(--muted)}
+.practice{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px}.practice>*{min-width:0}
+@media(max-width:900px){.practice{grid-template-columns:minmax(0,1fr)}}
+.backbtn{background:none;border:0;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0;margin-bottom:12px;min-height:32px}
+.qprompt{font-size:1.1rem;font-weight:600}
+.qmath{font-size:1.6rem;margin:20px 0;overflow-x:auto;padding:4px 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.ansrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+input.mx-num{font:inherit;font-size:22px;width:150px;padding:8px 10px;border:2px solid var(--line);border-radius:12px;text-align:center;background:var(--surface);color:var(--ink)}
+input.mx-num:focus,.mx-txt:focus,.sel:focus{outline:none;border-color:var(--accent)}
+.fracin{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.fracin input{width:110px}.fracin input::placeholder{font-size:13px}
+.fracin hr{width:120px;border:0;border-top:3px solid var(--ink);margin:0}
+.fracin.mx-sm input{width:76px;font-size:18px;padding:5px}.fracin.mx-sm hr{width:84px}
+.formrow{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:22px}
+.ftex{font-size:22px}.fnum{width:90px}.fsel{font-size:22px;padding:6px 8px}
+#mapp .btn{padding:11px 22px;cursor:pointer}
+#mapp .btn.ghost{background:var(--fill);color:var(--ink)}
+#mapp .btn:disabled{opacity:.5;cursor:default}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;display:none}
+.fb.mx-ok{display:block;background:var(--good-fill);color:var(--good)}.fb.bad{display:block;background:var(--bad-fill);color:var(--bad)}.fb.info{display:block;background:var(--warn-fill);color:var(--warn)}
+.fb .tr{color:inherit;opacity:.85}
+.step{background:var(--fill);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;color:var(--ink)}
+.step .mx-m{font-size:1.2rem;margin-top:6px;overflow-x:auto}
+.hintbox .step{border-left-color:var(--gold)}
+.mx-big{font-family:var(--f-display);font-size:3.2rem;font-weight:700;line-height:1}
+.zone{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;color:#fff;font-weight:700;font-size:.84rem}
+.mx-stat{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:.9rem}
+.celebrate{position:fixed;inset:0;background:rgba(4,7,16,.7);display:none;align-items:center;justify-content:center;z-index:96;padding:16px}
+.celebrate>div{background:var(--surface);color:var(--ink);border-radius:24px;padding:34px 40px;text-align:center;max-width:420px}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.84rem;align-self:flex-start}
+.plan{background:radial-gradient(120% 120% at 0% 0%,var(--accent-soft),transparent 60%),var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:22px}
+.plan h2{margin:0 0 6px}.plan ol{margin:12px 0 0;padding-left:22px}.plan li{margin:10px 0}
+.plan button.mx-go{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;margin-left:8px}
+.plan .lnk{background:none;border:0;color:var(--accent);text-decoration:underline;font:inherit;cursor:pointer;padding:0;margin-top:12px}
+.mx-choices{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.lvl{display:inline-block;padding:3px 10px;border-radius:999px;color:#fff;font-size:.8rem;font-weight:700;white-space:nowrap}
+.prog{height:8px;background:var(--fill);border-radius:6px;overflow:hidden;margin:10px 0 18px}.prog i{display:block;height:100%;background:var(--gold)}
+.rrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:12px 0}
+textarea.code{display:block;width:100%;min-height:80px;margin:10px 0;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:12px;word-break:break-all;background:var(--surface);color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:16px}
+.kpis div{background:var(--fill);border-radius:14px;padding:12px;font-size:.82rem;color:var(--muted)}.kpis b{display:block;font-size:1.6rem;color:var(--ink);font-family:var(--f-display)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.scroll{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;margin-top:12px;font-size:.88rem}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+.tbl th{font-size:.75rem;color:var(--muted);font-weight:700}.heat td{text-align:center;font-weight:700}.heat td:first-child,.heat td:last-child{text-align:left;font-weight:400}
+input.rit{width:64px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;min-width:32px;min-height:32px}
+svg text{font-family:inherit}svg{max-width:100%;height:auto}
+.mx-tri{color:var(--ink)}
+</style>
+<!--@@SPRITE@@-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 7.5h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z M6.5 10.6V15c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3v-4.4 M21.5 8.5V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-mastery" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="currentColor"/></symbol>
+  <symbol id="i-level" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
+</svg>
+<div class="nightbg" id="nightbg" aria-hidden="true"><div class="veil"></div></div>
+<div class="app">
+  <aside class="side" aria-label="Omega Mastery">
+    <div class="brand">
+      <a class="brand-row" href="./#home" title="Omega home" aria-label="Omega home"><img class="mark" src="@@LOGO@@" alt="Omega logo"><span class="word mx">Omega <span>Mastery</span></span></a>
+      <p class="inst"><b>The last word in math.</b>From algebra to calculus</p>
+      <span class="free"><svg><use href="#i-seal"/></svg>Free for every student</span>
+    </div>
+    <nav class="nav" id="nav-side">
+      <a href="mastery.html" data-go="home" aria-current="page"><svg><use href="#i-mastery"/></svg>Practice skills</a>
+      <a href="mastery.html" data-go="level"><svg><use href="#i-level"/></svg>Find my level</a>
+      <a href="mastery.html#teacher" data-go="teacher"><svg><use href="#i-teach"/></svg>Teacher dashboard</a>
+      <a href="#calculator" data-calc-open><svg><use href="#i-calc"/></svg>Calculator</a>
+    </nav>
+    <a class="switchx" href="worksheets.html">Switch to <b>Worksheets</b></a>
+    <a class="switchx" href="./#today">Switch to <b>SAT</b> prep</a>
+    <div class="side-foot">
+      <div class="prefs">
+        <span class="pl">Appearance</span>
+        <div class="segmented sm" id="theme-seg" role="group" aria-label="Appearance"><button data-v="omega" aria-pressed="true">Omega</button><button data-v="night" aria-pressed="false">Night</button><button data-v="system" aria-pressed="false">Auto</button><button data-v="light" aria-pressed="false">Light</button><button data-v="dark" aria-pressed="false">Dark</button></div>
+      </div>
+      <span>Adaptive practice · MAP-aligned</span>
+      <a class="credit" href="./#creator"><span><small>Created and developed by</small><b>Aamer Bashir</b></span></a>
+    </div>
+  </aside>
+  <header class="mhead">
+    <a class="brand-row" href="./#home" title="Omega home" aria-label="Omega home"><img class="mark" src="@@LOGO@@" alt="Omega logo"><div><span class="word mx">Omega <span>Mastery</span></span><p class="inst">The last word in math.</p></div></a>
+  </header>
+  <div class="content">
+    <section class="page fade" id="v-mx">
+      <div class="ptitle"><span class="eyebrow">Grades 8–12 · Adaptive practice · HMH and MAP aligned</span><h1>Omega Mastery</h1>
+        <p id="tagline">Free, unlimited maths practice for every student</p></div>
+      <div class="mx-lang"><label for="lang">Translation</label><select id="lang" aria-label="Translation language"></select></div>
+      <div id="mapp"></div>
+    </section>
+    <div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="celeTitle"><div><div style="font-size:60px" aria-hidden="true">🏆</div><h2 id="celeTitle"></h2><button class="btn" id="celeBtn"></button></div></div>
+    <footer class="sitefoot"><a href="./#creator"><span>Created and developed by <b>Aamer Bashir</b></span></a><span class="sf-org">The last word in math · From algebra to calculus</span></footer>
+  </div>
+  <nav class="tabbar" id="nav-tab" aria-label="Sections">
+    <a href="mastery.html" data-go="home" aria-current="page" aria-label="Practice"><svg aria-hidden="true"><use href="#i-mastery"/></svg><span class="tl">Practice</span></a>
+    <a href="mastery.html" data-go="level" aria-label="Find my level"><svg aria-hidden="true"><use href="#i-level"/></svg><span class="tl">My level</span></a>
+    <a href="mastery.html#teacher" data-go="teacher" aria-label="Teacher dashboard"><svg aria-hidden="true"><use href="#i-teach"/></svg><span class="tl">Teacher</span></a>
+    <a href="#calculator" data-calc-open aria-label="Calculator"><svg aria-hidden="true"><use href="#i-calc"/></svg><span class="tl">Calculator</span></a>
+    <a href="worksheets.html" aria-label="Worksheets"><svg aria-hidden="true"><use href="#i-practice"/></svg><span class="tl">Worksheets</span></a>
+  </nav>
+</div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+/* ---------- theme (shared with SAT, ACT and Worksheets) ---------- */
+function applyTheme(t){lsSet("ais-theme",t);if(t==="system")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
+  document.querySelectorAll("#theme-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===t));}
+$("theme-seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)applyTheme(b.dataset.v);});
+let cur="omega";try{cur=localStorage.getItem("ais-theme")||"omega";}catch(e){}
+document.querySelectorAll("#theme-seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===cur));
+})();
+</script>
+<script>
+/*@@MASTERY_JS@@*/
+</script>
