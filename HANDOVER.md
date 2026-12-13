@@ -22,6 +22,16 @@ A free Digital SAT practice website for students of the American International S
 - **How students reach it:** a "Do you know what happened?" pop-up on the home screen (shown once a day per device) and a red **Future Ready** band under the Worksheets, SAT and ACT cards.
 - **Editing:** the page is `source/future.html` (problems in the `P` list, pathways in `PW`). Its poster and video are in `source/media/future/`. Rebuild with `python3 source/build.py`.
 
+## Omega Mastery (mastery.html)
+
+- **What it is:** free, unlimited adaptive maths practice (an open alternative to IXL). Each skill makes new questions with random numbers, at three levels of difficulty. Students earn a **mastery score** (0–100: 80 = proficient, 100 = mastered), can open hints one step at a time before answering (a correct answer after a hint earns half the points), and see a full step-by-step solution with their own numbers after a wrong answer. Fractions are stacked; answers that are right but not simplified get a "simplify" prompt instead of a wrong mark. Every instruction, hint and step can show **Persian, Russian, Arabic, Urdu or Hindi** under the English (the page's own translations, not Google Translate).
+- **How students reach it:** the **Mastery** card on the home screen (between ACT and Careers).
+- **Skills now:** Grade 8 (two-step equations, fractions, Pythagoras); Grade 9 Algebra 1, Semester 1, in HMH lesson order (1.2, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 4.4, 5.4, 7.1–7.2, 21.1, from the 2026–27 pacing guide); Calculus (power rule). Each skill is tagged with its HMH lesson and its MAP Growth Math 6+ instructional area.
+- **Find my level:** a placement check (2 questions per skill, adapting up or down, with an "I don't know this yet" button) that gives each student an action plan, weakest skill first.
+- **Teacher dashboard (`mastery.html#teacher`):** make a class, then add MAP RIT scores by uploading the MAP CSV/Excel export, pasting from Excel, or typing. It shows each student's gap from the NWEA 2025 national average for the grade and term, an approximate percentile, a group (Well below / Below / On level / Above) and the skills to start with. Students press **Send my progress to my teacher** (home page, bottom) to make a code; the teacher pastes the codes to fill a class skill heatmap. **Copy table** (and Download CSV) export everything. All data stays in the teacher's own browser: nothing is sent to a server.
+- **Editing:** `source/mastery.html` (page, styles) and `source/mastery/`: `engine.js` (question generators, mastery score, answer checking; add a skill with a `gen…` function and an entry in `SKILLS`), `i18n.js` (all text in the six languages: every new key needs all six), `teacher.js` (dashboard, MAP norms in `NORMS`, start-skill suggestions in `START`), `app.js` (screens; diagnostic skill sets in `DIAG_SETS`). Rebuild with `python3 source/build.py`.
+- **Next:** Grade 10 Geometry Semester 1 skills; RIT bands per skill from the NWEA Learning Continuum so suggestions follow each student's RIT exactly.
+
 ## Translate button on worksheets (ELL support)
 
 - **What it is:** every worksheet (lesson worksheets, builder worksheets `w.html` and term revision) has a blue **Translate** button at the bottom left. Students choose **Persian, Russian, Arabic, Urdu or Hindi**, or **English** to go back to the original.

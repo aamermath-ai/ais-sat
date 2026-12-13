@@ -802,6 +802,9 @@ html:not([data-theme="night"]) .gate{background:radial-gradient(70% 60% at 50% 0
 .gate-card.ws b{color:var(--good);font-size:2.3rem}
 .gate-card.cr{background:radial-gradient(120% 120% at 100% 0%,rgba(140,141,255,.30),transparent 60%),var(--surface)}
 .gate-card.cr b{color:#A9AAFF;font-size:2.3rem}
+.gate-card.ms{background:radial-gradient(120% 120% at 0% 100%,rgba(255,196,0,.24),transparent 60%),var(--surface)}
+.gate-card.ms b{color:var(--gold);font-size:2.3rem}
+@media (min-width:1101px){.gate-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.gate-card{padding:20px}.gate-card b,.gate-card.ws b,.gate-card.cr b,.gate-card.ms b{font-size:2rem}}
 @media (max-width:1100px) and (min-width:901px){.gate-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gate-card b{font-family:var(--f-display);font-size:3rem;letter-spacing:-.05em;line-height:1}
 .gate-card.sat b{color:var(--accent)}.gate-card.act b{color:var(--gold)}
@@ -830,7 +833,7 @@ html:not([data-theme="night"]) .gate{background:radial-gradient(70% 60% at 50% 0
 [data-theme="night"] .gate-card{backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);background-color:rgba(10,15,30,.7)}
 @media (prefers-reduced-motion:no-preference){.gate-in>*{animation:gateUp .7s cubic-bezier(.2,.8,.2,1) both}.gate-in>*:nth-child(2){animation-delay:.05s}.gate-in>*:nth-child(3){animation-delay:.1s}.gate-in>*:nth-child(4){animation-delay:.18s}.gate-in>*:nth-child(5){animation-delay:.26s}.gate-in>*:nth-child(6){animation-delay:.34s}.gate-in>*:nth-child(7){animation-delay:.42s}}
 @keyframes gateUp{from{opacity:0;transform:translateY(14px)}}
-@media (max-width:900px){.gate-cards{grid-template-columns:minmax(0,1fr)}.gate-card{padding:20px}.gate-card b,.gate-card.ws b,.gate-card.cr b{font-size:2.4rem}}
+@media (max-width:900px){.gate-cards{grid-template-columns:minmax(0,1fr)}.gate-card{padding:20px}.gate-card b,.gate-card.ws b,.gate-card.cr b,.gate-card.ms b{font-size:2.4rem}}
 /* ---------- creator credit + profile ---------- */
 html.no-creator .credit,html.no-creator .sitefoot a,html.no-creator #v-creator{display:none!important}
 html.no-creator .sitefoot{justify-content:center}
@@ -1691,6 +1694,7 @@ a.brand-row:hover{opacity:.85}
       <a class="gate-card ws" id="gate-ws" href="worksheets.html"><span class="gc-k">Grades 6–12</span><b>Worksheets</b><span class="gc-d">Interactive class worksheets by grade, term and module, with hints, worked steps and a score</span><i>Open worksheets →</i></a>
       <button class="gate-card sat" id="gate-sat"><span class="gc-k">Digital SAT</span><b>SAT</b><span class="gc-d">Adaptive practice, Desmos, formulas, 2,900+ Hard questions and university guidance</span><i>Start SAT prep →</i></button>
       <a class="gate-card act" id="gate-act" href="act.html"><span class="gc-k">Enhanced ACT</span><b>ACT</b><span class="gc-d">Real timed sections: English, Math, Reading and optional Science, scored 1–36</span><i>Start ACT prep →</i></a>
+      <a class="gate-card ms" id="gate-ms" href="mastery.html"><span class="gc-k">Grades 8–12 · MAP aligned</span><b>Mastery</b><span class="gc-d">Unlimited adaptive practice by HMH lesson, a placement test, hints in 5 languages and a mastery score</span><i>Start practising →</i></a>
       <a class="gate-card cr" id="gate-cr" href="careers.html"><span class="gc-k">After Grade 12 · UAE</span><b>Careers</b><span class="gc-d">Secure UAE careers, the major to study, universities and the marks you need for each scholarship</span><i>Plan my future →</i></a>
     </div>
     <a class="fr-band" href="future.html" id="gate-fr">
@@ -2994,7 +2998,7 @@ document.querySelectorAll(".gtable").forEach(t=>{const h=[...t.querySelectorAll(
   if(location.hash==="#home"||(!seen&&(!location.hash||location.hash==="#")))show();
   window.addEventListener("hashchange",()=>{if(location.hash==="#home")show();else if(!$("gate").hidden)hide();});
   $("gate-sat").addEventListener("click",()=>{done();if(location.hash==="#home")location.hash="#today";hide();play("open");});
-  $("gate-act").addEventListener("click",done);$("gate-ws").addEventListener("click",done);$("gate-cr").addEventListener("click",done);})();
+  $("gate-act").addEventListener("click",done);$("gate-ws").addEventListener("click",done);$("gate-cr").addEventListener("click",done);$("gate-ms").addEventListener("click",done);})();
 /* ---------- "Do you know what happened?" pop-up on the home screen (once a day; links to future.html) ---------- */
 (function(){if(EXAM||VIEW)return;const pop=$("frpop");if(!pop)return;const KEY="omega-frpop-day";let last=null;
   const today=new Date().toISOString().slice(0,10);

@@ -7,7 +7,7 @@
 import os,re,json,hashlib,base64,shutil,subprocess,urllib.parse
 
 PRIVATE=('admin.html','build.html')                     # never cached, no service worker
-PRECACHE=['./','index.html','worksheets.html','act.html','careers.html','future.html','favicon.svg']
+PRECACHE=['./','index.html','worksheets.html','mastery.html','act.html','careers.html','future.html','favicon.svg']
 
 def _faces(db,families,root):
     css=[];first=None
