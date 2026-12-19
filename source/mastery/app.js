@@ -480,3 +480,30 @@ window.addEventListener('hashchange', () => location.hash === '#teacher' ? teach
 try { if (localStorage.getItem('mm-debug')) window.__mm = { cur: () => FD && FD.cur, state: () => state }; } catch (e) {}   // test hook (off unless the device sets mm-debug)
 const mxBoot = () => { if (location.hash === '#teacher') teacher(); else home(); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mxBoot); else mxBoot();
+
+// ---- ± key: phone number pads (iPhone especially) have no minus sign ----
+// Every numeric answer box gets a small ± button that toggles a leading minus.
+(function signKeys() {
+  const sync = (b, inp) => b.classList.toggle('on', /^\s*[-−]/.test(inp.value));
+  const deco = inp => {
+    if (inp.dataset.pm || /d$/.test(inp.id) && inp.closest('.fracin')) return; // skip denominators
+    inp.dataset.pm = '1';
+    const w = document.createElement('span'); w.className = 'pmw';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pm'; b.textContent = '±';
+    b.setAttribute('aria-label', 'make negative or positive'); b.tabIndex = -1;
+    inp.parentNode.insertBefore(w, inp); w.appendChild(b); w.appendChild(inp);
+    b.addEventListener('pointerdown', e => e.preventDefault()); // keep the keyboard open
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', e => {
+      e.preventDefault(); if (inp.disabled || inp.readOnly) return;
+      const s = inp.value.replace(/^\s+/, '');
+      inp.value = /^[-−]/.test(s) ? s.slice(1) : '-' + s;
+      sync(b, inp); inp.dispatchEvent(new Event('input', { bubbles: true }));
+      try { inp.focus({ preventScroll: true }); const n = inp.value.length; inp.setSelectionRange(n, n); } catch (_) {}
+    });
+    inp.addEventListener('input', () => sync(b, inp));
+  };
+  const scan = root => { if (root.querySelectorAll) root.querySelectorAll('input.mx-num').forEach(deco); };
+  const start = () => { scan(document); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scan))).observe(document.body, { childList: true, subtree: true }); };
+  document.body ? start() : document.addEventListener('DOMContentLoaded', start);
+})();
