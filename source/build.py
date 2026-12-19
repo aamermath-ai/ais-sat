@@ -181,8 +181,8 @@ print('worksheets:',len([f for f in os.listdir(S+'/worksheets') if f.endswith('.
 # ---- Omega Mastery (mastery.html): adaptive skill practice (HMH lessons, Grade 8/9/Calculus), placement diagnostic, and a teacher
 #      dashboard for MAP Growth RIT scores. Everything stays in the browser (localStorage). Code: source/mastery/ (engine.js = question
 #      generators and mastery score, i18n.js = Persian/Russian/Arabic/Urdu/Hindi, teacher.js = dashboard + progress codes, app.js = screens).
-mj="(function(){\n"+"\n".join(open(S+'/mastery/'+f).read() for f in ('engine.js','i18n.js','teacher.js','app.js')).replace('</script','<\\/script')+"\n})();"
-mp=open(S+'/mastery.html').read().replace('/*@@MASTERY_JS@@*/',mj,1).replace('/*@@SHARED_CSS@@*/',css,1).replace('<!--@@SPRITE@@-->',sprite,1).replace('@@LOGO@@',logo)
+mj="(function(){\n"+"\n".join(open(S+'/mastery/'+f).read() for f in ('engine.js','i18n.js','mapskills.js','i18n_map.js','model.js','teacher.js','app.js')).replace('</script','<\\/script').replace('@@STATS_URL@@',STATS_URL)+"\n})();"
+mp=open(S+'/mastery.html').read().replace('/*@@QRLIB@@*/',open(S+'/vendor/qrcode.js').read(),1).replace('/*@@MASTERY_JS@@*/',mj,1).replace('/*@@SHARED_CSS@@*/',css,1).replace('<!--@@SPRITE@@-->',sprite,1).replace('@@LOGO@@',logo)
 mp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Omega Mastery: free adaptive maths practice with a placement diagnostic and a MAP-aligned teacher dashboard')+mp.replace('</style>\n','</style>\n</head>\n<body>\n',1)+'</body>\n</html>\n'
 KXM="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/"
 open(OUT+'/mastery.html','w').write(csp(add_fx(add_calc(mp,'')), GS, None, "strict-origin-when-cross-origin", scripts=KXM+"katex.min.js https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", styles=KXM+"katex.min.css", fonts=KXM+"fonts/"))

@@ -72,7 +72,8 @@ function doPost(e) {
   try {
     var body = (e && e.postData && e.postData.contents) || '';
     var big = /^\{"a":"(build-(new|save)|exam-(save|submit)|admin|rev-upload)"/.test(body.slice(0, 22));   // contributor upload (file) or saved worksheet draft
-    if (body.length > (big ? MAX_UPLOAD_BODY : MAX_BODY)) return out_({ ok: false, error: big ? 'The file is too big (max 15 MB).' : '' });
+    var mapBig = /^\{"a":"map-(sync|save)"/.test(body.slice(0, 16));   // MAP Mastery: a student's saved progress, or a class roster
+    if (body.length > (big ? MAX_UPLOAD_BODY : mapBig ? MAP_BODY : MAX_BODY)) return out_({ ok: false, error: big ? 'The file is too big (max 15 MB).' : '' });
     var d = JSON.parse(body || '{}');
     if (d.a) return out_(teacherApi_(d));   // teacher sign-in and dashboard (teacher.html)
     if (d.t === 'ws') return out_(worksheetSubmit_(d, lock));   // a student sends a worksheet score
@@ -321,12 +322,14 @@ function teacherApi_(d) {
   if (d.a === 'pro-request') return proRequest_(d);
   if (/^exam-/.test(String(d.a))) return examApi_(d);   // students taking an exam (exam.html)
   if (d.a === 'rev-upload') return revUpload_(d);       // a student uploads a corrected revision worksheet (worksheets/revision.html)
+  if (/^map-(join|login|sync)$/.test(String(d.a))) return mapStudentApi_(d);   // MAP Mastery students (mastery.html)
   // everything below needs a valid session of an approved teacher
   var email = readSession_(d.s);
   if (!email) return { ok: false, error: 'session' };
   if (statusOf_(email) !== 'approved') return { ok: false, error: 'session' };
   if (count_(cache, 'tapi:' + email, 3600) > 600) return { ok: false, error: 'Too many requests. Try again later.' };
   if (d.a === 'data') return worksheetData_(email);
+  if (/^map-/.test(String(d.a))) return mapTeacherApi_(email, d);   // MAP Mastery classes (mastery.html#teacher)
   if (/^build-/.test(String(d.a))) {
     if (planOf_(email) !== 'pro') return { ok: false, error: 'The Worksheet builder is part of Omega Pro.', pro: true };
     return buildApi_(email, d);
@@ -1124,4 +1127,174 @@ function revUploads_() {
     return { when: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), grade: unplain_(r[1]), name: unplain_(r[2]), cls: unplain_(r[3]),
       file: unplain_(r[5]), url: 'https://drive.google.com/file/d/' + String(r[6]) + '/view' };
   }) };
+}
+
+// ======================================================================================================
+// MAP Mastery (mastery.html): classes with MAP scores, student PIN sign-in, and a record of every round
+// - Teachers (signed in on teacher.html) create a MAP class: name, grade, MAP term and a roster with each student's
+//   RIT scores (overall + the 4 instructional areas). Each student gets a 4-digit PIN; the class gets a 6-letter code.
+// - Students open mastery.html, type the class code (or scan the QR code), pick their name and type their PIN.
+//   Their progress is saved here after every round, so it follows them to any device.
+// - Every round (10 questions) is one row in "MapRounds": the evidence teachers show to parents.
+// ======================================================================================================
+var MC_SHEET = 'MapClasses', MC_HEAD = ['code', 'name', 'grade', 'term', 'email', 'teacher', 'created', 'status'];
+var MS_SHEET = 'MapStudents', MS_HEAD = ['sid', 'code', 'name', 'pin', 'rit', 'oat', 'num', 'geo', 'stat', 'state', 'updated', 'questions', 'correct', 'seconds', 'xp', 'proficient', 'mastered', 'levels', 'rounds'];
+var MR_SHEET = 'MapRounds', MR_HEAD = ['received', 'date', 'code', 'sid', 'name', 'mode', 'area', 'questions', 'correct', 'hints', 'seconds', 'xp', 'rapid', 'items', 'test'];
+var MAP_BODY = 60000;            // bytes: a sync with the student's saved progress and a few rounds
+var MAP_AREAS = ['oat', 'num', 'geo', 'stat'];
+
+function mcRows_() { var sh = tab_(MC_SHEET, MC_HEAD), last = sh.getLastRow(); return { sh: sh, rows: last > 1 ? sh.getRange(2, 1, last - 1, MC_HEAD.length).getValues() : [] }; }
+function msRows_() { var sh = tab_(MS_SHEET, MS_HEAD), last = sh.getLastRow(); return { sh: sh, rows: last > 1 ? sh.getRange(2, 1, last - 1, MS_HEAD.length).getValues() : [] }; }
+function mcFind_(C, code) { code = String(code || '').toUpperCase(); for (var i = 0; i < C.rows.length; i++) if (String(C.rows[i][0]) === code) return i; return -1; }
+function mcObj_(r) { return { code: String(r[0]), name: unplain_(r[1]), grade: unplain_(r[2]), term: String(r[3]), email: String(r[4]), teacher: unplain_(r[5]), created: iso_(r[6]), status: String(r[7]) }; }
+function rit_(v) { v = Math.round(Number(v)); return isFinite(v) && v >= 100 && v <= 350 ? v : ''; }
+function msObj_(r, withState) {
+  var o = { sid: String(r[0]), code: String(r[1]), name: unplain_(r[2]), pin: String(r[3]).replace(/^'/, ''), rit: { all: r[4], oat: r[5], num: r[6], geo: r[7], stat: r[8] },
+    updated: iso_(r[10]), q: +r[11] || 0, c: +r[12] || 0, sec: +r[13] || 0, xp: +r[14] || 0, prof: +r[15] || 0, mast: +r[16] || 0, levels: String(r[17] || ''), rounds: +r[18] || 0 };
+  if (withState) { try { o.state = r[9] ? JSON.parse(String(r[9])) : null; } catch (e) { o.state = null; } }
+  return o;
+}
+function mapTok_(sid) { return sid + '.' + sign_('map|' + sid); }
+function readMapTok_(t) { var m = /^(m[a-z0-9]{10})\.([A-Za-z0-9_\-]{20,80})$/.exec(String(t || '')); return m && sameKey_(sign_('map|' + m[1]), m[2]) ? m[1] : ''; }
+function newPin_() { var h = Utilities.getUuid().replace(/-/g, ''); return String(1000 + parseInt(h.slice(0, 8), 16) % 9000); }
+function newSid_() { return 'm' + Utilities.getUuid().replace(/-/g, '').slice(0, 10); }
+
+// ---- students (no teacher session) ----
+function mapStudentApi_(d) {
+  var cache = CacheService.getScriptCache();
+  if (d.a === 'map-join') {   // class code → class name, teacher, names to choose from
+    if (count_(cache, 'mapjoin:' + new Date().toISOString().slice(0, 13), 3600) > 3000) return { ok: false, error: 'Too busy. Try again in a minute.' };
+    var C = mcRows_(), i = mcFind_(C, d.c);
+    if (i < 0 || String(C.rows[i][7]) !== 'open') return { ok: false, error: 'Class code not found. Check it with your teacher.' };
+    var c = mcObj_(C.rows[i]), names = msRows_().rows.filter(function (r) { return String(r[1]) === c.code; }).map(function (r) { return unplain_(r[2]); }).sort();
+    return { ok: true, code: c.code, cls: c.name, teacher: c.teacher, grade: c.grade, names: names };
+  }
+  if (d.a === 'map-login') {
+    var code = String(d.c || '').toUpperCase(), name = plain_(d.name, 60).replace(/^'/, '').toLowerCase(), pin = String(d.pin || '');
+    var key = 'mapbad:' + code + ':' + name;
+    if (Number(cache.get(key) || 0) >= 8) return { ok: false, error: 'Too many wrong PINs. Wait 15 minutes or ask your teacher.' };
+    var C2 = mcRows_(), ci = mcFind_(C2, code);
+    if (ci < 0 || String(C2.rows[ci][7]) !== 'open') return { ok: false, error: 'Class code not found.' };
+    var S = msRows_();
+    for (var k = 0; k < S.rows.length; k++) {
+      var r = S.rows[k];
+      if (String(r[1]) === code && unplain_(r[2]).toLowerCase() === name) {
+        if (!sameKey_(String(r[3]).replace(/^'/, ''), pin)) { count_(cache, key, 900); return { ok: false, error: 'That PIN is not right. Check your PIN card.' }; }
+        var s = msObj_(r, true), cl = mcObj_(C2.rows[ci]);
+        return { ok: true, tok: mapTok_(s.sid), sid: s.sid, name: s.name, code: code, cls: cl.name, teacher: cl.teacher, grade: cl.grade, term: cl.term, rit: s.rit, state: s.state };
+      }
+    }
+    count_(cache, key, 900);
+    return { ok: false, error: 'Name not found in this class.' };
+  }
+  if (d.a === 'map-sync') return mapSync_(d);
+  return { ok: false };
+}
+function cleanItems_(items) {   // [[skillId, difficulty, correct, hint, seconds, review], …] → "id:d:c:h:s:r;…"
+  if (!(items instanceof Array)) return '';
+  return items.slice(0, 40).map(function (x) {
+    if (!(x instanceof Array) || !/^[a-z0-9\-]{2,30}$/.test(String(x[0]))) return '';
+    return [String(x[0]), num_(x[1], 3), num_(x[2], 1), num_(x[3], 1), num_(x[4], 900), num_(x[5], 1)].join(':');
+  }).filter(String).join(';').slice(0, 4000);
+}
+function mapSync_(d) {
+  var sid = readMapTok_(d.tok);
+  if (!sid) return { ok: false, error: 'signin' };
+  var cache = CacheService.getScriptCache();
+  if (count_(cache, 'mapsync:' + sid, 3600) > 240) return { ok: false, error: 'Too many saves. Try again later.' };
+  if (count_(cache, 'day:' + new Date().toISOString().slice(0, 10), 21600) > MAX_PER_DAY) return { ok: false };
+  var st = d.state && typeof d.state === 'object' ? d.state : null, stText = st ? JSON.stringify(st) : '';
+  if (stText.length > 45000) return { ok: false, error: 'Progress is too large to save.' };
+  var lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    var S = msRows_(), at = -1;
+    for (var i = 0; i < S.rows.length; i++) if (String(S.rows[i][0]) === sid) { at = i; break; }
+    if (at < 0) return { ok: false, error: 'signin' };
+    var row = S.rows[at], code = String(row[1]), name = unplain_(row[2]);
+    var rounds = (d.rounds instanceof Array ? d.rounds : []).slice(0, 20), out = [];
+    rounds.forEach(function (r) {
+      if (!r || typeof r !== 'object') return;
+      var date = /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) ? String(r.date) : '';
+      if (!date) return;
+      var test = r.test && typeof r.test === 'object' ? [text_(r.test.area, 6), num_(r.test.band, 6), num_(r.test.score, 20), num_(r.test.of, 20), r.test.pass ? 'pass' : 'not yet'].join(':') : '';
+      out.push([new Date(), "'" + date, code, sid, name, text_(r.mode, 12), text_(r.area, 6), num_(r.n, 40), num_(r.c, 40), num_(r.h, 40), num_(r.sec, 7200), num_(r.xp, 5000), num_(r.rapid, 40), cleanItems_(r.items), test]);
+    });
+    if (out.length) { var R = tab_(MR_SHEET, MR_HEAD); R.getRange(R.getLastRow() + 1, 1, out.length, MR_HEAD.length).setValues(out); }
+    if (st) {
+      var lv = st.lvl && typeof st.lvl === 'object' ? MAP_AREAS.map(function (a) { return a + ':' + (isFinite(Number(st.lvl[a])) ? Number(st.lvl[a]) : '-'); }).join(' ') : '';
+      var prof = 0, mast = 0; for (var id in (st.sk || {})) { var v = st.sk[id]; if (v instanceof Array) { if (v[0] >= 85) prof++; if (v[3]) mast++; } }
+      S.sh.getRange(at + 2, 10, 1, 10).setValues([[stText, new Date(), num_(st.q, 1e6), num_(st.c, 1e6), num_(st.sec, 1e7), num_(st.xp, 1e7), prof, mast, lv, num_(st.rounds, 1e5)]]);
+    }
+    return { ok: true, saved: out.length };
+  } finally { try { lock.releaseLock(); } catch (x) {} }
+}
+
+// ---- teachers (signed in) ----
+function mapTeacherApi_(email, d) {
+  var own = isOwner_(email);
+  if (d.a === 'map-classes') {
+    var C = mcRows_(), S = msRows_(), counts = {};
+    S.rows.forEach(function (r) { counts[r[1]] = (counts[r[1]] || 0) + 1; });
+    return { ok: true, classes: C.rows.map(mcObj_).filter(function (c) { return own || c.email === email; }).map(function (c) { c.students = counts[c.code] || 0; return c; }) };
+  }
+  if (d.a === 'map-save') {
+    var name = plain_(d.name, 24).replace(/^'/, ''), grade = String(d.grade || ''), term = String(d.term || '');
+    if (!name || !/^(6|7|8|9|10|11|12)$/.test(grade) || ['fall', 'winter', 'spring'].indexOf(term) < 0) return { ok: false, error: 'Type the class name, and choose the grade and MAP term.' };
+    var list = (d.students instanceof Array ? d.students : []).slice(0, 80);
+    var lock = LockService.getScriptLock(); lock.waitLock(15000);
+    try {
+      var C2 = mcRows_(), code = String(d.code || '').toUpperCase(), ci = code ? mcFind_(C2, code) : -1, me = teachers_(), mi = findTeacher_(me, email);
+      if (code && (ci < 0 || (C2.rows[ci][4] !== email && !own))) return { ok: false, error: 'Class not found.' };
+      if (ci < 0) {
+        do { code = newCode_(); } while (mcFind_(C2, code) >= 0 || findAssignment_(code));
+        C2.sh.appendRow([code, name, "'" + grade, term, email, mi >= 0 ? unplain_(me.rows[mi][1]) : email, new Date(), 'open']);
+      } else C2.sh.getRange(ci + 2, 2, 1, 3).setValues([[name, "'" + grade, term]]);
+      var S2 = msRows_(), byName = {};
+      S2.rows.forEach(function (r, i) { if (String(r[1]) === code) byName[unplain_(r[2]).toLowerCase()] = i; });
+      var add = [];
+      list.forEach(function (x) {
+        var nm = plain_(x && x.name, 60).replace(/^'/, ''); if (nm.length < 2) return;
+        var vals = [rit_(x.rit), rit_(x.oat), rit_(x.num), rit_(x.geo), rit_(x.stat)], i = byName[nm.toLowerCase()];
+        if (i === -1) return;   // the same name twice in one paste
+        if (i !== undefined) S2.sh.getRange(i + 2, 5, 1, 5).setValues([vals]);
+        else { byName[nm.toLowerCase()] = -1; add.push([newSid_(), code, plain_(nm, 60), "'" + newPin_()].concat(vals).concat(['', '', 0, 0, 0, 0, 0, 0, '', 0])); }
+      });
+      if (add.length) S2.sh.getRange(S2.sh.getLastRow() + 1, 1, add.length, MS_HEAD.length).setValues(add);
+      (d.remove instanceof Array ? d.remove : []).forEach(function (sid) {   // remove students who left (their rounds stay in MapRounds)
+        var S3 = msRows_();
+        for (var j = S3.rows.length - 1; j >= 0; j--) if (String(S3.rows[j][0]) === String(sid) && String(S3.rows[j][1]) === code) S3.sh.deleteRow(j + 2);
+      });
+    } finally { try { lock.releaseLock(); } catch (x) {} }
+    return mapData_(email, code, '');
+  }
+  if (d.a === 'map-data') return mapData_(email, d.code, d.since);
+  if (d.a === 'map-close' || d.a === 'map-reopen') {
+    var C4 = mcRows_(), k = mcFind_(C4, d.code);
+    if (k < 0 || (C4.rows[k][4] !== email && !own)) return { ok: false, error: 'Class not found.' };
+    C4.sh.getRange(k + 2, 8).setValue(d.a === 'map-close' ? 'closed' : 'open');
+    return mapData_(email, d.code, '');
+  }
+  return { ok: false };
+}
+function mapData_(email, code, since) {
+  var C = mcRows_(), i = mcFind_(C, code);
+  if (i < 0 || (C.rows[i][4] !== email && !isOwner_(email))) return { ok: false, error: 'Class not found.' };
+  code = String(C.rows[i][0]);
+  var students = msRows_().rows.filter(function (r) { return String(r[1]) === code; }).map(function (r) { return msObj_(r, true); });
+  var R = tab_(MR_SHEET, MR_HEAD), last = R.getLastRow(), rounds = [];
+  if (last > 1) {
+    var sinceMs = Date.parse(String(since || '')) || 0, chunk = 2000, end = last;
+    while (end >= 2) {   // read from the newest rows backwards; a live refresh stops at "since"
+      var start = Math.max(2, end - chunk + 1), vals = R.getRange(start, 1, end - start + 1, MR_HEAD.length).getValues(), stop = false;
+      for (var j = vals.length - 1; j >= 0; j--) {
+        var v = vals[j], t = v[0] instanceof Date ? v[0].getTime() : 0;
+        if (sinceMs && t <= sinceMs) { stop = true; break; }
+        if (String(v[2]) === code) rounds.push({ at: iso_(v[0]), date: unplain_(v[1]), sid: String(v[3]), name: unplain_(v[4]), mode: String(v[5]), area: String(v[6]),
+          n: +v[7] || 0, c: +v[8] || 0, h: +v[9] || 0, sec: +v[10] || 0, xp: +v[11] || 0, rapid: +v[12] || 0, items: String(v[13] || ''), test: String(v[14] || '') });
+      }
+      if (stop || rounds.length > 6000) break;
+      end = start - 1;
+    }
+  }
+  return { ok: true, cls: mcObj_(C.rows[i]), students: students, rounds: rounds, now: new Date().toISOString() };
 }

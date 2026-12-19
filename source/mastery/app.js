@@ -1,84 +1,249 @@
+// ===== MAP Mastery: student app (join, mission control, the feed, level tests, placement, skill map) =====
 const app = document.getElementById('mapp');
-const STORE = 'omegaMastery.v1';
-let state = { lang: 'off', skills: {} };
-try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(state, s); } catch (e) {}
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} };
-const prog = id => state.skills[id] || (state.skills[id] = { score: 0, answered: 0, correct: 0, seconds: 0 });
+const API_URL = '@@STATS_URL@@';
+let state = loadState();
+const save = () => saveState(state);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fill = (str, n) => { if (n === undefined) return str; const o = typeof n === 'object' ? n : { n }; return str.replace(/\{(\w+)\}/g, (m, k) => o[k] === undefined ? m : '<bdi dir="ltr">' + esc(o[k]) + '</bdi>'); };
+const fill = (str, n) => { if (n === undefined || str === undefined) return str || ''; const o = typeof n === 'object' ? n : { n }; return str.replace(/\{(\w+)\}/g, (m, k) => o[k] === undefined ? m : '<bdi dir="ltr">' + esc(o[k]) + '</bdi>'); };
 function t(key, n) {
   let h = '<span class="en">' + fill(T.en[key], n) + '</span>';
   const L = state.lang;
   if (L !== 'off' && T[L] && T[L][key]) h += '<span class="tr" lang="' + L + '" dir="' + (RTL.includes(L) ? 'rtl' : 'ltr') + '">' + fill(T[L][key], n) + '</span>';
   return h;
 }
+const en = k => T.en[k] || k;
 const tx = (s, d) => typeof katex === 'undefined' ? '<code>' + esc(s) + '</code>' : katex.renderToString(s, { throwOnError: false, displayMode: !!d });
-const zoneColor = z => ({ z_practising: '#d64541', z_proficient: '#2ea043', z_challenge: '#00968a', z_mastered: '#f5821f' }[z]);
-const barColor = s => s >= 100 ? '#f5821f' : s >= 90 ? '#00968a' : s >= 80 ? '#2ea043' : s >= 40 ? '#f5a623' : '#d64541';
+const areaOf = k => AREAS.find(a => a.k === k);
+const skillById = id => SKILLS.find(s => s.id === id);
+const first = n => String(n || '').split(/\s+/)[0];
+const LV = { none: ['Not started', '#8a93a6'], start: ['Started', '#d64541'], fam: ['Familiar', '#f5a623'], prof: ['Proficient', '#2ea043'], mast: ['Mastered', '#f5821f'] };
 
+// ---------- language ----------
 const langSel = document.getElementById('lang');
 Object.entries(LANGS).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v; langSel.appendChild(o); });
 langSel.value = state.lang;
 langSel.onchange = () => { state.lang = langSel.value; save(); rerender(); };
-let rerender = home;
-
+let rerender = () => home();
+let curView = 'home';
 function header() {
-  const tg = document.getElementById('tagline'); if (tg) tg.innerHTML = t('tagline');
   document.querySelectorAll('[data-go]').forEach(a => a.setAttribute('aria-current', a.dataset.go === curView ? 'page' : 'false'));
   try { window.scrollTo({ top: 0 }); } catch (e) {}
 }
 
-let curView = 'home';
-function home() {
-  curView = 'home';
-  if (location.hash === '#teacher') { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-  rerender = home; stopTimer(); header();
-  const groups = [['8', 'grade8'], ['9', 'grade9'], ['calc', 'gradecalc']];
-  let h = planCard() + '<div class="feat"><div>♾️ Unlimited questions</div><div>💡 Hints before you answer</div><div>🪜 Step-by-step solutions with your numbers</div><div>🌐 5 languages for ELLs</div><div>📱 Works on any phone</div><div>🆓 Free forever</div></div>';
-  for (const [g, key] of groups) {
-    h += '<h2>' + t(key) + '</h2><div class="grid">';
-    SKILLS.filter(s => s.grade === g).forEach(s => {
-      const p = prog(s.id); const z = zoneFor(p.score);
-      h += '<button class="skill" data-id="' + s.id + '">' + (s.lesson ? '<div class="mx-small" style="margin-bottom:4px">HMH ' + s.lesson + '</div>' : '') + '<div class="mx-t">' + t(s.titleKey) + '</div><div class="bar"><i style="width:' + p.score + '%;background:' + barColor(p.score) + '"></i></div><div class="meta"><span>' + T.en[z] + '</span><span><b>' + p.score + '</b>/100</span></div></button>';
+// ---------- sounds (made in the browser, no files) ----------
+let actx = null;
+function beep(kind) {
+  if (!state.sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { ok: [660, 880], combo: [660, 880, 1175], bad: [220, 180], level: [523, 659, 784, 1047], tap: [440] }[kind] || [440];
+    notes.forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + i * 0.09;
+      o.type = kind === 'bad' ? 'triangle' : 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.18, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.22);
+      o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + 0.25);
     });
-    h += '</div>';
+  } catch (e) {}
+  if (kind === 'ok' || kind === 'combo') try { navigator.vibrate && navigator.vibrate(12); } catch (e) {}
+}
+// ---------- voice (a human-style voice in the first seconds keeps attention) ----------
+const plainText = k => String(T.en[k] || '').replace(/[{}]/g, '');
+function say(text) {
+  if (!state.voice || !('speechSynthesis' in window)) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 1.02; u.lang = 'en-US'; speechSynthesis.speak(u); } catch (e) {}
+}
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+
+// ---------- the school server ----------
+async function api(body) {
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
+  return r.json();
+}
+let syncing = false, syncMsg = '', syncTimer = 0;
+function syncState() { return !state.me ? 'solo' : syncing ? 'saving' : state.queue.length ? 'waiting' : 'saved'; }
+async function syncNow() {
+  if (!state.me || !state.me.tok || syncing || !API_URL || API_URL.indexOf('@@') === 0) return;
+  syncing = true; paintSync();
+  const batch = state.queue.slice(0, 20);
+  try {
+    const r = await api({ a: 'map-sync', tok: state.me.tok, rounds: batch, state: packState(state) });
+    if (r && r.ok) { state.queue = state.queue.slice(batch.length); state.me.saved = new Date().toISOString(); syncMsg = ''; save(); }
+    else if (r && r.error === 'signin') { syncMsg = 'Please sign in to your class again.'; state.me.tok = ''; save(); }
+    else throw new Error(r && r.error || 'no');
+  } catch (e) { syncMsg = 'Offline: your work is kept on this device and will be saved to school automatically.'; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 30000); }
+  syncing = false; paintSync();
+  if (state.queue.length && !syncMsg) syncNow();
+}
+function syncBadge() {
+  const st = syncState(), when = state.me && state.me.saved ? new Date(state.me.saved).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+  const txt = st === 'solo' ? 'Practising on this device only' : st === 'saving' ? 'Saving to school…' : st === 'waiting' ? (syncMsg || 'Waiting to save…') : 'Saved to school ✓' + (when ? ' ' + when : '');
+  return '<span class="sync sync-' + st + '" id="syncBadge"><i></i>' + esc(txt) + '</span>';
+}
+function paintSync() { const el = document.getElementById('syncBadge'); if (el) el.outerHTML = syncBadge(); }
+window.addEventListener('online', () => syncNow());
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+
+// ---------- join a class ----------
+function codeFromUrl() { const m = /[#?&]c=([A-Za-z0-9]{6})/.exec(location.hash + location.search); return m ? m[1].toUpperCase() : ''; }
+function joinScreen(msg) {
+  curView = 'home'; header(); rerender = () => joinScreen();
+  const code = codeFromUrl();
+  app.innerHTML = '<div class="hero"><div class="hero-k">MAP Growth Math 6+ · Grades 6–9</div><h2>Level up your MAP score, one skill at a time.</h2>' +
+    '<p>Short rounds that adapt to you, a 30-second lesson before every new skill, and a level test to move up. Your teacher sees your progress.</p></div>' +
+    '<div class="panel joinbox"><h3>Join your class</h3><div class="mx-small">Type the 6-letter class code from your teacher, or scan the QR code on the board.</div>' +
+    '<div class="ansrow" style="margin-top:12px"><input class="mx-txt code-in" id="jcode" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="CODE" value="' + esc(code) + '"><button class="btn primary" id="jgo">Next →</button></div>' +
+    '<div class="fb" id="jmsg"></div></div>' +
+    '<button class="linkbtn" id="solo">Practise on my own (progress stays on this device)</button>';
+  const go = () => joinCode(document.getElementById('jcode').value.trim().toUpperCase());
+  document.getElementById('jgo').onclick = go;
+  document.getElementById('jcode').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  document.getElementById('solo').onclick = () => { state.solo = true; save(); home(); };
+  if (msg) showMsg('jmsg', msg, 'bad');
+  if (code && !msg) go();
+}
+function showMsg(id, html, kind) { const el = document.getElementById(id); if (el) { el.className = 'fb ' + (kind === 'ok' ? 'mx-ok' : kind === 'bad' ? 'bad' : 'info'); el.innerHTML = html; } }
+async function joinCode(code) {
+  if (!/^[A-Z0-9]{6}$/.test(code)) return showMsg('jmsg', 'The class code has 6 letters or numbers.', 'bad');
+  showMsg('jmsg', 'Finding your class…');
+  let r; try { r = await api({ a: 'map-join', c: code }); } catch (e) { return showMsg('jmsg', 'Could not reach the school server. Check the Wi-Fi and try again.', 'bad'); }
+  if (!r || !r.ok) return showMsg('jmsg', esc(r && r.error || 'The school server needs the latest update (ask your teacher).'), 'bad');
+  pickName(r);
+}
+function pickName(c) {
+  rerender = () => pickName(c);
+  app.innerHTML = '<div class="panel"><button class="backbtn" id="back">← Back</button><h3 style="margin-top:0">' + esc(c.cls) + ' <span class="mx-small">· ' + esc(c.teacher) + '</span></h3>' +
+    '<div class="mx-small">Tap your name.</div><div class="names">' + c.names.map(n => '<button class="namebtn" data-n="' + esc(n) + '">' + esc(n) + '</button>').join('') + '</div></div>';
+  document.getElementById('back').onclick = () => joinScreen();
+  app.querySelectorAll('.namebtn').forEach(b => b.onclick = () => pinPad(c, b.dataset.n));
+}
+function pinPad(c, name) {
+  let pin = '';
+  rerender = () => pinPad(c, name);
+  const draw = () => {
+    app.innerHTML = '<div class="panel pinbox"><button class="backbtn" id="back">← Not me</button><h3 style="margin:0">Hi ' + esc(first(name)) + '!</h3><div class="mx-small">Type your 4-digit PIN from your PIN card.</div>' +
+      '<div class="pindots">' + [0, 1, 2, 3].map(i => '<i class="' + (i < pin.length ? 'on' : '') + '"></i>').join('') + '</div>' +
+      '<div class="pinpad">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'].map(k => '<button data-k="' + k + '">' + k + '</button>').join('') + '</div><div class="fb" id="pmsg"></div></div>';
+    document.getElementById('back').onclick = () => pickName(c);
+    app.querySelectorAll('.pinpad button').forEach(b => b.onclick = () => key(String(b.dataset.k)));
+  };
+  const key = async k => {
+    if (k === '⌫') pin = pin.slice(0, -1); else if (k === '✓') return submit(); else if (pin.length < 4) pin += k;
+    draw(); if (pin.length === 4) submit();
+  };
+  const submit = async () => {
+    showMsg('pmsg', 'Signing in…');
+    let r; try { r = await api({ a: 'map-login', c: c.code, name, pin }); } catch (e) { return showMsg('pmsg', 'Could not reach the school server.', 'bad'); }
+    if (!r || !r.ok) { pin = ''; draw(); return showMsg('pmsg', esc(r && r.error || 'Try again.'), 'bad'); }
+    const keepQueue = state.me && state.me.sid === r.sid ? state.queue : [];
+    if (!state.me || state.me.sid !== r.sid) { const lang = state.lang; state = newState(); state.lang = lang; }
+    state.queue = keepQueue;
+    state.me = { sid: r.sid, tok: r.tok, name: r.name, code: r.code, cls: r.cls, teacher: r.teacher, grade: r.grade, term: r.term, rit: r.rit };
+    if (r.state) unpackState(state, r.state);
+    placeFromRit(state, r.rit); save(); beep('level'); home();
+  };
+  document.addEventListener('keydown', function kb(e) { if (!document.querySelector('.pinpad')) return document.removeEventListener('keydown', kb); if (/^\d$/.test(e.key)) key(e.key); else if (e.key === 'Backspace') key('⌫'); });
+  draw();
+}
+
+// ---------- mission control (home) ----------
+function ring(pct, color, label) {
+  const r = 30, c = 2 * Math.PI * r;
+  return '<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="' + r + '" fill="none" stroke="var(--fill)" stroke-width="8"/><circle cx="36" cy="36" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + (c * pct / 100).toFixed(1) + ' ' + c.toFixed(1) + '" transform="rotate(-90 36 36)"/><text x="36" y="41" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">' + label + '</text></svg>';
+}
+function home() {
+  curView = 'home'; header(); rerender = home; hush();
+  if (location.hash === '#teacher') { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  if (!state.me && !state.solo) return joinScreen();
+  const missing = AREAS.filter(A => areaBand(state, A.k) < 0);
+  const sm = summary(state), me = state.me;
+  let h = '<div class="mc-top panel"><div><div class="mx-small">' + (me ? esc(me.cls) + ' · ' + esc(me.teacher) : 'Practising on my own') + '</div><h2 class="mc-hi">Hi ' + esc(me ? first(me.name) : 'there') + ' 👋</h2>' + syncBadge() + '</div>' +
+    '<div class="mc-stats"><div><b>' + sm.xp.toLocaleString() + '</b>XP</div><div><b>' + sm.streak + '</b>week streak</div><div><b>' + sm.prof + '</b>skills proficient</div><div><b>' + sm.mast + '</b>mastered</div><div><b>' + sm.q + '</b>questions</div></div></div>';
+  if (missing.length) {
+    h += '<div class="panel cta"><h2 style="margin:0 0 6px">Quick warm-up</h2><div>Answer 5 questions in ' + (missing.length === 4 ? 'each area' : missing.map(a => a.short).join(', ')) + ' so the feed starts at the right level for you. No hints, no pressure.</div>' +
+      '<button class="btn primary big" id="placeGo">Start the warm-up →</button></div>';
+  } else {
+    const ready = AREAS.filter(A => testReady(state, A.k));
+    h += '<button class="startfeed" id="feedGo"><span class="sf-play">▶</span><span><b>Start my feed</b><small>10 questions picked for you · about 6 minutes</small></span></button>';
+    ready.forEach(A => h += '<button class="lvlready" data-test="' + A.k + '"><span>🏁</span><span><b>' + en('f_lvl_ready') + ': ' + A.short + '</b><small>Level ' + (areaBand(state, A.k) + 1) + ' · ' + BANDS[areaBand(state, A.k)].label + ' → pass to move up</small></span><i>→</i></button>');
   }
-  h += shareCard();
-  h += '<button class="linkbtn" id="reset">' + T.en.reset + '</button>';
+  h += '<div class="areas">';
+  AREAS.forEach(A => {
+    const b = areaBand(state, A.k), done = b >= BANDS.length, pct = areaProgress(state, A.k);
+    const st = b >= 0 && !done ? bandStatus(state, A.k, b) : null;
+    h += '<div class="area" style="--ac:' + A.color + '">' + ring(pct, A.color, b < 0 ? '–' : done ? '★' : 'L' + (b + 1)) +
+      '<div class="area-b"><div class="area-n">' + A.name + '</div><div class="mx-small">' + (b < 0 ? 'Warm-up needed' : done ? 'All levels passed: try the course skills below' : 'Level ' + (b + 1) + ' of 6 · RIT ' + BANDS[b].label + ' · ' + st.prof + '/' + st.list.length + ' proficient') + '</div>' +
+      (st ? '<div class="chips">' + st.list.map(s => { const k = state.sk[s.id], lv = k ? levelOf(k) : 'none'; return '<button class="chip" data-id="' + s.id + '" style="--cc:' + LV[lv][1] + '" title="' + LV[lv][0] + '">' + en(s.titleKey) + '</button>'; }).join('') + '</div>' : '') + '</div></div>';
+  });
+  h += '</div>';
+  h += '<details class="panel course"><summary><b>Course skills (HMH lessons)</b> <span class="mx-small">Grade 8, Grade 9 Algebra 1, Calculus</span></summary><div class="grid" style="margin-top:14px">' +
+    SKILLS.filter(s => !s.map).map(s => { const k = state.sk[s.id], lv = k ? levelOf(k) : 'none'; return '<button class="skill" data-id="' + s.id + '"><div class="mx-small">' + (s.grade === 'calc' ? 'Calculus' : 'Grade ' + s.grade) + (s.lesson ? ' · HMH ' + s.lesson : '') + '</div><div class="mx-t">' + en(s.titleKey) + '</div><div class="bar"><i style="width:' + (k ? score100(k) : 0) + '%;background:' + LV[lv][1] + '"></i></div><div class="meta"><span>' + LV[lv][0] + '</span></div></button>'; }).join('') + '</div></details>';
+  h += '<div class="mc-foot">' + (me ? '<button class="linkbtn" id="signout">Not ' + esc(first(me.name)) + '? Sign out</button>' : '<button class="linkbtn" id="joincls">Join a class</button>') +
+    '<label class="tog"><input type="checkbox" id="sndT"' + (state.sound ? ' checked' : '') + '> Sounds</label><label class="tog"><input type="checkbox" id="vceT"' + (state.voice ? ' checked' : '') + '> Voice in lessons</label></div>';
   app.innerHTML = h;
-  app.querySelectorAll('.skill, .mx-go').forEach(b => b.onclick = () => practice(b.dataset.id));
-  const ds = document.getElementById('diagStart'); if (ds) ds.onclick = diagIntro;
-  bindShare();
-  document.getElementById('reset').onclick = () => { if (confirmReset()) { state.skills = {}; save(); home(); } };
-}
-function confirmReset() { const el = document.getElementById('reset'); if (el.dataset.armed) return true; el.dataset.armed = 1; el.textContent = 'Click again to confirm reset'; return false; }
-
-let timer = null;
-function startTimer(id) { stopTimer(); timer = setInterval(() => { if (document.visibilityState === 'visible') { prog(id).seconds++; if (prog(id).seconds % 10 === 0) save(); const el = document.getElementById('st-time'); if (el) el.textContent = fmtTime(prog(id).seconds); } }, 1000); }
-function stopTimer() { if (timer) clearInterval(timer); timer = null; save(); }
-const fmtTime = s => Math.floor(s / 60) + ' min ' + (s % 60) + ' s';
-
-let cur = null;
-function practice(id) {
-  const skill = SKILLS.find(s => s.id === id);
-  cur = { skill, q: skill.gen(difficultyFor(prog(id).score)), hints: 0, done: false };
-  rerender = () => drawPractice(); startTimer(id); drawPractice();
-}
-function newQ() { const p = prog(cur.skill.id); cur.q = cur.skill.gen(difficultyFor(p.score)); cur.hints = 0; cur.done = false; drawPractice(); }
-
-function triSvg(tri) {
-  const lab = (x, y, anchor, name, v) => '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="18" font-weight="700" fill="currentColor">' + name + ' = <tspan fill="' + (v === '?' ? 'var(--gold)' : 'var(--accent)') + '">' + v + '</tspan></text>';
-  return '<svg viewBox="0 0 300 175" width="300" height="175" aria-hidden="true"><polygon points="90,140 280,140 90,30" fill="var(--accent-soft)" stroke="currentColor" stroke-width="3"/><rect x="90" y="122" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/>' +
-    lab(80, 92, 'end', 'a', tri.a) + lab(185, 166, 'middle', 'b', tri.b) + lab(195, 74, 'start', 'c', tri.c) + '</svg>';
+  const pg = document.getElementById('placeGo'); if (pg) pg.onclick = () => startPlacement(missing.map(a => a.k));
+  const fg = document.getElementById('feedGo'); if (fg) fg.onclick = () => startFeed();
+  app.querySelectorAll('[data-test]').forEach(b => b.onclick = () => startTest(b.dataset.test));
+  app.querySelectorAll('[data-id]').forEach(b => b.onclick = () => startFeed(null, b.dataset.id));
+  const so = document.getElementById('signout'); if (so) so.onclick = e => { if (!e.target.dataset.armed) { e.target.dataset.armed = 1; e.target.textContent = 'Tap again to sign out' + (state.queue.length ? ' (unsaved work will be lost)' : ''); return; } state = newState(); save(); joinScreen(); };
+  const jc = document.getElementById('joincls'); if (jc) jc.onclick = () => { state.solo = false; save(); joinScreen(); };
+  document.getElementById('sndT').onchange = e => { state.sound = e.target.checked; save(); };
+  document.getElementById('vceT').onchange = e => { state.voice = e.target.checked; save(); };
+  if (state.queue.length) syncNow();
 }
 
+// ---------- the feed (full screen, one card at a time, swipe up for the next) ----------
+const feedEl = () => document.getElementById('feed');
+let FD = null;   // the running round
+function openFeed() {
+  let el = feedEl();
+  if (!el) { el = document.createElement('div'); el.id = 'feed'; el.className = 'feed'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'MAP Mastery feed'); document.body.appendChild(el); }
+  el.innerHTML = '<div class="f-top"><button class="f-x" id="fClose" aria-label="Close">×</button><div class="f-dots" id="fDots"></div><div class="f-combo" id="fCombo"></div><div class="f-xp" id="fXp">⚡ ' + state.xp.toLocaleString() + '</div></div><div class="f-stage" id="fStage"></div>';
+  document.body.classList.add('feed-on'); el.hidden = false;
+  document.getElementById('fClose').onclick = closeFeed;
+  // swipe up (touch) or wheel down = next, when the card allows it
+  let y0 = null;
+  el.ontouchstart = e => { y0 = e.touches[0].clientY; };
+  el.ontouchend = e => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (dy < -60 && FD && FD.canNext) FD.next(); };
+  el.onwheel = e => { if (e.deltaY > 40 && FD && FD.canNext && !el.querySelector('.f-card:hover input:focus')) { FD.next(); } };
+  return el;
+}
+function closeFeed() {
+  hush();
+  if (FD && FD.items && FD.items.length && !FD.saved) saveRound();
+  const el = feedEl(); if (el) { el.hidden = true; el.innerHTML = ''; }
+  document.body.classList.remove('feed-on'); FD = null; home();
+}
+document.addEventListener('keydown', e => {
+  if (!FD || !feedEl() || feedEl().hidden) return;
+  if (e.key === 'Escape') return closeFeed();
+  if ((e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'PageDown') && FD.canNext && !(e.target && e.target.tagName === 'INPUT' && !FD.answered)) { e.preventDefault(); FD.next(); }
+});
+function dots() {
+  const d = document.getElementById('fDots'); if (!d || !FD) return;
+  const n = FD.mode === 'test' ? FD.test.qs.length : FD.mode === 'place' ? FD.total : MM.ROUND;
+  d.innerHTML = Array.from({ length: n }, (_, i) => '<i class="' + (i < FD.done.length ? (FD.done[i] ? 'ok' : 'no') : i === FD.done.length ? 'cur' : '') + '"></i>').join('');
+  const cb = document.getElementById('fCombo'); if (cb) cb.innerHTML = FD.combo >= 2 ? '🔥 ' + FD.combo + ' ' + en('f_combo') : '';
+  const xp = document.getElementById('fXp'); if (xp) xp.textContent = '⚡ ' + state.xp.toLocaleString();
+}
+function showCard(html, cls) {
+  const st = document.getElementById('fStage'); if (!st) return;
+  const old = st.querySelector('.f-card');
+  const card = document.createElement('div'); card.className = 'f-card ' + (cls || ''); card.innerHTML = html;
+  if (old) { old.classList.add('out'); setTimeout(() => old.remove(), 380); }
+  st.appendChild(card); dots();
+  return card;
+}
+function floatXp(n) { if (!n) return; const st = document.getElementById('fStage'); if (!st) return; const f = document.createElement('div'); f.className = 'xpfloat'; f.textContent = '+' + n + ' XP'; st.appendChild(f); setTimeout(() => f.remove(), 1200); }
+function burst() { const st = document.getElementById('fStage'); if (!st) return; const b = document.createElement('div'); b.className = 'burst'; b.innerHTML = Array.from({ length: 14 }, (_, i) => '<i style="--a:' + (i * 360 / 14) + 'deg;--c:' + ['#f5821f', '#2ea043', '#7c5cff', '#00a3a3', '#e0457b'][i % 5] + '"></i>').join(''); st.appendChild(b); setTimeout(() => b.remove(), 900); }
 
-function fracBox(id, small) { return '<span class="fracin' + (small ? ' mx-sm' : '') + '"><input class="mx-num" id="' + id + 'n" inputmode="numeric" autocomplete="off" aria-label="numerator"' + (small ? '' : ' placeholder="' + T.en.numerator + '"') + '><hr><input class="mx-num" id="' + id + 'd" inputmode="numeric" autocomplete="off" aria-label="denominator"' + (small ? ' placeholder="1"' : ' placeholder="' + T.en.denominator + '"') + '></span>'; }
+// ---- answer inputs (shared by feed, test and placement) ----
+function fracBox(id, small) { return '<span class="fracin' + (small ? ' mx-sm' : '') + '"><input class="mx-num" id="' + id + 'n" inputmode="numeric" autocomplete="off" aria-label="numerator"' + (small ? '' : ' placeholder="top"') + '><hr><input class="mx-num" id="' + id + 'd" inputmode="numeric" autocomplete="off" aria-label="denominator"' + (small ? ' placeholder="1"' : ' placeholder="bottom"') + '></span>'; }
+function qType(q, skill) { const t_ = q.type || skill.type; return t_ === 'auto' ? 'int' : t_; }
 function inputHtml(q, skill) {
-  const type = q.type || skill.type;
-  if (type === 'int') return '<input class="mx-num" id="a1" inputmode="decimal" autocomplete="off" aria-label="answer">';
+  const type = qType(q, skill);
+  if (type === 'int' || type === 'dec') return '<input class="mx-num" id="a1" inputmode="' + (type === 'dec' ? 'decimal' : 'decimal') + '" autocomplete="off" aria-label="answer">';
   if (type === 'frac') return fracBox('a', false);
-  return '<span class="formrow">' + q.form.map((p, i) => {
+  return '<span class="formrow">' + q.form.map(p => {
     if (p.tex) return '<span class="ftex">' + tx(p.tex) + '</span>';
     if (p.sel) return '<select class="sel fsel" id="fs_' + p.sel + '" aria-label="sign"><option value="">?</option>' + p.opts.map(o => '<option value="' + o + '">' + { lt: '<', gt: '>', le: '≤', ge: '≥' }[o] + '</option>').join('') + '</select>';
     if (p.frac) return fracBox('ff_' + p.f, true);
@@ -86,177 +251,232 @@ function inputHtml(q, skill) {
   }).join('') + '</span>';
 }
 function readInput(q, skill) {
-  const type = q.type || skill.type, v = id => (document.getElementById(id) || {}).value || '';
-  if (type === 'int') return { v: v('a1') };
+  const type = qType(q, skill), v = id => (document.getElementById(id) || {}).value || '';
+  if (type === 'int' || type === 'dec') return { v: v('a1') };
   if (type === 'frac') return { n: v('an'), d: v('ad') };
-  const out = {};
-  q.form.forEach(p => { if (p.sel) out[p.sel] = v('fs_' + p.sel); else if (p.frac) out[p.f] = { n: v('ff_' + p.f + 'n'), d: v('ff_' + p.f + 'd') }; else if (p.f) out[p.f] = v('ff_' + p.f); });
+  const out = {}; q.form.forEach(p => { if (p.sel) out[p.sel] = v('fs_' + p.sel); else if (p.frac) out[p.f] = { n: v('ff_' + p.f + 'n'), d: v('ff_' + p.f + 'd') }; else if (p.f) out[p.f] = v('ff_' + p.f); });
   return out;
 }
-function promptHtml(q) { return '<div class="qprompt">' + t(q.prompt) + '</div>' + (q.sub ? '<div class="qprompt" style="margin-top:10px">' + t(q.sub.k, q.sub) + '</div>' : ''); }
-
-function stepHtml(s) { return '<div class="step">' + t(s.k, s.n) + '<div class="mx-m">' + tx(s.m, true) + '</div></div>'; }
-
-function drawPractice() {
-  header();
-  const { skill, q } = cur; const p = prog(skill.id); const z = zoneFor(p.score);
-  const acc = p.answered ? Math.round(100 * p.correct / p.answered) + '%' : '–';
-  let input = inputHtml(q, skill);
-  let h = '<div class="practice"><div class="panel">' +
-    '<button class="backbtn" id="back">← ' + T.en.back + '</button>' +
-    '<div class="mx-small">' + t(skill.titleKey) + '</div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0 18px">' +
-    promptHtml(q) +
-    (q.tri ? '<div style="margin-top:14px">' + triSvg(q.tri) + '</div>' : '') +
-    '<div class="qmath">' + tx(q.tex, true) + '</div>' +
-    '<div class="ansrow">' + input + '<button class="btn primary" id="submit">' + T.en.submit + '</button><button class="btn ghost" id="hint">💡 ' + T.en.hint + '</button></div>' +
-    '<div class="hintbox mx-steps" id="hints"></div>' +
-    '<div class="fb" id="fb"></div></div>' +
-    '<div class="side"><div class="panel"><div class="mx-small">' + t('score') + '</div><div class="mx-big" id="sc">' + p.score + '</div>' +
-    '<div class="bar" style="margin-top:12px"><i style="width:' + p.score + '%;background:' + barColor(p.score) + '"></i></div>' +
-    '<span class="zone" style="background:' + zoneColor(z) + '">' + T.en[z] + '</span>' +
-    '<div style="margin-top:16px"><div class="mx-stat"><span>' + T.en.answered + '</span><b>' + p.answered + '</b></div><div class="mx-stat"><span>' + T.en.accuracy + '</span><b>' + acc + '</b></div><div class="mx-stat"><span>' + T.en.time + '</span><b id="st-time">' + fmtTime(p.seconds) + '</b></div></div>' +
-    '<div class="mx-small" style="margin-top:10px">80 = proficient · 100 = mastered</div></div></div></div>';
-  app.innerHTML = h;
-  document.getElementById('back').onclick = home;
-  document.getElementById('submit').onclick = submit;
-  document.getElementById('hint').onclick = showHint;
-  app.querySelectorAll('input.mx-num, select.fsel').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); }));
-  if (q.steps.length < 2) document.getElementById('hint').disabled = true;
-  const first = app.querySelector('input.mx-num, select.fsel'); if (first) first.focus();
-  for (let i = 0; i < cur.hints; i++) document.getElementById('hints').insertAdjacentHTML('beforeend', stepHtml(q.steps[i]));
+function check(q, skill, input) { const sk_ = Object.assign({}, skill, { type: qType(q, skill) }); return checkMap(q, sk_, input); }
+function triSvg(tri) {
+  const lab_ = (x, y, anchor, name, v) => '<text x="' + x + '" y="' + y + '" text-anchor="' + anchor + '" font-size="18" font-weight="700" fill="currentColor">' + name + ' = <tspan fill="' + (v === '?' ? 'var(--gold)' : 'var(--accent)') + '">' + v + '</tspan></text>';
+  return '<svg class="qsvg" viewBox="0 0 300 175" width="300" height="175" aria-hidden="true"><polygon points="90,140 280,140 90,30" fill="var(--accent-soft)" stroke="currentColor" stroke-width="3"/><rect x="90" y="122" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/>' + lab_(80, 92, 'end', 'a', tri.a) + lab_(185, 166, 'middle', 'b', tri.b) + lab_(195, 74, 'start', 'c', tri.c) + '</svg>';
 }
-
-function showHint() {
-  if (cur.done || cur.hints >= cur.q.steps.length - 1) { document.getElementById('hint').disabled = true; return; }
-  document.getElementById('hints').insertAdjacentHTML('beforeend', stepHtml(cur.q.steps[cur.hints]));
-  cur.hints++;
-  const fb = document.getElementById('fb'); fb.className = 'fb info'; fb.innerHTML = t('hint_used');
-  if (cur.hints >= cur.q.steps.length - 1) document.getElementById('hint').disabled = true;
+function qBody(q) {
+  return '<div class="qprompt">' + t(q.prompt) + '</div>' + (q.sub ? '<div class="qprompt qsub">' + t(q.sub.k, q.sub) + '</div>' : '') +
+    (q.html ? '<div class="qhtml">' + q.html + '</div>' : '') + (q.svg ? '<div class="qfig">' + q.svg + '</div>' : '') + (q.tri ? '<div class="qfig">' + triSvg(q.tri) + '</div>' : '') +
+    (q.tex ? '<div class="qmath">' + tx(q.tex, true) + '</div>' : '');
 }
+function stepHtml(s, i) { return '<div class="step" style="--d:' + (i || 0) * 0.12 + 's">' + t(s.k, s.n) + '<div class="mx-m">' + tx(s.m, true) + '</div></div>'; }
 
-function submit() {
-  if (cur.done) return;
-  const { skill, q } = cur; const p = prog(skill.id);
-  const r = checkAny(q, skill, readInput(q, skill));
-  const fb = document.getElementById('fb');
-  if (r === 'invalid') { fb.className = 'fb info'; fb.innerHTML = t('invalid'); return; }
-  if (r === 'simplify') { fb.className = 'fb info'; fb.innerHTML = t('simplify'); return; }
-  cur.done = true;
-  const before = p.score;
-  p.answered++; if (r === 'correct') p.correct++;
-  p.score = updateScore(p.score, r === 'correct', cur.hints > 0);
+// ---- start a round ----
+function startFeed(area, skillId) {
+  const s = state; touchSession(s);
+  if (skillId && !skillById(skillId)) skillId = null;
+  FD = { mode: skillId ? 'skill' : 'feed', i: 0, done: [], items: [], combo: 0, rapid: 0, rapidRun: 0, xp: 0, hints: 0, sec: 0, t0: Date.now(), levelUps: [], canNext: false, saved: false,
+    round: skillId ? null : planRound(s, area), skillId };
+  if (FD.mode === 'feed' && !FD.round.slots.length) return home();
+  openFeed(); nextFeedCard();
+}
+function nextFeedCard() {
+  if (!FD) return;
+  FD.canNext = false; FD.answered = false;
+  if (FD.done.length >= MM.ROUND) return roundDone();
+  if (FD.rapidRun >= 3) return slowCard();
+  let c;
+  if (FD.mode === 'skill') { const sk_ = skillById(FD.skillId); c = { skill: sk_, review: false, lesson: sk(state, sk_.id).n === 0 && !FD.lessoned }; }
+  else c = nextCard(state, FD.round, FD.done.length);
+  if (!c) return roundDone();
+  if (c.lesson && !FD['ls_' + c.skill.id]) { FD['ls_' + c.skill.id] = 1; FD.lessoned = 1; return lessonCard(c); }
+  questionCard(c);
+}
+function lessonCard(c) {
+  const ex = c.skill.gen(1), title = en(c.skill.titleKey);
+  const card = showCard('<div class="f-tag">✨ ' + t('f_new') + ' · ' + t('f_learn') + '</div><h2 class="f-title">' + t(c.skill.titleKey) + '</h2>' + qBody(ex) +
+    '<div class="f-ans"><span class="mx-small">' + t('f_answer') + ':</span> ' + tx(ex.ansTex) + '</div><div class="mx-steps lesson-steps" id="lsteps"></div>' +
+    '<div class="f-acts"><button class="btn ghost" id="lsListen">🔊 ' + t('f_listen') + '</button><button class="btn primary" id="lsGo">' + t('f_try') + ' →</button></div>', 'lesson');
+  let i = 0;
+  const reveal = () => { if (!FD || i >= ex.steps.length) return; document.getElementById('lsteps').insertAdjacentHTML('beforeend', stepHtml(ex.steps[i])); i++; if (i < ex.steps.length) FD.lt = setTimeout(reveal, 1700); };
+  FD.lt = setTimeout(reveal, 600);
+  const narrate = () => say(title + '. ' + plainText(ex.prompt) + ' ' + ex.steps.map(s => plainText(s.k).replace(/\{n\}/g, s.n === undefined ? '' : s.n)).join(' '));
+  narrate();
+  card.querySelector('#lsListen').onclick = () => { state.voice = true; save(); narrate(); };
+  card.querySelector('#lsGo').onclick = () => { clearTimeout(FD.lt); hush(); questionCard(c); };
+  FD.canNext = true; FD.next = () => { clearTimeout(FD.lt); hush(); questionCard(c); };
+}
+function questionCard(c) {
+  const skill = c.skill, k = sk(state, skill.id), q = skill.gen(FD.mode === 'skill' ? diffFor(k, false) : diffFor(k, c.review));
+  FD.cur = { c, q, hints: 0, t0: Date.now(), done: false };
+  const tag = c.review ? '🔁 ' + t('f_comeback') : '<span style="color:' + (areaOf(skill.areaK) || { color: 'var(--accent)' }).color + '">●</span> ' + (skill.map ? areaOf(skill.areaK).short + ' · L' + (skill.band + 1) : 'HMH ' + (skill.lesson || ''));
+  const card = showCard('<div class="f-tag">' + tag + ' · ' + en(skill.titleKey) + '</div>' + qBody(q) +
+    '<div class="ansrow">' + inputHtml(q, skill) + '<button class="btn primary" id="fSub">' + t('f_check') + '</button></div>' +
+    '<div class="f-acts small"><button class="btn ghost" id="fHint">💡 ' + t('f_hint') + '</button><button class="btn ghost" id="fIdk">' + t('f_skip') + '</button></div>' +
+    '<div class="hintbox mx-steps" id="fHints"></div><div class="fb" id="ffb"></div>');
+  FD.cur.card = card;
+  card.querySelector('#fSub').onclick = () => submitAnswer(false);
+  card.querySelector('#fIdk').onclick = () => submitAnswer(true);
+  card.querySelector('#fHint').onclick = () => {
+    const cur = FD.cur; if (cur.done || cur.hints >= cur.q.steps.length - 1) return;
+    document.getElementById('fHints').insertAdjacentHTML('beforeend', stepHtml(cur.q.steps[cur.hints])); cur.hints++; FD.hints++;
+    if (cur.hints >= cur.q.steps.length - 1) card.querySelector('#fHint').disabled = true;
+  };
+  if (q.steps.length < 2) card.querySelector('#fHint').disabled = true;
+  card.querySelectorAll('input.mx-num, select.fsel').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter' && !FD.answered) { e.preventDefault(); submitAnswer(false); } }));
+  setTimeout(() => { const f = card.querySelector('input.mx-num, select.fsel'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); }, 60);
+}
+function submitAnswer(skipped) {
+  const cur = FD.cur; if (!cur || cur.done) return;
+  const { c, q } = cur, skill = c.skill;
+  let r = 'wrong';
+  if (!skipped) {
+    r = check(q, skill, readInput(q, skill));
+    if (r === 'invalid') return showMsg('ffb', t('invalid'), 'info');
+    if (r === 'simplify') return showMsg('ffb', t('simplify'), 'info');
+  }
+  cur.done = true; FD.answered = true;
+  const sec = Math.round((Date.now() - cur.t0) / 1000), ok = r === 'correct';
+  const res = recordAnswer(state, skill, q, { correct: ok, hint: cur.hints > 0, sec, review: c.review, skipped });
+  FD.items.push([skill.id, diffFor(sk(state, skill.id), c.review), ok ? 1 : 0, cur.hints ? 1 : 0, Math.min(900, sec), c.review ? 1 : 0]);
+  FD.done.push(ok); FD.sec += sec; FD.xp += res.xp;
+  if (res.rapid) { FD.rapid++; FD.rapidRun++; } else FD.rapidRun = 0;
+  if (res.after !== res.before && (res.after === 'prof' || res.after === 'mast')) FD.levelUps.push({ id: skill.id, lv: res.after });
+  if (FD.round) FD.round.lastId = skill.id;
   save();
-  document.getElementById('submit').disabled = true; document.getElementById('hint').disabled = true;
-  const sc = document.getElementById('sc'); sc.textContent = p.score;
-  if (r === 'correct') {
-    fb.className = 'fb mx-ok'; fb.innerHTML = '<b>' + t('correct') + '</b> <span class="mx-small">(' + before + ' → ' + p.score + ')</span>';
-    if (p.score >= 100 && before < 100) return celebrate();
-    setTimeout(newQ, 1300);
+  const card = cur.card;
+  card.querySelectorAll('button#fSub,button#fHint,button#fIdk').forEach(b => b.disabled = true);
+  if (ok) {
+    FD.combo++; beep(FD.combo >= 3 ? 'combo' : 'ok'); burst(); floatXp(res.xp); card.classList.add('good');
+    showMsg('ffb', '<b>' + t('f_correct') + '</b>' + (res.after !== res.before && res.after === 'prof' ? ' <span class="lvl" style="background:#2ea043">' + en('f_prof') + '!</span>' : ''), 'ok');
+    FD.canNext = true; FD.next = nextFeedCard;
+    FD.autoT = setTimeout(() => { if (FD && FD.cur === cur) nextFeedCard(); }, 1100);
   } else {
-    fb.className = 'fb bad';
-    fb.innerHTML = '<b>' + t('wrong') + '</b><div style="margin-top:10px">' + T.en.correct_ans + ': ' + tx(q.ansTex) + '</div>' +
-      '<div class="mx-steps"><div style="margin-top:12px;font-weight:700">' + t('worked') + '</div>' + q.steps.map(stepHtml).join('') + '</div>' +
-      '<button class="btn primary" style="margin-top:16px" id="nextq">' + T.en.gotit + '</button>';
-    document.getElementById('nextq').onclick = newQ;
+    FD.combo = 0; beep('bad'); card.classList.add('shake');
+    showMsg('ffb', '<b>' + (skipped ? 'Here is how it works.' : t('f_wrong')) + '</b>' + (res.rapid ? '<div class="mx-small">' + t('f_slow') + '</div>' : '') +
+      '<div style="margin-top:8px">' + t('f_answer') + ': ' + tx(q.ansTex) + '</div><div class="mx-steps">' + q.steps.map(stepHtml).join('') + '</div>' +
+      '<button class="btn primary" style="margin-top:14px" id="fNext">' + t('f_next') + ' ↑</button><div class="mx-small swipehint">' + en('f_swipe') + '</div>', 'bad');
+    document.getElementById('fNext').onclick = nextFeedCard;
+    FD.canNext = true; FD.next = nextFeedCard;
+    setTimeout(() => { const b = document.getElementById('fNext'); if (b) b.focus(); }, 50);
   }
+  dots();
+}
+function slowCard() {
+  FD.rapidRun = 0;
+  showCard('<div class="slow"><div class="big-emoji">🐢</div><h2>Slow down</h2><div>' + t('f_slow') + '</div><button class="btn primary big" id="slowGo">I will read carefully →</button></div>');
+  document.getElementById('slowGo').onclick = nextFeedCard; FD.canNext = true; FD.next = nextFeedCard;
+}
+function saveRound() {
+  if (!FD || FD.saved) return; FD.saved = true;
+  const n = FD.done.length; if (!n) return;
+  const c = FD.done.filter(Boolean).length;
+  finishRound(state, { date: today_(), at: new Date().toISOString(), mode: FD.mode, area: FD.round ? FD.round.A : (skillById(FD.skillId) || {}).areaK || '', n, c, h: FD.hints, sec: FD.sec, xp: FD.xp, rapid: FD.rapid, items: FD.items });
+  save(); syncNow();
+}
+function roundDone() {
+  clearTimeout(FD.autoT); saveRound();
+  const n = FD.done.length, c = FD.done.filter(Boolean).length, ready = AREAS.filter(A => testReady(state, A.k));
+  beep(c >= 8 ? 'level' : 'ok');
+  showCard('<div class="done"><div class="f-tag">' + t('f_done_t') + '</div><div class="done-ring">' + ring(Math.round(100 * c / Math.max(1, n)), c / Math.max(1, n) >= 0.75 ? '#2ea043' : '#f5a623', c + '/' + n) + '</div>' +
+    '<div class="done-stats"><div><b>+' + FD.xp + '</b>XP</div><div><b>' + Math.max(1, Math.round(FD.sec / 60)) + '</b>min</div><div><b>' + weekStreak(state) + '</b>week streak</div></div>' +
+    (FD.levelUps.length ? '<div class="ups">' + FD.levelUps.map(u => '<span class="lvl" style="background:' + LV[u.lv][1] + '">' + LV[u.lv][0] + ': ' + en(skillById(u.id).titleKey) + '</span>').join('') + '</div>' : '') +
+    (ready.length ? '<button class="lvlready" id="dTest" data-a="' + ready[0].k + '"><span>🏁</span><span><b>' + en('f_lvl_ready') + ': ' + ready[0].short + '</b><small>' + en('f_lvl_go') + '</small></span><i>→</i></button>' : '') +
+    '<div class="f-acts"><button class="btn ghost" id="dFin">' + t('f_finish') + '</button><button class="btn primary" id="dKeep">' + t('f_keep') + ' →</button></div>' +
+    '<div class="mx-small">' + syncBadge() + '</div></div>');
+  document.getElementById('dFin').onclick = closeFeed;
+  document.getElementById('dKeep').onclick = () => { const mode = FD.mode, id = FD.skillId; FD = null; startFeed(null, mode === 'skill' ? id : null); };
+  const dt = document.getElementById('dTest'); if (dt) dt.onclick = () => { const a = dt.dataset.a; FD = null; startTest(a); };
+  FD.canNext = false;
 }
 
-function celebrate() {
-  const c = document.getElementById('celebrate');
-  document.getElementById('celeTitle').innerHTML = t('mastered');
-  const b = document.getElementById('celeBtn'); b.textContent = T.en.keep;
-  c.style.display = 'flex';
-  b.onclick = () => { c.style.display = 'none'; newQ(); };
+// ---------- level test ----------
+function startTest(area) {
+  if (!testReady(state, area)) return home();
+  const T_ = buildTest(state, area);
+  FD = { mode: 'test', test: T_, done: [], items: [], combo: 0, sec: 0, xp: 0, hints: 0, rapid: 0, canNext: false, saved: false };
+  openFeed();
+  const A = areaOf(area);
+  showCard('<div class="slow"><div class="big-emoji">🏁</div><h2>' + t('f_test_t') + ': ' + A.short + ' · Level ' + (T_.band + 1) + '</h2><div class="mx-small">RIT ' + BANDS[T_.band].label + '</div><div style="margin-top:10px">' + t('f_test_i') + '</div><button class="btn primary big" id="tGo">Start →</button></div>');
+  document.getElementById('tGo').onclick = testQ;
+}
+function testQ() {
+  const T_ = FD.test; if (T_.i >= T_.qs.length) return testDone();
+  const { skill, q } = T_.qs[T_.i]; FD.cur = { skill, q, t0: Date.now() };
+  const card = showCard('<div class="f-tag">' + t('f_test_t') + ' · ' + (T_.i + 1) + ' / ' + T_.qs.length + '</div>' + qBody(q) + '<div class="ansrow">' + inputHtml(q, skill) + '<button class="btn primary" id="tSub">' + t('f_check') + '</button><button class="btn ghost" id="tIdk">' + t('f_skip') + '</button></div><div class="fb" id="ffb"></div>');
+  const go = idk => {
+    let r = 'wrong';
+    if (!idk) { r = check(q, skill, readInput(q, skill)); if (r === 'invalid') return showMsg('ffb', t('invalid'), 'info'); }
+    const ok = r === 'correct' || r === 'simplify', sec = Math.round((Date.now() - FD.cur.t0) / 1000);
+    const rr = T_.res[skill.id] || (T_.res[skill.id] = { r: 0, w: 0 }); ok ? rr.r++ : rr.w++; if (ok) T_.right++;
+    FD.done.push(ok); FD.sec += sec; FD.items.push([skill.id, 3, ok ? 1 : 0, 0, Math.min(900, sec), 0]);
+    beep('tap'); T_.i++; testQ();
+  };
+  card.querySelector('#tSub').onclick = () => go(false); card.querySelector('#tIdk').onclick = () => go(true);
+  card.querySelectorAll('input.mx-num, select.fsel').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(false); } }));
+  setTimeout(() => { const f = card.querySelector('input.mx-num, select.fsel'); if (f && !matchMedia('(pointer:coarse)').matches) f.focus(); }, 60);
+}
+function testDone() {
+  const T_ = FD.test, pass = finishTest(state, T_);
+  FD.saved = true;
+  finishRound(state, { date: today_(), at: new Date().toISOString(), mode: 'test', area: T_.area, n: T_.qs.length, c: T_.right, h: 0, sec: FD.sec, xp: pass ? 300 : 0, rapid: 0, items: FD.items, test: { area: T_.area, band: T_.band, score: T_.right, of: T_.qs.length, pass } });
+  save(); syncNow();
+  const weak = Object.keys(T_.res).filter(id => T_.res[id].w > 0);
+  if (pass) { beep('level'); burst(); setTimeout(burst, 300); }
+  showCard('<div class="slow"><div class="big-emoji">' + (pass ? '🏆' : '💪') + '</div><h2>' + T_.right + ' / ' + T_.qs.length + '</h2><div>' + t(pass ? 'f_lvl_pass' : 'f_lvl_fail') + '</div>' +
+    (!pass ? '<div class="chips" style="justify-content:center;margin-top:10px">' + weak.map(id => '<span class="chip" style="--cc:#d64541">' + en(skillById(id).titleKey) + '</span>').join('') + '</div>' : '<div class="mx-small" style="margin-top:6px">' + areaOf(T_.area).short + ': Level ' + (T_.band + 2) + (T_.band + 1 < BANDS.length ? ' · RIT ' + BANDS[T_.band + 1].label : ' · all levels passed') + '</div>') +
+    '<div class="f-acts"><button class="btn primary big" id="tFin">' + (pass ? 'Back to my feed →' : 'Practise these →') + '</button></div><div class="mx-small">' + syncBadge() + '</div></div>');
+  document.getElementById('tFin').onclick = () => { FD = null; if (pass) closeFeed(); else startFeed(T_.area); };
 }
 
-// ---------- Diagnostic ----------
-const DIAG_SETS = { '8': ['fractions', 'two-step', 'pythagoras'], '9': ['two-step', 'both-sides', 'g9-ineq', 'g9-intercepts', 'slope', 'g9-pointslope'], 'calc': ['fractions', 'both-sides', 'slope', 'power-rule'] };
-const LVL_COL = ['#d64541', '#f5a623', '#2ea043', '#00968a'];
-const skillById = id => SKILLS.find(s => s.id === id);
-function planList() {
-  const r = state.diag.results;
-  return Object.keys(r).filter(id => r[id] < 3).sort((a, b) => r[a] - r[b]);
+// ---------- warm-up placement (when there is no MAP score for an area) ----------
+function startPlacement(areas) {
+  FD = { mode: 'place', areas: areas.slice(), P: null, done: [], items: [], total: areas.length * 5, sec: 0, xp: 0, hints: 0, rapid: 0, canNext: false, saved: false };
+  openFeed();
+  showCard('<div class="slow"><div class="big-emoji">🧭</div><h2>Quick warm-up</h2><div>' + FD.total + ' questions. They get harder when you are right and easier when you are not. Press “' + en('f_skip') + '” if you have not learned it yet: that is fine.</div><button class="btn primary big" id="pGo">Start →</button></div>');
+  document.getElementById('pGo').onclick = placeNext;
 }
-function planCard() {
-  if (!state.diag) return '<div class="plan"><h2>' + t('diag_title') + '</h2><div>' + t('diag_intro') + '</div><div class="mx-choices"><button class="btn" id="diagStart">' + T.en.start + ' →</button></div></div>';
-  const list = planList();
-  let h = '<div class="plan"><h2>' + t('plan') + '</h2>';
-  if (!list.length) h += '<div>' + t('all_strong') + '</div>';
-  else {
-    h += '<div>' + t('plan_intro') + '</div><ol>';
-    list.forEach(id => { const p = prog(id); h += '<li>' + T.en[skillById(id).titleKey] + ' <span class="lvl" style="background:' + LVL_COL[state.diag.results[id]] + '">' + T.en['lvl' + state.diag.results[id]] + '</span> · ' + p.score + '/100 <button class="mx-go" data-id="' + id + '">' + T.en.start + '</button></li>'; });
-    h += '</ol>';
-  }
-  return h + '<button class="lnk" id="diagStart">' + T.en.retake + '</button></div>';
+function placeNext() {
+  if (!FD.P) { if (!FD.areas.length) return placeDone(); FD.P = buildPlacement(FD.areas.shift()); }
+  const { skill, q } = placementNext(FD.P); FD.cur = { skill, q, t0: Date.now() };
+  const A = areaOf(FD.P.area);
+  const card = showCard('<div class="f-tag"><span style="color:' + A.color + '">●</span> ' + t('diag_title') + ' · ' + A.short + '</div>' + qBody(q) + '<div class="ansrow">' + inputHtml(q, skill) + '<button class="btn primary" id="pSub">' + t('f_check') + '</button><button class="btn ghost" id="pIdk">' + t('f_skip') + '</button></div><div class="fb" id="ffb"></div>');
+  const go = idk => {
+    let r = 'wrong';
+    if (!idk) { r = check(q, skill, readInput(q, skill)); if (r === 'invalid') return showMsg('ffb', t('invalid'), 'info'); }
+    const ok = r === 'correct' || r === 'simplify', sec = Math.round((Date.now() - FD.cur.t0) / 1000);
+    FD.done.push(ok); FD.sec += sec; FD.items.push([skill.id, 2, ok ? 1 : 0, 0, Math.min(900, sec), 0]); beep('tap');
+    if (placementAnswer(state, FD.P, ok)) { finishRound(state, { date: today_(), at: new Date().toISOString(), mode: 'place', area: FD.P.area, n: FD.P.n, c: FD.items.slice(-FD.P.n).filter(x => x[2]).length, h: 0, sec: FD.sec, xp: 0, rapid: 0, items: FD.items.slice(-FD.P.n) }); FD.P = null; save(); }
+    placeNext();
+  };
+  card.querySelector('#pSub').onclick = () => go(false); card.querySelector('#pIdk').onclick = () => go(true);
+  card.querySelectorAll('input.mx-num, select.fsel').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(false); } }));
 }
-let dg = null;
-function diagIntro() {
-  curView = 'level';
-  stopTimer(); rerender = diagIntro; header();
-  app.innerHTML = '<div class="panel"><button class="backbtn" id="back">← ' + T.en.back + '</button><h2 style="margin-top:4px">' + t('diag_title') + '</h2><div>' + t('diag_intro') + '</div>' +
-    '<h3 style="margin-top:22px">' + t('choose') + '</h3><div class="mx-choices">' +
-    [['8', 'grade8'], ['9', 'grade9'], ['calc', 'gradecalc']].map(([g, k]) => '<button class="btn primary" data-g="' + g + '">' + T.en[k] + '</button>').join('') + '</div></div>';
-  document.getElementById('back').onclick = home;
-  app.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
-    const set = DIAG_SETS[b.dataset.g];
-    dg = { grade: b.dataset.g, set, i: 0, stage: 0, first: null, results: {}, n: 1, total: set.length * 2 };
-    diagNext();
+function placeDone() {
+  FD.saved = true; save(); syncNow(); beep('level');
+  showCard('<div class="slow"><div class="big-emoji">🚀</div><h2>You are all set</h2><div class="levels-list">' + AREAS.map(A => '<div><span style="color:' + A.color + '">●</span> ' + A.short + ': <b>Level ' + (areaBand(state, A.k) + 1) + '</b> · RIT ' + (BANDS[areaBand(state, A.k)] || BANDS[0]).label + '</div>').join('') + '</div><button class="btn primary big" id="pFeed">Start my feed →</button></div>');
+  document.getElementById('pFeed').onclick = () => { FD = null; startFeed(); };
+}
+
+// ---------- skill map (every skill by area and level) ----------
+function skillMap() {
+  curView = 'map'; header(); rerender = skillMap; hush();
+  let h = '<div class="panel"><h2 style="margin-top:0">Skill map</h2><div class="mx-small">Every skill in MAP Mastery, by MAP instructional area and RIT level. Tap a skill to practise it.</div><div class="legend">' + Object.values(LV).map(v => '<span><i style="background:' + v[1] + '"></i>' + v[0] + '</span>').join('') + '</div></div>';
+  h += '<div class="smap scroll"><table class="tbl smap-t"><thead><tr><th>Level</th>' + AREAS.map(A => '<th style="color:' + A.color + '">' + A.name + '</th>').join('') + '</tr></thead><tbody>';
+  BANDS.slice().reverse().forEach(B => {
+    h += '<tr><td><b>L' + (B.i + 1) + '</b><div class="mx-small">RIT ' + B.label + '<br>' + B.gl + '</div></td>' + AREAS.map(A => '<td>' + mapSkills(A.k, B.i).map(s => { const k = state.sk[s.id], lv = k ? levelOf(k) : 'none'; return '<button class="chip" data-id="' + s.id + '" style="--cc:' + LV[lv][1] + '">' + en(s.titleKey) + '<small>' + s.std + '</small></button>'; }).join('') + '</td>').join('') + '</tr>';
   });
-}
-function diagNext() {
-  const id = dg.set[dg.i]; const skill = skillById(id);
-  const diff = dg.stage === 0 ? 2 : (dg.first ? 3 : 1);
-  dg.q = skill.gen(diff); dg.skill = skill;
-  rerender = diagDraw; diagDraw();
-}
-function diagDraw() {
-  header();
-  const { skill, q } = dg;
-  const input = inputHtml(q, skill);
-  app.innerHTML = '<div class="panel"><div class="mx-small">' + T.en.diag_title + ' · ' + T.en.q_of.replace('{n}', dg.n) + ' / ' + dg.total + '</div>' +
-    '<div class="prog"><i style="width:' + Math.round(100 * (dg.n - 1) / dg.total) + '%"></i></div>' +
-    promptHtml(q) + (q.tri ? '<div style="margin-top:14px">' + triSvg(q.tri) + '</div>' : '') +
-    '<div class="qmath">' + tx(q.tex, true) + '</div>' +
-    '<div class="ansrow">' + input + '<button class="btn primary" id="submit">' + T.en.submit + '</button><button class="btn ghost" id="idk">' + T.en.dont_know + '</button></div><div class="fb" id="fb"></div></div>';
-  document.getElementById('submit').onclick = () => diagAnswer(false);
-  document.getElementById('idk').onclick = () => diagAnswer(true);
-  app.querySelectorAll('input.mx-num').forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') diagAnswer(false); }));
-  const f = app.querySelector('input.mx-num, select.fsel'); if (f) f.focus();
-}
-function diagAnswer(idk) {
-  const { skill, q } = dg;
-  let ok = false;
-  if (!idk) {
-    const r = checkAny(q, skill, readInput(q, skill));
-    if (r === 'invalid') { const fb = document.getElementById('fb'); fb.className = 'fb info'; fb.innerHTML = t('invalid'); return; }
-    ok = r === 'correct' || r === 'simplify';
-  }
-  if (dg.stage === 0) { dg.first = ok; dg.stage = 1; }
-  else {
-    dg.results[skill.id] = dg.first ? (ok ? 3 : 2) : (ok ? 1 : 0);
-    dg.stage = 0; dg.i++;
-  }
-  dg.n++;
-  if (dg.i >= dg.set.length) return diagResults();
-  diagNext();
-}
-function diagResults() {
-  state.diag = { grade: dg.grade, date: new Date().toLocaleDateString(), results: dg.results }; save();
-  rerender = diagResults; header();
-  let h = '<div class="panel"><h2 style="margin-top:0">' + t('results') + '</h2>';
-  dg.set.forEach(id => { const l = dg.results[id]; h += '<div class="rrow"><div>' + t(skillById(id).titleKey) + '</div><span class="lvl" style="background:' + LVL_COL[l] + '">' + T.en['lvl' + l] + '</span></div>'; });
-  h += '</div><div style="margin-top:18px">' + planCard() + '</div>';
+  h += '</tbody></table></div>';
   app.innerHTML = h;
-  app.querySelectorAll('.mx-go').forEach(b => b.onclick = () => practice(b.dataset.id));
-  document.getElementById('diagStart').onclick = diagIntro;
+  app.querySelectorAll('[data-id]').forEach(b => b.onclick = () => startFeed(null, b.dataset.id));
 }
 
+// ---------- navigation ----------
 document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault(); const g = a.dataset.go;
   if (g === 'teacher') { if (location.hash !== '#teacher') { try { location.hash = 'teacher'; return; } catch (err) {} } teacher(); }
-  else if (g === 'level') { try { history.replaceState(null, '', location.pathname); } catch (err) {} diagIntro(); }
-  else home();
+  else if (g === 'map') { try { history.replaceState(null, '', location.pathname); } catch (err) {} skillMap(); }
+  else { try { history.replaceState(null, '', location.pathname); } catch (err) {} home(); }
 }));
 window.addEventListener('hashchange', () => location.hash === '#teacher' ? teacher() : home());
+try { if (localStorage.getItem('mm-debug')) window.__mm = { cur: () => FD && FD.cur, state: () => state }; } catch (e) {}   // test hook (off unless the device sets mm-debug)
 const mxBoot = () => { if (location.hash === '#teacher') teacher(); else home(); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mxBoot); else mxBoot();
