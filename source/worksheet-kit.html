@@ -98,6 +98,36 @@ input.gm-missing{border-color:#C8102E!important;box-shadow:0 0 0 3px rgba(200,16
 @keyframes gmToast{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
 @media(max-width:600px){.gm-start ul{grid-template-columns:minmax(0,1fr)}.gm-map-h h2{font-size:24px}.gm-chip{min-height:32px;font-size:13px;padding:3px 10px}.gm-chip b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.gm-node.now .gm-dot,.gm-combo.hot,.gm-shake{animation:none}.gm-pop{animation-duration:.01s}.gm-stinger div{animation:none}}
+/* ---- "Recalculating" boost: a 7-second energy burst after 3 wrong answers in a row, then straight back to the question ---- */
+.rb{position:fixed;inset:0;z-index:200;background:#0B0A1E;color:#F4F2FF;overflow:hidden;font-family:Lexend,system-ui,sans-serif;animation:rbIn .25s ease-out}
+.rb canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rb-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:3;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.rb-gps{position:absolute;z-index:2;left:50%;top:calc(16px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(330px,calc(100vw - 90px));padding:10px 14px;border-radius:16px;background:rgba(14,13,34,.8);border:1px solid rgba(190,180,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:800 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em}
+.rb-st{display:flex;align-items:center;gap:8px;color:#FF4D5E}
+.rb-st i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor;flex:none}
+.rb-gps.calc .rb-st{color:#FFC56B}.rb-gps.calc .rb-st i{border-right-color:transparent;animation:gmRcSpin .7s linear infinite}
+.rb-gps.ok .rb-st{color:#3FF0D8}.rb-gps.ok .rb-st i{background:currentColor}
+.rb-bar{height:3px;border-radius:3px;margin-top:8px;background:rgba(255,255,255,.1);overflow:hidden}.rb-bar b{display:block;height:100%;width:100%;background:currentColor}
+.rb-gps .rb-row{display:flex;justify-content:space-between;gap:5px;margin-top:8px;font-size:10px;color:#8E89B3}.rb-row b{color:#3FF0D8}
+.rb-cap{position:absolute;z-index:2;left:0;right:0;top:24%;padding:0 18px;text-align:center;font:400 clamp(34px,10vw,76px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.7)}
+.rb-cap span{display:inline-block;opacity:0;transform:translateY(18px) scale(.9);transition:opacity .18s,transform .3s cubic-bezier(.3,1.6,.4,1)}
+.rb-cap span.on{opacity:1;transform:none}
+.rb-cap span.hl{color:#3FF0D8}.rb-cap span.bad{color:#FF4D5E}
+.rb-end{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:70px 18px calc(26px + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(180deg,rgba(11,10,30,0),rgba(11,10,30,.9) 38%);opacity:0;transform:translateY(30px);transition:opacity .35s,transform .45s cubic-bezier(.3,1.4,.4,1);pointer-events:none}
+.rb-end.on{opacity:1;transform:none;pointer-events:auto}
+.rb-chk{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 auto 14px;max-width:460px}
+.rb-chk span{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(190,180,255,.2);font-size:13px;font-weight:600;color:#DCD8F5}
+.rb-chk small{width:100%;font:800 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#8E89B3;margin-bottom:4px}
+.rb-go{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:min(420px,100%);min-height:60px;border:0;border-radius:999px;background:linear-gradient(135deg,#3FF0D8,#9B8CFF);color:#0B0A1E;font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.06em;cursor:pointer;box-shadow:0 0 0 0 rgba(63,240,216,.6);animation:rbPulse 1.4s ease-out infinite}
+.rb-flash{position:absolute;inset:0;z-index:1;background:radial-gradient(circle at 50% 60%,rgba(63,240,216,.55),transparent 60%);opacity:0;pointer-events:none}
+.rb-flash.on{animation:rbFlash .7s ease-out}
+.rb.shake{animation:rbShake .35s ease}
+@keyframes rbIn{from{opacity:0}}
+@keyframes rbPulse{70%{box-shadow:0 0 0 18px rgba(63,240,216,0)}100%{box-shadow:0 0 0 0 rgba(63,240,216,0)}}
+@keyframes rbFlash{0%{opacity:1}100%{opacity:0}}
+@keyframes rbShake{20%{transform:translate(-6px,2px)}40%{transform:translate(6px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(3px,0)}}
+@keyframes gmRcSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rb,.rb.shake,.rb-go,.rb-gps.calc .rb-st i{animation:none}.rb-cap span{transition:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="gm-sky" viewBox="0 0 1000 200" preserveAspectRatio="none"><path fill="#1a0b2e" d="M0 200V150h40v-30h30v30h25V95h35v55h20v-40h28v40h30V70h22v-25l6-20 6 20v25h22v80h40V120h30v30h26V40h12l8-38 8 38h12v110h30v-60h40v60h22v-35h30v35h40V80h28v70h30v-48h36v48h26V60h10l6-25 6 25h10v90h34v-30h30v30h40v-56h32v56h26v-40h30v40h40V200z"/></symbol>
@@ -142,6 +172,7 @@ input.gm-missing{border-color:#C8102E!important;box-shadow:0 0 0 3px rgba(200,16
     <div class="gm-qr-row"><button type="button" id="gm-need-ok">Save</button></div>
   </div>
 </div>
+<div class="rb" id="rb" hidden role="dialog" aria-modal="true" aria-label="Recalculating: a quick boost"><canvas id="rb-cv" aria-hidden="true"></canvas><div class="rb-flash" id="rb-fl"></div><button type="button" class="rb-x" id="rb-x" aria-label="Close and go back to the question">×</button><div class="rb-gps" id="rb-gps"><div class="rb-st"><i></i><span id="rb-t">OFF ROUTE</span></div><div class="rb-bar"><b id="rb-b"></b></div><div class="rb-row"><span>INSULTS <b>NONE</b></span><span>JUDGMENT <b>NONE</b></span><span>TRIP <b>ON</b></span></div></div><div class="rb-cap" id="rb-cap" aria-live="polite"></div><div class="rb-end" id="rb-end"><div class="rb-chk"><small>QUICK CHECK</small><span>− signs</span><span>Quick maths</span><span>Read the question again</span><span>Open the hint</span></div><button type="button" class="rb-go" id="rb-go">↻ RECALCULATE</button></div></div>
 <div class="gm-stinger" id="gm-stinger" hidden aria-live="polite"><div id="gm-stinger-in"></div></div>
 <script>
 {
@@ -234,6 +265,7 @@ function confetti(){if(REDUCED)return;const c=document.createElement("canvas");c
 
 /* ---- answers: watch each question's feedback box ---- */
 function onCorrect(q){
+  rbRun=0;
   const st=G.q[q.id]||(G.q[q.id]={tries:0});if(st.award)return;
   const before=rankOf(G.xp);
   G.combo=st.tries===0?G.combo+1:1;G.best=Math.max(G.best,G.combo);
@@ -257,7 +289,51 @@ function onCorrect(q){
   if(after>before)setTimeout(()=>{toast('RANK UP · <b>'+esc(RANKS[after])+'</b>');tone(SFX.rank);},1500);
   hudUpdate();mapUpdate();resultUpdate();checkWho();
 }
-function onWrong(q){const st=G.q[q.id]||(G.q[q.id]={tries:0});if(st.award)return;st.tries++;G.combo=0;save();
+/* ---- "Recalculating" boost: after 3 wrong answers in a row, a 7-second burst (your GPS doesn't yell, it recalculates), then back to the question ---- */
+let rbRun=0,rbLast=0,rbQ=null,rbRaf=0,rbT0=0,rbTimers=[];
+const RB_SETS=[
+  [["WRONG","AGAIN?"],["YOUR","GPS","DOESN'T","YELL."],["IT","JUST","RECALCULATES."],["SO","DO","YOU."]],
+  [["MISSED","THE","EXIT?"],["NO","INSULTS.","NO","JUDGMENT."],["JUST","A","NEW","ROUTE."],["KEEP","DRIVING."]],
+  [["3","WRONG","TURNS?"],["THE","TRIP","IS","STILL","ON."],["FIND","ANOTHER","WAY."],["YOU'VE","GOT","THIS."]],
+  [["TIRED?"],["DON'T","STARE","AT","THE","WRONG","EXIT."],["RECALCULATE."],["ONE","MORE","TRY."]]];
+const RB_HL=/^(RECALCULATES\.|RECALCULATE\.|ROUTE\.|WAY\.|YOU\.|THIS\.|DRIVING\.|TRY\.|ON\.)$/,RB_BAD=/^(WRONG|AGAIN\?|EXIT\?|YELL\.|TIRED\?|INSULTS\.|JUDGMENT\.)$/;
+function rbCap(words){const c=$("rb-cap");c.innerHTML=words.map(w=>'<span class="'+(RB_HL.test(w)?"hl":RB_BAD.test(w)?"bad":"")+'">'+esc(w)+'</span>').join(" ");
+  c.querySelectorAll("span").forEach((sp,i)=>rbTimers.push(setTimeout(()=>sp.classList.add("on"),REDUCED?0:i*140)));}
+function rbGps(k,txt){$("rb-gps").className="rb-gps"+(k?" "+k:"");$("rb-t").textContent=txt;}
+function rbDraw(now){const cv=$("rb-cv"),x=cv.getContext("2d"),D=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==Math.round(W*D)){cv.width=W*D;cv.height=H*D;}x.setTransform(D,0,0,D,0,0);
+  const t=now-rbT0,ph=t<2200?0:t<4600?1:2,hz=H*.5,vx=W/2,X=(l,z)=>vx+l*W*.95*z,Y=z=>hz+(H-hz)*z;
+  let g=x.createLinearGradient(0,0,0,hz);g.addColorStop(0,"#0B0A1E");g.addColorStop(.7,"#2A2050");g.addColorStop(1,"#5B3F6E");x.fillStyle=g;x.fillRect(0,0,W,hz);
+  for(let i=0;i<60;i++){x.fillStyle="rgba(255,255,255,"+(.3+.3*Math.sin(now/700+i))+")";x.fillRect((i*137.5)%W,(i*71.3)%(hz*.9),1.5,1.5);}
+  x.fillStyle="#1A1433";x.beginPath();x.moveTo(0,hz);for(let i=0;i<=12;i++){const px=W*i/12;x.lineTo(px,hz-14-16*Math.abs(Math.sin(px*.013+1)));}x.lineTo(W,hz);x.fill();
+  g=x.createLinearGradient(0,hz,0,H);g.addColorStop(0,"#1C1834");g.addColorStop(1,"#0A0918");x.fillStyle=g;x.fillRect(0,hz,W,H-hz);
+  x.fillStyle="#141228";x.beginPath();x.moveTo(X(-.02,0),hz);x.lineTo(X(.02,0),hz);x.lineTo(X(1.1,1),H);x.lineTo(X(-1.1,1),H);x.fill();
+  x.strokeStyle="rgba(230,225,255,.5)";x.lineWidth=2;[-1,1].forEach(s=>{x.beginPath();x.moveTo(X(s*.02,0),hz);x.lineTo(X(s*1.05,1),H);x.stroke();});
+  const sp=REDUCED?0:(now/(ph===2?380:ph===1?1100:1700))%1;x.fillStyle="rgba(255,255,255,.75)";
+  for(let i=0;i<10;i++){let z0=((i/10)+sp)%1;z0*=z0;const z1=Math.min(1,z0+.04+z0*.07);[-.36,.36].forEach(l=>{x.beginPath();x.moveTo(X(l,z0)-3*z0,Y(z0));x.lineTo(X(l,z0)+3*z0,Y(z0));x.lineTo(X(l,z1)+4*z1,Y(z1));x.lineTo(X(l,z1)-4*z1,Y(z1));x.fill();});}
+  for(let i=0;i<6;i++){let z=((i/6)+sp*.6)%1;z*=z;const r=z*70+2;[-1.3,1.3].forEach(l=>{const lx=X(l,z)-l*r*.25,ly=Y(z)-r*1.6,gl=x.createRadialGradient(lx,ly,0,lx,ly,r*.8);gl.addColorStop(0,"rgba(255,200,130,.9)");gl.addColorStop(1,"rgba(255,200,130,0)");x.fillStyle=gl;x.beginPath();x.arc(lx,ly,r*.8,0,7);x.fill();});}
+  if(ph===2&&!REDUCED){x.strokeStyle="rgba(63,240,216,.35)";x.lineWidth=2;for(let i=0;i<14;i++){const a=i/14*Math.PI*2+now/900,r0=((now/4+i*53)%(W*.6));x.beginPath();x.moveTo(vx+Math.cos(a)*r0,hz+Math.sin(a)*r0*.6);x.lineTo(vx+Math.cos(a)*(r0+40),hz+Math.sin(a)*(r0+40)*.6);x.stroke();}}
+  const k=ph===0?1:ph===1?1-Math.min(1,(t-2200)/2400):0,col=ph===0?"255,77,94":ph===1?"255,197,107":"63,240,216";
+  const cw=Math.min(W*.44,220),ch=cw*.42,cy=H-ch-H*.05;
+  x.lineCap="round";[[22,.12],[10,.3],[4,1]].forEach(([lw,a])=>{x.strokeStyle="rgba("+col+","+a+")";x.lineWidth=lw;x.beginPath();x.moveTo(vx,cy+ch*.2);x.quadraticCurveTo(vx+W*.05*k,hz+(H-hz)*.5,X(0,0)+W*.62*k,hz+(H-hz)*(.06+.24*k));x.stroke();});
+  const cx0=vx-cw/2;x.fillStyle="#2B2845";x.beginPath();x.moveTo(cx0+cw*.18,cy);x.lineTo(cx0+cw*.82,cy);x.lineTo(cx0+cw*.92,cy+ch*.4);x.lineTo(cx0+cw*.08,cy+ch*.4);x.fill();
+  x.fillStyle="#3A3660";x.fillRect(cx0,cy+ch*.42,cw,ch*.5);
+  [cx0+cw*.05,cx0+cw*.73].forEach(lx=>{x.fillStyle="#FF3048";x.fillRect(lx,cy+ch*.5,cw*.22,ch*.12);const gl=x.createRadialGradient(lx+cw*.11,cy+ch*.56,0,lx+cw*.11,cy+ch*.56,cw*.3);gl.addColorStop(0,"rgba(255,48,72,.5)");gl.addColorStop(1,"rgba(255,48,72,0)");x.fillStyle=gl;x.fillRect(lx-cw*.2,cy+ch*.15,cw*.62,ch*1.2);});
+  $("rb-b").style.width=(ph===1?Math.min(100,(t-2200)/24):100)+"%";
+  if(!REDUCED&&!$("rb").hidden)rbRaf=requestAnimationFrame(rbDraw);}
+function rbOpen(){const set=RB_SETS[Math.floor(Math.random()*RB_SETS.length)],el=$("rb");rbTimers.forEach(clearTimeout);rbTimers=[];
+  el.hidden=false;$("rb-end").classList.remove("on");rbGps("","OFF ROUTE");rbCap(set[0]);rbT0=performance.now();
+  if(REDUCED){rbGps("ok","NEW ROUTE FOUND ✓");$("rb-cap").innerHTML="";rbCap(set[2].concat(set[3]));rbDraw(rbT0+6000);$("rb-end").classList.add("on");$("rb-go").focus();return;}
+  rbRaf=requestAnimationFrame(rbDraw);
+  rbTimers.push(setTimeout(()=>rbCap(set[1]),1100));
+  rbTimers.push(setTimeout(()=>{rbGps("calc","RECALCULATING…");rbCap(set[2]);},2200));
+  rbTimers.push(setTimeout(()=>{rbGps("ok","NEW ROUTE FOUND ✓");rbCap(set[3]);tone(SFX.combo);$("rb-fl").classList.remove("on");void $("rb-fl").offsetWidth;$("rb-fl").classList.add("on");el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");},4600));
+  rbTimers.push(setTimeout(()=>{$("rb-end").classList.add("on");$("rb-go").focus();},5600));}
+function rbClose(){const el=$("rb");if(el.hidden)return;el.hidden=true;cancelAnimationFrame(rbRaf);rbTimers.forEach(clearTimeout);rbTimers=[];
+  if(rbQ){rbQ.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"center"});const inp=rbQ.querySelector("input:not([type=hidden]),textarea,select");if(inp)setTimeout(()=>{try{inp.focus({preventScroll:true});}catch(e){}},450);}}
+$("rb-go").addEventListener("click",rbClose);$("rb-x").addEventListener("click",rbClose);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")rbClose();});
+function onWrong(q){const st=G.q[q.id]||(G.q[q.id]={tries:0});if(st.award)return;st.tries++;G.combo=0;save();rbQ=q;if(++rbRun>=3&&Date.now()-rbLast>90000){rbRun=0;rbLast=Date.now();setTimeout(rbOpen,700);}
   q.classList.remove("gm-shake");void q.offsetWidth;q.classList.add("gm-shake");tone(SFX.no);hudUpdate();}
 qs.forEach(q=>{const fb=q.querySelector(".fb");if(!fb)return;
   new MutationObserver(()=>{if(isDone(q))onCorrect(q);else if(fb.classList.contains("no")&&/^Not yet/.test(fb.textContent))onWrong(q);})
