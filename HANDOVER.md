@@ -244,6 +244,8 @@ You need Python 3 (free) on any computer.
 
 **University and scholarship data:** it is the `const UNIS=[...]` list in `source/emir.html`. It was checked in November 2026 and **should be reviewed every year** (for example each September), because score ranges, testing policies, scholarships and deadlines change.
 
+**Video solutions:** the step-by-step solution shows a "Watch … in Desmos" button on questions that match a video on the Aamir Maths YouTube channel. The video plays inside Omega with YouTube's player. The list is `SOLVID` in `source/emir.html`: `id` is the YouTube video id, `from` is when the video goes public (the button stays hidden until then), `ids` are the exact questions solved in the video and `re` matches other questions with the same method. Add a line there for each new video, then rebuild.
+
 **Night theme:** a starry night sky drawn with CSS only (no video), in `source/emir.html` (`.nightbg`).
 
 ## 5. Moving it to the school (options)

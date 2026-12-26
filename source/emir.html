@@ -453,6 +453,18 @@ button.tile:hover{transform:translateY(-2px)}
 @media (prefers-reduced-motion:no-preference){.vplayer iframe{animation:vin .35s ease}@keyframes vin{from{opacity:0}}}
 @media (max-width:480px){.vplay{width:62px;height:62px;margin:-31px 0 0 -31px}.vmeta b{font-size:1rem}}
 
+/* video solutions */
+.solvid{margin-top:14px}
+.solvid-b{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.solvid-b:hover{border-color:var(--accent)}
+.solvid-b:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.solvid-b b{display:block;font-size:.95rem}
+.solvid-b i{display:block;font-style:normal;font-size:.82rem;color:var(--muted)}
+.solvid-p{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#c4161c}
+.solvid-p svg{width:18px;height:18px;margin-left:2px;fill:#fff}
+.solvid-v{position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto;border-radius:16px;overflow:hidden;background:#000}
+.solvid-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
 /* Desmos practice */
 .dxhero{text-decoration:none;color:var(--ink);gap:12px;background:radial-gradient(120% 140% at 0% 0%,rgba(46,184,92,.20),transparent 55%),radial-gradient(90% 120% at 100% 100%,rgba(43,120,227,.18),transparent 55%),var(--surface)}
 .dxhero-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
@@ -2820,6 +2832,32 @@ function checkSpr(q,v){const x=parseNum(v);if(isNaN(x))return false;return (Arra
 function letterOf(q,ci,order){const k=order?order.indexOf(ci):-1;return k>=0?"("+"ABCD"[k]+") ":"";}
 function correctText(q,order){return q.type==="mc"?letterOf(q,q.answer,order)+q.choices[q.answer]:(Array.isArray(q.answer)?q.answer.join(" or "):String(q.answer));}
 
+/* ---------- Video solutions (Aamir Maths on YouTube) ----------
+   n = episode, id = YouTube video id, from = when the video goes public. The button shows only when id is set and
+   that time has passed. ids = questions solved in the video itself; re = other questions with the same method. */
+const SOLVID=[
+ {n:2,id:"AC43Phu0_XA",from:"2026-12-29T05:05:00+04:00",t:"Find the minimum in seconds",re:/^y = -?\d*x² [+-] \d*x [+-] \d+\nWhat is the minimum value of y/},
+ {n:3,id:"DS0rMyBzHww",from:"2026-12-31T05:05:00+04:00",t:"Use a slider, not a formula",re:/^x² [+-] [a-z]x \+ \d+ = 0\n[^]*exactly one real solution/},
+ {n:4,id:"PngSTEgkbQU",from:"2027-01-02T05:05:00+04:00",t:"No factoring needed",re:/^\d*x² [+-] \d*x [+-] \d+ = 0\nIf x > 0, what is the solution/},
+ {n:7,id:"c7jqNfC5xig",from:"2027-01-08T05:05:00+04:00",t:"Type it exactly as you see it",ids:["g3-ne-0007"],re:/^\d+\^\([^)]*x[^)]*\) = \d+\^\([^)]*x[^)]*\)\nWhat value of x satisfies/},
+ {n:8,id:"BwnmbKgD8Pg",from:"2027-01-10T05:05:00+04:00",t:"Make the lines parallel",ids:["g2-sy-032"],re:/^\d*x [+-] \d*y = -?\d+\npx [+-] \d*y = -?\d+\n[^]*no solution/},
+ {n:9,id:"c546CfAyJGo",from:"2027-01-12T05:05:00+04:00",t:"Put one line on the other",ids:["g3-sy-0021"],re:/^\d*x [+-] \d*y = -?\d+\n\d*x [+-] \d*y = n\n[^]*infinitely many solutions/},
+ {n:10,id:"kui3V9g9U-E",from:"2027-01-14T05:05:00+04:00",t:"Skip the fractions",ids:["g3-l1-0001"],re:/^x\/\d+ [+-] x\/\d+ = -?\d+\nWhat is the value of x/},
+ {n:11,id:"FrjFGe7D6TQ",from:"2027-01-16T05:05:00+04:00",t:"Find where they meet",ids:["m-am-14"],re:/^y = x²\ny = [^\n]*x[^\n]*\nThe graphs of the equations above intersect at two points/},
+ {n:12,id:"SC_GiEz9SRI",from:"2027-01-18T05:05:00+04:00",t:"Two points give the line",ids:["m-al-21"],re:/^For the linear function [a-z], [a-z]\(-?\d+\) = -?\d+ and [a-z]\(-?\d+\) = -?\d+\. For what value of x/}];
+function solVideoFor(q){
+  if(q.section!=="math")return null;const st=String(q.stem||"").replace(/−/g,"-");
+  const v=SOLVID.find(x=>(x.ids&&x.ids.includes(q.id))||x.re.test(st));
+  return v&&/^[\w-]{11}$/.test(v.id)&&Date.now()>=Date.parse(v.from)&&!window.claude?v:null;
+}
+function solVideoHTML(q){
+  const v=solVideoFor(q);if(!v)return "";const same=v.ids&&v.ids.includes(q.id);
+  return '<div class="solvid"><button type="button" class="solvid-b" data-solvid="'+v.id+'" data-t="'+esc(v.t)+'"><span class="solvid-p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span>'+
+   '<span><b>'+(same?"Watch this question solved in Desmos":"Watch the same method in Desmos")+'</b><i>'+esc(v.t)+(same?"":" · a similar question")+'</i></span></button></div>';
+}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-solvid]");if(!b)return;
+  b.parentNode.innerHTML='<div class="solvid-v"><iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.solvid+'?autoplay=1&rel=0&playsinline=1" title="'+esc(b.dataset.t)+' video solution" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';});
+
 function solutionHTML(q,open){
   const steps=Array.isArray(q.steps)&&q.steps.length?q.steps:null;
   let body='';
@@ -2827,6 +2865,7 @@ function solutionHTML(q,open){
   else if(q.explanation)body+='<p class="note">'+esc(q.explanation)+'</p>';
   if(q.key)body+='<div class="key"><b>Key idea</b><span>'+esc(q.key)+'</span></div>';
   if(steps&&q.explanation)body+='<p class="note"><strong>In short:</strong> '+esc(q.explanation)+'</p>';
+  body+=solVideoHTML(q);
   const head='<div class="sol-h">'+icon("steps")+'Step-by-step solution</div>';
   if(q.skill&&SKILLS[q.domain]&&SKILLS[q.domain].includes(q.skill))body+='<div class="morelink"><span>More practice on <strong>'+esc(q.skill)+'</strong></span><a class="ext" href="'+talimURL(q.section,q.skill)+'" target="_blank" rel="noopener">TalimSAT question bank '+icon("out")+'</a></div>';
   if(open)return '<div class="card solution">'+head+body+'</div>';
