@@ -1746,7 +1746,7 @@ a.brand-row:hover{opacity:.85}
     <span class="fr-live"><i></i>New video · Aamir Maths</span>
     <div class="frpop-vid" id="frpop-vid"><button type="button" class="frpop-poster" id="frpop-poster" aria-label="Play video: Riemann Hypothesis Decrypted"><img src="assets/popup/riemann.webp" alt=""><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4.5v15l12-7.5z"/></svg></span></button></div>
     <h2 id="frpop-t">Riemann Hypothesis <span>Decrypted</span></h2>
-    <p id="frpop-d">Seven stubborn stones, the secret music of the prime numbers and a $1 million question. If you can count stones, you can follow it. In Hinglish, 10 minutes.</p>
+    <p id="frpop-d">Seven stubborn stones, the secret music of the prime numbers and a $1 million question. If you can count stones, you can follow it. In English, 9 minutes.</p>
     <div class="frpop-btns"><button type="button" class="frpop-go" id="frpop-go">▶ Watch the video</button><button type="button" class="frpop-later" id="frpop-later">Maybe later</button></div>
   </div>
 </div>
@@ -3039,7 +3039,7 @@ document.querySelectorAll(".gtable").forEach(t=>{const h=[...t.querySelectorAll(
   $("gate-sat").addEventListener("click",()=>{done();if(location.hash==="#home")location.hash="#today";hide();play("open");});
   $("gate-act").addEventListener("click",done);$("gate-ws").addEventListener("click",done);$("gate-cr").addEventListener("click",done);$("gate-ms").addEventListener("click",done);})();
 /* ---------- video pop-up on the home screen (once a day). To change the video: POPVID here, the #frpop text, and the poster in source/media/popup/ ---------- */
-(function(){if(EXAM||VIEW)return;const pop=$("frpop");if(!pop)return;const POPVID={id:"aju0ctRqPxk",title:"Riemann Hypothesis Decrypted"},KEY="omega-popvid-"+POPVID.id;let last=null;
+(function(){if(EXAM||VIEW)return;const pop=$("frpop");if(!pop)return;const POPVID={id:"QY8ztwmogp0",title:"Riemann Hypothesis Decrypted"},KEY="omega-popvid-"+POPVID.id;let last=null;
   const box=$("frpop-vid"),poster=box.innerHTML;
   const today=new Date().toISOString().slice(0,10);
   const close=()=>{pop.hidden=true;box.innerHTML=poster;$("frpop-go").hidden=false;$("frpop-later").textContent="Maybe later";try{localStorage.setItem(KEY,today);}catch(e){}const g=$("gate-fr");if(g&&!$("gate").hidden)g.focus({preventScroll:true});};
