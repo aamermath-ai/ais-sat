@@ -24,7 +24,7 @@ A free Digital SAT practice website for students of the American International S
 ## Future Ready page (future.html)
 
 - **What it is:** a student page on world news, the big problems ahead, and step-by-step career paths with free courses, projects and UAE universities.
-- **How students reach it:** a "Do you know what happened?" pop-up on the home screen (shown once a day per device) and a red **Future Ready** band under the Worksheets, SAT and ACT cards.
+- **How students reach it:** a red **Future Ready** band under the Worksheets, SAT and ACT cards.
 - **Editing:** the page is `source/future.html` (problems in the `P` list, pathways in `PW`). Its poster and video are in `source/media/future/`. Rebuild with `python3 source/build.py`.
 
 ## MAP Mastery (mastery.html), formerly Omega Mastery
@@ -245,6 +245,8 @@ You need Python 3 (free) on any computer.
 **University and scholarship data:** it is the `const UNIS=[...]` list in `source/emir.html`. It was checked in November 2026 and **should be reviewed every year** (for example each September), because score ranges, testing policies, scholarships and deadlines change.
 
 **Video solutions:** the step-by-step solution shows a "Watch … in Desmos" button on questions that match a video on the Aamir Maths YouTube channel. The video plays inside Omega with YouTube's player. The list is `SOLVID` in `source/emir.html`: `id` is the YouTube video id, `from` is when the video goes public (the button stays hidden until then), `ids` are the exact questions solved in the video and `re` matches other questions with the same method. Add a line there for each new video, then rebuild.
+
+**Home-screen video pop-up:** opening the site shows a video from the Aamir Maths channel (now "Riemann Hypothesis Decrypted"), once a day per device. It plays inside Omega with YouTube's player. To change it, edit `POPVID` and the `#frpop` text in `source/emir.html`, replace the poster in `source/media/popup/`, then rebuild.
 
 **Night theme:** a starry night sky drawn with CSS only (no video), in `source/emir.html` (`.nightbg`).
 

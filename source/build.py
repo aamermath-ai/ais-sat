@@ -186,6 +186,9 @@ mp=open(S+'/mastery.html').read().replace('/*@@QRLIB@@*/',open(S+'/vendor/qrcode
 mp=head.replace('content="Omega SAT: free adaptive Digital SAT practice','content="Omega Mastery: free adaptive maths practice with a placement diagnostic and a MAP-aligned teacher dashboard')+mp.replace('</style>\n','</style>\n</head>\n<body>\n',1)+'</body>\n</html>\n'
 KXM="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/"
 open(OUT+'/mastery.html','w').write(csp(add_fx(add_calc(mp,'')), GS, None, "strict-origin-when-cross-origin", scripts=KXM+"katex.min.js https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js", styles=KXM+"katex.min.css", fonts=KXM+"fonts/"))
+# ---- home-screen video pop-up: its poster, in assets/popup/
+os.makedirs(OUT+'/assets/popup',exist_ok=True)
+for f in os.listdir(S+'/media/popup'): shutil.copyfile(S+'/media/popup/'+f, OUT+'/assets/popup/'+f)
 # ---- Future Ready (world news, problems, career paths with free courses): future.html + its poster/video in assets/future/
 os.makedirs(OUT+'/assets/future',exist_ok=True)
 for f in os.listdir(S+'/media/future'): shutil.copyfile(S+'/media/future/'+f, OUT+'/assets/future/'+f)
